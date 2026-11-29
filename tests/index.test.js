@@ -145,14 +145,21 @@ test('proof carousel: moves slowly, can be paused, stays still for reduced motio
 // Sam, 25 Nov 2026: "list Tap4Change and Pitch Club as partners on my website.
 // Include their logos". Under the quotes, inside the proof section (still eight
 // sections). Partner booking codes are private, so none appears on the page.
-test('partners: Tap4Change and Pitch Club, local logos, linked to their own sites, no codes', () => {
+// Sam, 30 Nov 2026: "Put the Impact Collab, its logo, and everything on my
+// website as a partner" (Abbey's yes, IC Slack 26 Nov). Their own
+// light-background logo, so a white reverse wordmark never lands on the page.
+test('partners: Tap4Change, Pitch Club and The Impact Collab, local logos, linked to their own sites, no codes', () => {
   const proof = section('proof');
   const p = proof.slice(proof.indexOf('id="partners"'));
   assert.ok(proof.indexOf('id="partners"') > proof.indexOf('t-carousel-toggle'), 'partners sit under the quotes');
   const alts = [...p.matchAll(/<img [^>]*alt="([^"]*)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(alts, ['Tap4Change', 'The Pitch Club']);
+  assert.deepStrictEqual(alts, ['Tap4Change', 'The Pitch Club', 'The Impact Collab']);
   assert.match(p, /href="https:\/\/tap4change\.org\/brands\/crads-ai"/);
   assert.match(p, /href="https:\/\/pitchclub\.au\/"/);
+  assert.match(p, /href="https:\/\/impactcollab\.com\.au\/"/);
+  assert.match(p, /Base camp for impact-led founders who work alone\. I've run AI Expert Pods for its members\./);
+  const ic = fs.readFileSync(path.join(__dirname, '..', 'lib/img/partners/impact-collab.svg'), 'utf8');
+  assert.ok(!/#fffcf8/i.test(ic), 'the light-background logo, not the white reverse one');
   for (const m of p.matchAll(/src="(\/lib\/img\/partners\/[a-z0-9-]+\.(?:svg|png))"/g)) {
     assert.ok(fs.existsSync(path.join(__dirname, '..', m[1])), m[1]);
     if (m[1].endsWith('.svg')) {
