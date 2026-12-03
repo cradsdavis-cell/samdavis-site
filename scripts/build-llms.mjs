@@ -44,6 +44,7 @@ const SECTIONS = [
   ['Docs', (u) => u.startsWith('/docs/')],
   ['Guides', (u) => u === '/guides' || u.startsWith('/guides/')],
   ['Setup and support', (u) => u === '/offer' || u === '/membership' || u.startsWith('/book') || u === '/certificates'],
+  ['Projects', (u) => u === '/projects'],
   ['About', (u) => u === '/about'],
   ['Writing', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],
 ];
