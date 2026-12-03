@@ -105,6 +105,10 @@
 - [Membership](https://crads-ai.com/membership): Crads membership: answers to your Claude questions within a working day, and a weekly hour with other business owners using it. A$99 a month, cancel any time.
 - [Setup and support](https://crads-ai.com/offer): Start with an AI roadmap: two 30-minute calls and a written report on where AI could help in your business (A$250 · up to 10 a week). Then a walkthrough (A$350), a guided setup (A$700), and A$300 an hour on request.
 
+## Projects
+
+- [Projects: AI and data work with a deadline](https://crads-ai.com/projects): Project work from Dr Sam Davis: a messy problem with a deadline, a fixed quote before any work starts, a first working piece inside the tools you're allowed to use, and a team left able to run it.
+
 ## About
 
 - [About Dr Sam Davis](https://crads-ai.com/about): Dr Sam Davis sets up AI assistants for small-business owners. PhD (University of Sydney), European Space Agency, Alan Turing Institute, three years teaching engineering. Crads-AI is free and open source.

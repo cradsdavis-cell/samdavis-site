@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
+<link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects: AI and data work with a deadline · Crads-AI</title>
+<meta name="description" content="Project work from Dr Sam Davis: a messy problem with a deadline, a fixed quote before any work starts, a first working piece inside the tools you're allowed to use, and a team left able to run it.">
+<link rel="stylesheet" href="/lib/site.css">
+<script defer src="/lib/site.js"></script>
+<style>
+  .projects-head .lead {
+    max-width: var(--read-col);
+    color: var(--ink-soft);
+  }
+  .projects-head .cta-primary { margin-top: var(--space-3); }
+
+  .projects h2 { margin: 0 0 var(--space-3); }
+
+  /* How a project runs: four numbered steps */
+  .projects .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: var(--read-col);
+    counter-reset: step;
+  }
+  .projects .steps li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 44px;
+    margin-bottom: var(--space-3);
+    color: var(--ink-soft);
+  }
+  .projects .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--mono);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    color: var(--accent-ink);
+  }
+  .projects .steps li strong { color: var(--ink-deep); }
+
+  /* Work done for others: one entry per organisation */
+  .projects .work {
+    max-width: var(--read-col);
+    margin-bottom: var(--space-4);
+  }
+  .projects .work h3 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--fs-3);
+    color: var(--ink-deep);
+  }
+  .projects .work .work-meta {
+    display: block;
+    font-family: var(--mono);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.02em;
+    color: var(--ink-faint);
+    margin: 4px 0 var(--space-2);
+  }
+  .projects .work p {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  /* Things I've built */
+  .projects .built {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-width: var(--read-col);
+  }
+  .projects .built li {
+    margin-bottom: var(--space-2);
+    color: var(--ink-soft);
+  }
+  .projects .built li strong { color: var(--ink-deep); }
+
+  .projects.plain p {
+    max-width: var(--read-col);
+    color: var(--ink-soft);
+    margin: 0 0 var(--space-2);
+  }
+  .projects.plain .projects-cta { margin-top: var(--space-3); }
+</style>
+<!-- SEO: canonical + social cards -->
+<link rel="canonical" href="https://crads-ai.com/projects">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crads-AI">
+<meta property="og:url" content="https://crads-ai.com/projects">
+<meta property="og:title" content="Projects: AI and data work with a deadline · Crads-AI">
+<meta property="og:description" content="Bring me the messy problem with a deadline. A fixed quote before any work starts, a first working piece inside your tools, and a team left able to run it.">
+<meta property="og:image" content="https://crads-ai.com/lib/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects: AI and data work with a deadline · Crads-AI">
+<meta name="twitter:description" content="Bring me the messy problem with a deadline. A fixed quote before any work starts, a first working piece inside your tools, and a team left able to run it.">
+<meta name="twitter:image" content="https://crads-ai.com/lib/img/og-card.png">
+</head>
+<body>
+
+<nav class="site-nav-bar" aria-label="Primary">
+  <a href="/" class="brand" aria-label="crads-ai home">
+    <img src="/lib/img/sam-illustration-sm.png" alt="">
+    <span class="wordmark">crads-<span class="accent">ai</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
+    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+  </button>
+  <div class="nav-links" id="site-nav-links">
+    <a href="/how-it-works" class="nav-simple">How it works</a>
+    <div class="nav-group" data-open="false">
+      <a href="/offer" class="nav-trigger current">Work with me</a>
+      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work with me pages">▾</button>
+      <div class="nav-menu">
+        <a href="/book/roadmap">The AI roadmap</a>
+        <a href="/offer">Pricing</a>
+        <a href="/book/done-for-you">Done for you</a>
+        <a href="/membership">Membership</a>
+        <a href="/projects" class="current">Projects</a>
+      </div>
+    </div>
+    <div class="nav-group" data-open="false">
+      <a href="/guides" class="nav-trigger">Read</a>
+      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Read pages">▾</button>
+      <div class="nav-menu">
+        <a href="/guides">Guides</a>
+        <a href="/writing">Writing</a>
+        <a href="/newsletter">Restless Optimist</a>
+        <a href="/docs">Docs</a>
+      </div>
+    </div>
+    <a href="/about" class="nav-simple">About</a>
+    <a href="/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
+  </div>
+</nav>
+
+<main>
+  <section class="projects-head page-head wrap">
+    <div>
+      <p class="eyebrow">Projects</p>
+      <h1>Bring me the messy problem with a deadline.</h1>
+      <p class="lead">I'll build the first working piece inside the tools you're allowed to use, and leave your team able to run it. Every project gets a fixed quote before any work starts.</p>
+      <a class="cta-primary" href="mailto:cradsdavis@gmail.com?subject=A%20project">Tell me what you're working on</a>
+    </div>
+  </section>
+
+  <section class="section section-tight wrap projects" id="how">
+    <h2>How a project runs</h2>
+    <ol class="steps">
+      <li><strong>A 20-minute call.</strong> You tell me what's stuck and what has to be true by when. I tell you whether AI is the right tool for it. Sometimes it isn't.</li>
+      <li><strong>A fixed quote, in writing.</strong> What I'll build, what you'll have at the end, how long it takes and what it costs.</li>
+      <li><strong>Something small that works, early.</strong> A first piece your stakeholders can see running, built alongside whoever will look after it.</li>
+      <li><strong>Handover.</strong> It lives in your accounts, and someone on your team knows how to run it.</li>
+    </ol>
+  </section>
+
+  <section class="section section-tight wrap projects" id="work">
+    <h2>Work I've done for others</h2>
+
+    <div class="work">
+      <h3>Alan Turing Institute, for Cefas</h3>
+      <span class="work-meta">Data Study Group, December 2022</span>
+      <p>Cefas, a UK government science agency, needed to count two species of sea pen across years of seabed video shot in changing light. I facilitated the 10-person team, split into five sub-teams: lighting, lasers, detection, species and tracking. In one week the detector scored about 90% across every year of footage, and the classifier told the two species apart more than 94% of the time.</p>
+    </div>
+
+    <div class="work">
+      <h3>SEAF (Shared Environmental Analytics Facility), University of Western Australia</h3>
+      <span class="work-meta">Data Engineer, December 2025 to March 2026</span>
+      <p>The data behind SEAF's environmental impact assessments sat in a messy, multi-source data lake that many of the scientists couldn't get at. I designed and built a pipeline to turn it into a three-tier warehouse (raw, processed, analytics-ready) with monitoring views the scientists could read, working from the science team's own knowledge. I built it with Claude Code as a development partner. The engagement ended before the pipeline went into operational use.</p>
+    </div>
+
+    <div class="work">
+      <h3>Greener Edge</h3>
+      <span class="work-meta">Carbon consultancy, North Wales, April to May 2025</span>
+      <p>Greener Edge's analysts worked out client carbon footprints by hand. I designed an 11-agent carbon-accounting system for small businesses (read the inputs, sort Scope 1, 2 and 3, find emission factors through Climatiq, calculate with the uncertainty attached, keep an audit trail) and built a prototype with them. It never became a product.</p>
+    </div>
+
+    <div class="work">
+      <h3>Xylo Systems</h3>
+      <span class="work-meta">Biodiversity AI start-up, Sydney (since closed), PhD placement</span>
+      <p>Xylo was turning academic Bayesian methods into tools for conservation work. On placement with their 7-person team, I modelled where species occur using Gaussian process regression.</p>
+    </div>
+
+    <div class="work">
+      <h3>Satellite Applications Catapult</h3>
+      <span class="work-meta">Data science intern, July 2021 to January 2022</span>
+      <p>Finding the best layout for an antenna array meant searching about 6.6 &times; 10<sup>20</sup> configurations. Brute force would have taken about ten times the age of the universe. I taught myself antenna optics, built a simulation sandbox and a genetic-algorithm optimiser, and put a user interface on it.</p>
+    </div>
+
+    <div class="work">
+      <h3>European Space Agency</h3>
+      <span class="work-meta">Research intern, FLEX satellite, July to September 2019</span>
+      <p>At 22, I was handed the propellant budget for FLEX, an Earth Explorer satellite designed to map plant fluorescence from orbit. The standard method stacks worst cases. I taught myself the orbital mechanics and built a Monte Carlo model that put a confidence level on the answer: enough propellant for the 3.5-year mission at 99.7% confidence. ESA's researchers asked me to write the approach up as a paper.</p>
+    </div>
+  </section>
+
+  <section class="section section-tight wrap projects" id="built">
+    <h2>Things I've built</h2>
+    <ul class="built">
+      <li><strong>Crads-AI</strong> (2026). A free, open-source assistant that runs on Claude, in the owner's own accounts. <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">GitHub</a></li>
+      <li><strong>BayeSpace</strong> (2022 to 2025). The Bayesian framework from my PhD, for spatial environmental models. <a href="https://github.com/cradsdavis-cell/BayeSpace" target="_blank" rel="noopener">GitHub</a></li>
+      <li><strong>A phone voice agent</strong> (2026). A phone line into my own assistant: speech in, Claude with tools in the middle, speech back out.</li>
+      <li><strong>Derwen</strong> (2025). A biodiversity assistant that answers with sources and looks species up in GBIF.</li>
+    </ul>
+  </section>
+
+  <section class="section section-tight wrap projects plain" id="data">
+    <h2>Your data</h2>
+    <p>Your documents stay in the tools and accounts you're allowed to use. You own what I build, and it's documented.</p>
+  </section>
+
+  <section class="section section-tight wrap projects plain" id="who">
+    <h2>Who you'd work with</h2>
+    <p>I'm Dr Sam Davis, a physicist with a PhD in environmental data science (Bayesian statistics) from the University of Sydney and a First in Mathematics and Physics from Manchester. I'm based in Ffestiniog, Wales, and take on work in the UK and Australia, across both time zones. I do the work myself.</p>
+    <p class="projects-cta"><a class="cta-primary" href="mailto:cradsdavis@gmail.com?subject=A%20project">Tell me what you're working on</a></p>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-contact">
+    <span class="wordmark">crads-<span class="accent">ai</span></span>
+    <div><a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></div>
+    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
+    <div>+61 0493 302 154</div>
+    <div>Samuel Davis trading as Crads AI · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
+    <div class="location">Ffestiniog, Wales.</div>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">Work with me</h2>
+    <ul>
+      <li><a href="/book/roadmap">Book a roadmap</a></li>
+      <li><a href="/offer">Pricing</a></li>
+      <li><a href="/book/done-for-you">Done for you</a></li>
+      <li><a href="/membership">Membership</a></li>
+      <li><a href="/projects">Projects</a></li>
+      <li><a href="/how-it-works">How it works</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">Read</h2>
+    <ul>
+      <li><a href="/guides">Guides</a></li>
+      <li><a href="/writing">Writing</a></li>
+      <li><a href="/newsletter">Restless Optimist</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">The software</h2>
+    <ul>
+      <li><a href="/download">Download</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/docs/faq">FAQ</a></li>
+      <li><a href="/docs/terms">Terms</a></li>
+      <li><a href="/docs/privacy-policy">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
