@@ -148,16 +148,26 @@ test('proof carousel: moves slowly, can be paused, stays still for reduced motio
 // Sam, 30 Nov 2026: "Put the Impact Collab, its logo, and everything on my
 // website as a partner" (Abbey's yes, IC Slack 26 Nov). Their own
 // light-background logo, so a white reverse wordmark never lands on the page.
-test('partners: Tap4Change, Pitch Club and The Impact Collab, local logos, linked to their own sites, no codes', () => {
+// Sam, 3 Dec 2026: "add the climate action crew to my partners" (Cesar's OK).
+// Their mark (traced from the group icon) beside the name in house type; the
+// mark's alt is empty because the name is right there. No website: unlinked.
+test('partners: Tap4Change, Pitch Club, The Impact Collab and Climate Action Crew, linked to their own sites, no codes', () => {
   const proof = section('proof');
   const p = proof.slice(proof.indexOf('id="partners"'));
   assert.ok(proof.indexOf('id="partners"') > proof.indexOf('t-carousel-toggle'), 'partners sit under the quotes');
   const alts = [...p.matchAll(/<img [^>]*alt="([^"]*)"/g)].map((m) => m[1]);
-  assert.deepStrictEqual(alts, ['Tap4Change', 'The Pitch Club', 'The Impact Collab']);
+  assert.deepStrictEqual(alts, ['Tap4Change', 'The Pitch Club', 'The Impact Collab', '']);
   assert.match(p, /href="https:\/\/tap4change\.org\/brands\/crads-ai"/);
   assert.match(p, /href="https:\/\/pitchclub\.au\/"/);
   assert.match(p, /href="https:\/\/impactcollab\.com\.au\/"/);
   assert.match(p, /Base camp for impact-led founders who work alone\. I've run AI Expert Pods for its members\./);
+  const names = [...p.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => {
+    const alt = /alt="([^"]+)"/.exec(m[1]);
+    return alt ? alt[1] : m[1].replace(/<p>[\s\S]*?<\/p>/, '').replace(/<br>/g, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  });
+  assert.deepStrictEqual(names, ['Tap4Change', 'The Pitch Club', 'The Impact Collab', 'Climate Action Crew'], 'four partners, in order');
+  assert.match(p, /<img class="mark-logo" src="\/lib\/img\/partners\/climate-action-crew-mark\.svg" alt=""/, 'the Crew mark, decorative beside its name');
+  assert.match(p, /A free, volunteer-run climate community of about 450 people across Greater Sydney\./);
   const ic = fs.readFileSync(path.join(__dirname, '..', 'lib/img/partners/impact-collab.svg'), 'utf8');
   assert.ok(!/#fffcf8/i.test(ic), 'the light-background logo, not the white reverse one');
   for (const m of p.matchAll(/src="(\/lib\/img\/partners\/[a-z0-9-]+\.(?:svg|png))"/g)) {
@@ -166,7 +176,7 @@ test('partners: Tap4Change, Pitch Club and The Impact Collab, local logos, linke
       assert.ok(!/<script|on[a-z]+=/i.test(fs.readFileSync(path.join(__dirname, '..', m[1]), 'utf8')), 'no script in ' + m[1]);
     }
   }
-  assert.ok(!/PITCHCLUB|TAP4ROADMAP|TAP4NEWS/.test(html), 'no partner booking code on the public page');
+  assert.ok(!/PITCHCLUB|TAP4ROADMAP|TAP4NEWS|CREW26/.test(html), 'no partner booking code on the public page');
   assert.ok(!p.includes('—'), 'no em dashes');
 });
 
