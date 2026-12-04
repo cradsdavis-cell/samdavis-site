@@ -18,7 +18,7 @@ import html, re, sys, pathlib
 SLUG = "what-comes-after-agents"
 SRC = pathlib.Path(sys.argv[1]).read_text()
 FIGURE = pathlib.Path(sys.argv[2]).read_text().strip()
-OUT = pathlib.Path(__file__).resolve().parent.parent / "writing" / SLUG / "index.html"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "_src" / "writing" / SLUG / "index.html"
 DATE_PUBLISHED = "2026-09-26"
 
 body_md = SRC[SRC.index("# What Comes After Agents?"):]
@@ -199,3 +199,9 @@ if "—" in PAGE:
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(PAGE)
 print(f"wrote {OUT} ({words} words, {minutes} min)")
+
+# The page above is the essay as this script writes it, kept in _src/ (never served).
+# scripts/ro/build.py carries it into the Restless Optimist shell at writing/<slug>/.
+# A new essay also needs a line on the Writing page (writing/index.html) first.
+import subprocess
+subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "ro" / "build.py")], check=True)

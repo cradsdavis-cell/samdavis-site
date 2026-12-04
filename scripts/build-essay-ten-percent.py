@@ -16,7 +16,7 @@ import html, re, sys, pathlib
 
 SLUG = "is-ten-percent-a-lot"
 SRC = pathlib.Path(sys.argv[1]).read_text()
-OUT = pathlib.Path(__file__).resolve().parent.parent / "writing" / SLUG / "index.html"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "_src" / "writing" / SLUG / "index.html"
 DATE_PUBLISHED = "2026-09-24"
 
 body_md = SRC[SRC.index("# Is Ten Percent a Lot?"):]
@@ -235,3 +235,9 @@ if "\u2014" in PAGE:
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(PAGE)
 print(f"wrote {OUT} ({words} words, {minutes} min, {PAGE.count('rel=\"noopener\">') - 1} inline links)")
+
+# The page above is the essay as this script writes it, kept in _src/ (never served).
+# scripts/ro/build.py carries it into the Restless Optimist shell at writing/<slug>/.
+# A new essay also needs a line on the Writing page (writing/index.html) first.
+import subprocess
+subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "ro" / "build.py")], check=True)

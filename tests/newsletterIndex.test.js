@@ -2,12 +2,12 @@
 // letter, Restless Optimist (Sam, 3 Nov 2026): the name, a sign-up, the newest
 // issue in full, then every issue.
 //
-// 5 Dec 2026: the page and the five issue pages are the Restless Optimist
-// ones (the live archive's wording, the home page's sign-up form, each email
-// shown as it went out). scripts/build-newsletter-index.mjs still draws the
-// pre-rebrand design from pre-rebrand issue pages; bringing it over is a
-// go-live step (tests/goLive.test.js), and until then this file checks the
-// shipped pages themselves.
+// 5 Dec 2026: the letter is published in two steps (_src/README.md). The issue
+// pages as the second brain writes them, and the index this repo's
+// scripts/build-newsletter-index.mjs writes from them, live in _src/newsletter/;
+// scripts/ro/build.py puts each in the Restless Optimist shell at /newsletter
+// (the live archive's wording, the home page's sign-up form, each email shown
+// as it went out). This file checks both ends.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -19,6 +19,18 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const issueNumbers = () => fs.readdirSync(path.join(ROOT, 'newsletter'))
   .filter((n) => /^\d+$/.test(n) && fs.existsSync(path.join(ROOT, 'newsletter', n, 'index.html')))
   .map(Number).sort((a, b) => b - a);
+
+test('_src/newsletter/index.html is current (run `npm run newsletter`)', async () => {
+  const { readIssues, renderIndex } = await import('../scripts/build-newsletter-index.mjs');
+  assert.strictEqual(read('_src/newsletter/index.html'), renderIndex(readIssues()));
+});
+
+test('every issue page is stamped with its subject and date, and has its served page', async () => {
+  const { readIssues } = await import('../scripts/build-newsletter-index.mjs');
+  const issues = readIssues();
+  assert.deepStrictEqual(issues.map((i) => i.number), issueNumbers(), 'the same issues in _src/ and at /newsletter');
+  for (const i of issues) assert.ok(i.subject && i.date, `No. ${i.number} lacks data-subject or data-date`);
+});
 
 test('/newsletter: name, sign-up, the booking notice, latest issue in full, every issue listed', () => {
   const issues = issueNumbers();

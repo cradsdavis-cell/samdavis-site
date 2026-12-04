@@ -88,16 +88,27 @@ test('validate rejects bad input before anything is written', () => {
   assert.strictEqual(validate({ ...sample, name: '  ' }).length, 1);
 });
 
-// 5 Dec 2026: certificates/index.html is the Restless Optimist page (wording
-// approved by Sam on 4 Dec, "Yes, use it"), so the shipped page is what is
-// checked here. scripts/certificate-page.js still draws the pre-rebrand
-// design; bringing it over is a go-live step (tests/goLive.test.js).
-test('the index page explains every program', () => {
-  const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
-  for (const p of Object.values(C.PROGRAMS)) assert.ok(html.includes(p.title), `${p.title} is explained`);
+// 5 Dec 2026: certificates are published in two steps (_src/README.md).
+// scripts/certificate-page.js writes its pages to _src/certificates/, and
+// scripts/ro/build.py puts each in the Restless Optimist shell at
+// /certificates (index wording approved by Sam on 4 Dec, "Yes, use it").
+const SRC_DIR = path.join(__dirname, '..', '_src', 'certificates');
+test('the index page explains every program and is current', () => {
+  const html = indexPage();
+  for (const p of Object.values(C.PROGRAMS)) assert.ok(html.includes(p.title));
   assert.doesNotMatch(html, /showed|assessed|shown live|turning up/i);
   assert.ok(!html.includes('—'));
-  for (const p of Object.values(C.PROGRAMS)) assert.ok(indexPage().includes(p.title), 'the generator still knows every program');
+  assert.strictEqual(fs.readFileSync(path.join(SRC_DIR, 'index.html'), 'utf8'), html,
+    '_src/certificates/index.html is stale: run node scripts/certificate-page.js index');
+  const served = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
+  for (const p of Object.values(C.PROGRAMS)) assert.ok(served.includes(p.title), `the served page explains ${p.title}`);
+  assert.doesNotMatch(served, /showed|assessed|shown live|turning up/i);
+  assert.ok(!served.includes('—'));
+});
+
+test('the same certificates in _src/ and at /certificates, no more and no fewer', () => {
+  const ids = (dir) => fs.readdirSync(dir).filter((f) => /^CA-/.test(f)).sort();
+  assert.deepStrictEqual(ids(DIR), ids(SRC_DIR));
 });
 
 test('certificates/ holds only the index and one noindex page per valid ID (no register, no lists)', () => {

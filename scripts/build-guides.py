@@ -208,8 +208,13 @@ def index_page(guides):
 
 guides = [read_guide(SRC_DIR / n) for n in ORDER]
 for g in guides:
-    out = ROOT / "guides" / g["slug"] / "index.html"
+    out = ROOT / "_src" / "guides" / g["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(guide_page(g))
-(ROOT / "guides" / "index.html").write_text(index_page(guides))
+(ROOT / "_src" / "guides" / "index.html").write_text(index_page(guides))
 print("guides:", ", ".join(g["slug"] for g in guides))
+
+# The pages above are the guides as this script writes them, kept in _src/ (never
+# served). scripts/ro/build.py carries them into the Restless Optimist shell at guides/.
+import subprocess
+subprocess.run([sys.executable, str(ROOT / "scripts" / "ro" / "build.py")], check=True)
