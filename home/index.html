@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restless Optimist, by Dr Sam Davis</title>
+<link rel="canonical" href="https://restlessoptimist.co">
+<meta name="description" content="We help businesses and organisations put AI to work, and our founder, Dr Sam Davis, writes a free letter every Thursday for everyone trying to make sense of it.">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css">
+<style>
+/* ---------------------------------------------------------------- tokens */
+:root{
+  --ink:#173D2A; --bone:#FBFAF6; --paper:#F1EEE4; --amb:#C8862A; --soft:#4A5D53; --line:rgba(23,61,42,.16);
+  --sc-canvas:#FBFAF6; --sc-surface:#F1EEE4; --sc-ink:#173D2A; --sc-ink-soft:#4A5D53; --sc-accent:#C8862A; --sc-accent-ink:#173D2A;
+  --serif:'Fraunces',Georgia,serif; --body:Palatino,'Palatino Linotype','Book Antiqua',P052,Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --gut:clamp(22px,5.5vw,80px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bone);color:var(--ink)}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+a{color:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:0}
+.h-serif{font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;letter-spacing:-.02em}
+.go{display:inline-block;font:600 14.5px/1.3 var(--sans);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb);padding-bottom:3px}
+.go:hover,.go:focus-visible{color:var(--amb)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+[data-sc-progress]{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--amb);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* ------------------------------------------------------ 1. first screen */
+.start{min-height:100svh;display:flex;flex-direction:column;padding-bottom:34px}
+.mast{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+.word{font-family:'Bodoni Moda',serif;font-variation-settings:'opsz' 96;font-weight:600;font-size:25px;letter-spacing:-.01em;margin:0;white-space:nowrap}
+.word img{display:inline-block;height:36px;width:auto;vertical-align:-9px;margin-right:12px}
+.word span{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-left:14px;vertical-align:3px}
+.mast nav{display:flex;gap:30px}
+.mast nav a{font:500 14px var(--sans);text-decoration:none}
+.mast nav a:hover{color:var(--amb)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,500px);gap:clamp(40px,6vw,88px);align-items:end;padding-top:clamp(28px,4.5vh,48px)}
+.hero h1{font-size:clamp(34px,3.25vw,47px);line-height:1.08;margin:20px 0 22px;max-width:15.5em;text-wrap:balance}
+.lede{font-size:19.5px;line-height:1.55;color:var(--soft);max-width:31em;margin:0;text-wrap:pretty}
+.plate{position:relative;overflow:hidden;aspect-ratio:5/4;background:var(--paper)}
+.plate img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:48% 50%;display:block}
+.plate figcaption{position:absolute;left:12px;bottom:10px;font:500 10.5px var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.branch{position:relative;height:clamp(52px,7vh,64px);flex:none;margin-top:clamp(22px,3.6vh,36px)}
+.branch svg{position:absolute;left:0;top:0;overflow:visible}
+.branch .trace{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.branch .ring{fill:var(--bone);stroke:var(--amb);stroke-width:2}
+.doorset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+.door .who{margin:0}
+.door h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:23px;line-height:1.22;letter-spacing:-.012em;margin:10px 0 12px;min-height:2.44em}
+.door .price{font:14px/1.6 var(--sans);color:var(--soft);margin:0 0 12px}
+.door .price b{font-weight:600;color:var(--ink)}
+.letterform{display:flex;max-width:340px;flex-wrap:wrap}
+.letterform input[type=email]{flex:1;min-width:0;font:14px var(--sans);padding:10px 12px;border:1px solid var(--line);border-right:0;background:#fff;color:var(--ink);border-radius:0}
+.letterform button{font:600 14px var(--sans);padding:10px 16px;border:0;background:var(--ink);color:var(--bone);cursor:pointer;border-radius:0}
+.letterform button:hover{background:#0f2a1d}
+.letterform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstatus{flex-basis:100%;font:13px/1.5 var(--sans);color:var(--soft);margin:8px 0 0;min-height:1px}
+
+/* --------------------------------------------- 2. faces and partners */
+.voices{padding:clamp(72px,11vh,120px) 0 clamp(64px,9vh,104px);background:var(--paper)}
+.faces{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px}
+.faces li{display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+.faces blockquote{margin:0;font-family:var(--serif);font-variation-settings:'opsz' 24,'SOFT' 50;font-weight:500;font-size:19px;line-height:1.38;letter-spacing:-.005em;color:var(--ink)}
+.faces .who{display:flex;align-items:center;gap:12px}
+.faces img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;filter:saturate(.92)}
+.faces .who p{margin:0;font:13px/1.4 var(--sans);color:var(--soft)}
+.faces .who b{display:block;font-weight:600;color:var(--ink)}
+.partners{margin-top:clamp(56px,8vh,84px);padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:160px repeat(5,minmax(0,1fr));gap:36px;align-items:center}
+.partners a,.partners span.logo{display:flex;align-items:center;gap:12px;height:72px;text-decoration:none}
+.partners img{max-height:52px;max-width:100%;width:auto;display:block}
+.partners img.tall{max-height:66px}
+.partners .cac{font:600 13px/1.15 var(--sans);color:#3b5a3c}
+
+/* ------------------------------------------------ 3. the doors in full */
+.ways{padding:clamp(80px,12vh,128px) 0 clamp(80px,12vh,128px)}
+.ways header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px}
+.ways h2{font-size:clamp(36px,3.6vw,52px);line-height:1.04;margin:0}
+.ways header p{margin:0;font:15px/1.5 var(--sans);color:var(--soft);max-width:30em}
+.waygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:44px}
+.way{position:relative;padding-top:30px;border-top:2px solid var(--ink)}
+.way::before{content:"";position:absolute;left:0;top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
+.way h3{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:clamp(25px,2.1vw,30px);line-height:1.14;letter-spacing:-.015em;margin:12px 0 16px}
+.way .body{font-size:17.5px;line-height:1.6;color:var(--soft);margin:0 0 24px}
+.way dl{margin:0 0 24px;border-top:1px solid var(--line)}
+.way dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font:14px/1.45 var(--sans)}
+.way dt{color:var(--ink);font-weight:600}
+.way dd{margin:0;color:var(--soft);text-align:right;white-space:nowrap}
+.way dd small{display:block;font-size:12px;white-space:normal}
+
+/* ---------------------------- 4. the range (a deck of full-screen prints) */
+.range{background:#000;color:#fff}
+.rstage{height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 70% at 50% 50%,#1d1b17 0%,#0b0a09 60%,#000 100%)}
+.range.rm .rstage{position:relative}
+.rf{position:absolute;inset:0;margin:0;visibility:hidden}
+.rf.on{visibility:visible}
+/* each print fills the screen; its bone border sits just outside the screen until it moves */
+.cam{position:absolute;inset:0;overflow:hidden;background:#000;will-change:transform;transform-origin:50% 50%;box-shadow:0 0 0 12px #FBFAF6,0 30px 80px rgba(0,0,0,.7)}
+.cam img{position:absolute;display:block;max-width:none;user-select:none}
+.cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rcopy{position:absolute;inset:0;pointer-events:none}
+.rcopy .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.46) 36%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 46%)}
+.rcopy .txt{position:absolute;left:clamp(56px,6.7vw,96px);bottom:clamp(64px,11.5vh,104px);width:min(560px,42vw)}
+.rcopy .stop{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);margin:0}
+.rcopy .stop i{font-style:normal;color:var(--amb);margin-right:14px}
+.rcopy h3{font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;font-size:clamp(40px,4.45vw,64px);line-height:1.04;letter-spacing:-.02em;margin:20px 0 24px;color:#fff}
+.rcopy p.cap{font:17px/1.6 var(--sans);color:rgba(255,255,255,.82);margin:0;max-width:30em}
+.rcopy .credit{position:absolute;right:28px;bottom:22px;font:11px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.5);margin:0}
+.rail{position:absolute;left:clamp(22px,3vw,44px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:20}
+.rail b{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:height .3s,background .3s}
+.rail b.on{background:var(--amb);height:22px}
+
+/* reduced motion: the eight photographs one under another, each with its words on it */
+.range.rm .rstage{height:auto;overflow:visible}
+.range.rm .rf{position:relative;inset:auto;visibility:visible;height:min(100svh,max(62.5vw,600px))}
+.range.rm .rcopy{opacity:1}
+.range.rm .cam{box-shadow:none}
+.range.rm .rail{display:none}
+
+/* ------------------------------------------------------- 5. order form */
+.order{padding:clamp(88px,13vh,132px) 0 clamp(72px,10vh,110px);background:var(--bone)}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:start}
+.order h2{font-size:clamp(34px,3.3vw,48px);line-height:1.06;margin:14px 0 34px;max-width:17em}
+.lines{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.line{display:grid;grid-template-columns:30px minmax(0,1.3fr) minmax(0,1fr) auto;gap:22px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line)}
+.line .box{width:22px;height:22px;border:1.5px solid var(--ink);margin-top:3px;display:grid;place-items:center}
+.line .box svg{width:22px;height:22px;opacity:0;transition:opacity .3s}
+.line:hover .box svg,.line:focus-within .box svg{opacity:1}
+.line h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.2;margin:0 0 6px}
+.line .what p{margin:0;font-size:16px;line-height:1.55;color:var(--soft)}
+.line .price{margin:2px 0 0;font:600 15px/1.45 var(--sans)}
+.line .price span{display:block;font-weight:400;font-size:12.5px;color:var(--soft)}
+.line .sub{grid-column:2/-1;margin:-6px 0 0;font:14px/1.5 var(--sans);color:var(--soft)}
+.line .sub a{margin-left:8px}
+.line .letterform{grid-column:4;min-width:290px}
+.margin{padding-top:96px}
+.mnote{margin:0;font-family:var(--serif);font-variation-settings:'opsz' 24,'SOFT' 80;font-style:italic;font-weight:500;font-size:21px;line-height:1.38;color:var(--ink);transform:rotate(-1.2deg)}
+.mnote blockquote{margin:0}
+.mnote figcaption{display:flex;align-items:center;gap:10px;margin-top:16px;font:normal 13px/1.4 var(--sans);color:var(--soft)}
+.mnote figcaption img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.terms{margin-top:56px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;border-top:1px solid var(--line);padding-top:26px}
+.terms h3{font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin:0}
+.terms ol{margin:0;padding-left:20px;font-size:16px;line-height:1.6;color:var(--soft)}
+.small{margin-top:44px;font:13px/1.7 var(--sans);color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+.small p{margin:0}
+.small img{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+/* the footer menu, the same links as every inner page's footer */
+.foot{margin-top:44px;border-top:1px solid var(--line);padding-top:28px}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:18px}
+.foot nav a{font:500 14px var(--sans);text-decoration:none}
+.foot nav a:hover{color:var(--amb)}
+.foot .small{margin-top:0}
+
+/* ------------------------------------------------------- the folio pill */
+.folio{position:fixed;left:18px;bottom:18px;z-index:50;font-family:var(--sans)}
+/* out of the way until the visitor scrolls: on the first screen it would sit on the copy */
+.folio{transition:opacity .25s ease,transform .25s ease,visibility 0s linear 0s}
+.folio.rest{opacity:0;transform:translateY(8px);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+@media (prefers-reduced-motion:reduce){.folio,.folio.rest{transition:none}}
+.folio button{display:flex;gap:10px;align-items:center;font:500 12.5px var(--sans);background:var(--bone);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 12px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.folio button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amb)}
+.folio ol{position:absolute;left:0;bottom:46px;margin:0;padding:8px;list-style:none;background:var(--bone);border:1px solid var(--line);border-radius:12px;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.folio ol a{display:block;padding:8px 10px;font-size:14px;text-decoration:none;border-radius:8px}
+.folio ol a:hover{background:var(--paper)}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width:900px){
+  .mast nav{display:none}
+  .hero{grid-template-columns:1fr;gap:26px;align-items:start}
+  .branch{display:none}
+  .doorset{grid-template-columns:1fr;gap:0;margin-top:34px;border-left:1.5px solid var(--ink);padding-left:22px}
+  .door{position:relative;padding:4px 0 26px}
+  .door::before{content:"";position:absolute;left:-29px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
+  .door h2{min-height:0;font-size:21px}
+  .faces{grid-template-columns:1fr;gap:34px}
+  .partners{grid-template-columns:1fr 1fr;gap:20px 24px}
+  .partners .eyebrow{grid-column:1/-1}
+  .ways header{flex-direction:column;gap:10px}
+  .waygrid{grid-template-columns:1fr;gap:48px}
+  .rcopy .scrim{background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,0) 72%)}
+  .rcopy .txt{left:22px;right:22px;bottom:78px;width:auto}
+  .rcopy h3{font-size:32px;margin:14px 0 14px}
+  .rcopy p.cap{font-size:15px}
+  .rcopy .credit{right:16px;bottom:16px;font-size:10px;max-width:52%;text-align:right;line-height:1.4}
+  .cam{box-shadow:0 0 0 8px #FBFAF6,0 20px 50px rgba(0,0,0,.7)}
+  .rail{display:none}
+  .sheet{grid-template-columns:1fr;gap:40px}
+  .margin{padding-top:0}
+  .line{grid-template-columns:28px minmax(0,1fr);gap:8px 14px}
+  .line .price,.line .go,.line .letterform,.line .sub{grid-column:2}
+  .line .letterform{min-width:0}
+  .terms{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:400px){ .word{font-size:22px} .word img{height:31px;vertical-align:-8px;margin-right:9px} .word span{margin-left:10px;font-size:10px} }
+@media (max-width:370px){ .word{font-size:20px} .word img{height:28px;vertical-align:-7px;margin-right:8px} .word span{margin-left:8px;font-size:9.5px} }
+@media (prefers-reduced-motion:reduce){ .plate img{inset:0;height:100%} }
+</style>
+<script defer src="/lib/analytics.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://restlessoptimist.co/#site",
+  "name": "Restless Optimist",
+  "alternateName": "Restless Optimist, by Dr Sam Davis",
+  "url": "https://restlessoptimist.co",
+  "publisher": { "@id": "https://restlessoptimist.co/#sam-davis" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://restlessoptimist.co/#ai-roadmap",
+  "name": "AI roadmap",
+  "url": "https://restlessoptimist.co/book/roadmap",
+  "serviceType": "AI consulting for purpose-led businesses",
+  "description": "A 30-minute call on the pain points in your business, a written report on where AI could help and what to start with, then a second 30-minute call to go through it together.",
+  "provider": { "@id": "https://restlessoptimist.co/#sam-davis" },
+  "areaServed": "Worldwide",
+  "offers": { "@type": "Offer", "price": "250", "priceCurrency": "AUD", "url": "https://restlessoptimist.co/book/roadmap" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://restlessoptimist.co/#sam-davis",
+  "name": "Samuel Caradog Davis",
+  "honorificPrefix": "Dr",
+  "alternateName": ["Sam Davis", "Dr Sam Davis", "Crads"],
+  "url": "https://restlessoptimist.co/about",
+  "image": "https://restlessoptimist.co/assets/about/sam-stage-face.jpg",
+  "jobTitle": "AI systems builder and data scientist",
+  "homeLocation": { "@type": "Place", "name": "Ffestiniog, Gwynedd, Wales" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Manchester" },
+    { "@type": "CollegeOrUniversity", "name": "University of Sydney" }
+  ],
+  "knowsAbout": ["Applied AI", "Claude Code", "AI agents", "Bayesian statistics", "Environmental data science"],
+  "sameAs": [
+    "https://www.linkedin.com/in/samuel-davis4",
+    "https://github.com/cradsdavis-cell"
+  ]
+}
+</script>
+</head>
+<body>
+<span data-sc-progress></span>
+<main>
+
+<!-- 1. FIRST SCREEN: who, what, and which door is yours -->
+<section class="start wrap" id="start" data-sc-act="flow" data-folio="Start here" aria-labelledby="hero-h">
+  <header class="mast">
+    <p class="word"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></p>
+    <nav aria-label="Site"><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/about">About</a></nav>
+  </header>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Ffestiniog, Wales &middot; for the UK and Australia</p>
+      <h1 class="h-serif" id="hero-h">We help businesses and organisations put AI to work, and help everyone else make sense of it.</h1>
+      <p class="lede">Our founder, Dr Sam Davis, trained as a scientist: maths and physics at Manchester, the European Space Agency at 22, then a PhD in environmental data science in Sydney.</p>
+    </div>
+    <figure class="plate" style="margin:0"><img data-sc-parallax="-0.5" src="/assets/hero-presenting.jpg" alt="Sam Davis presenting at a lectern" width="650" height="520"></figure>
+  </div>
+  <div class="branch" aria-hidden="true"><svg id="tree"></svg></div>
+  <div class="doorset">
+    <article class="door">
+      <p class="who eyebrow">If you run a business</p>
+      <h2>Start with an hour on everything that&rsquo;s slow or stuck.</h2>
+      <p class="price"><b>Roadmap call and report</b> &middot; A$250<br>Then a Guided Setup &middot; A$700</p>
+      <a class="go" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
+    </article>
+    <article class="door">
+      <p class="who eyebrow">If you have a project</p>
+      <h2>Bring us the messy problem with a deadline.</h2>
+      <p class="price"><b>A 20-minute call</b>, then a fixed quote<br>in writing before any work starts</p>
+      <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us about the project <span aria-hidden="true">&rarr;</span></a>
+    </article>
+    <article class="door">
+      <p class="who eyebrow">If you&rsquo;d rather read</p>
+      <h2>Or read along, one letter every Thursday.</h2>
+      <p class="price"><b>Free</b>, and one click to leave</p>
+      <form class="letterform" novalidate><label class="sr-only" for="email-top">Email address</label>
+        <input id="email-top" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+        <p class="fstatus" role="status" aria-live="polite"></p></form>
+    </article>
+  </div>
+</section>
+
+<!-- 2. PROOF: the clients' own words, then the partners -->
+<section class="voices" id="voices" data-sc-act="flow" data-folio="In their words" aria-labelledby="voices-h">
+  <div class="wrap">
+    <h2 class="eyebrow" id="voices-h">In their words</h2>
+    <ul class="faces" data-sc-in data-sc-stagger="70">
+      <li><blockquote>&ldquo;I&rsquo;m getting at least a day a week more work done, potentially a lot more than that.&rdquo;</blockquote>
+        <div class="who"><img src="/assets/faces/nim-zappert.jpg" alt="" width="52" height="52" loading="lazy"><p><b>Nim Zappert</b>Founder, Authentic Selling and AfriBeads</p></div></li>
+      <li><blockquote>&ldquo;&hellip;saving myself a good 10 hours a week. Sam meets you exactly where you are.&rdquo;</blockquote>
+        <div class="who"><img src="/assets/faces/alex-mills.jpg" alt="" width="52" height="52" loading="lazy"><p><b>Alex Mills</b>Founder, Alex Mills Social</p></div></li>
+      <li><blockquote>&ldquo;That&rsquo;s saving us a minimum of two hours per presentation.&rdquo;</blockquote>
+        <div class="who"><img src="/assets/faces/aarti-soni.jpg" alt="" width="52" height="52" loading="lazy"><p><b>Aarti Soni</b>Co-founder, Tap4Change</p></div></li>
+      <li><blockquote>&ldquo;I recommend Sam&rsquo;s AI EA system to every business owner I know. This is an investment you will never regret.&rdquo;</blockquote>
+        <div class="who"><img src="/assets/faces/abbey-pantano.jpg" alt="" width="52" height="52" loading="lazy"><p><b>Abbey Pantano</b>Founder, The Impact Collab</p></div></li>
+      <li><blockquote>&ldquo;After my first block with Sam I booked a second one on the spot, and told him to put his price up.&rdquo;</blockquote>
+        <div class="who"><img src="/assets/faces/samantha-philpot.jpg" alt="" width="52" height="52" loading="lazy"><p><b>Samantha Philpot</b>Founder, Find Your People</p></div></li>
+    </ul>
+    <div class="partners" data-sc-in data-sc-stagger="60">
+      <p class="eyebrow">Partners</p>
+      <a href="https://tap4change.org/brands/crads-ai" target="_blank" rel="noopener"><img src="/assets/partners/tap4change.svg" alt="Tap4Change" width="919" height="135" style="max-height:30px" loading="lazy"></a>
+      <a href="https://pitchclub.au/" target="_blank" rel="noopener"><img class="tall" src="/assets/partners/pitch-club.png" style="max-height:80px" alt="The Pitch Club" width="240" height="240" loading="lazy"></a>
+      <a href="https://impactcollab.com.au/" target="_blank" rel="noopener"><img class="tall" src="/assets/partners/impact-collab.svg" alt="The Impact Collab" width="1909" height="808" loading="lazy"></a>
+      <span class="logo"><img src="/assets/partners/climate-action-crew-mark.svg" alt="" width="580" height="484" loading="lazy"><span class="cac">Climate Action<br>Crew</span></span>
+      <a href="https://wildlycalm.org/" target="_blank" rel="noopener"><img src="/assets/partners/wildly-calm.png" alt="Wildly Calm" width="519" height="163" style="max-height:44px" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<!-- 3. THE THREE DOORS, IN FULL -->
+<section class="ways" id="ways" data-sc-act="flow" data-folio="Three ways in" aria-labelledby="ways-h">
+  <div class="wrap">
+    <header><h2 class="h-serif" id="ways-h">Three ways in</h2>
+      <p>Whichever is yours, the first step is small, priced in plain sight, and you can stop after it.</p></header>
+    <div class="waygrid">
+      <article class="way" data-sc-reveal="up" data-sc-reveal-at="0.04 0.30">
+        <p class="eyebrow">If you run a business</p>
+        <h3>Start with an hour on everything that&rsquo;s slow or stuck.</h3>
+        <p class="body">You walk us through the whole business for 30 minutes: what&rsquo;s slow, what&rsquo;s stuck, what&rsquo;s in your head. We write up where AI could help and what we&rsquo;d start with, then go through it with you on a second call. You keep the report, and you can stop there.</p>
+        <dl><div><dt>The AI roadmap</dt><dd>A$250<small>free if a partner gave you a code</small></dd></div>
+            <div><dt>Then, a Guided Setup</dt><dd>A$700</dd></div></dl>
+        <a class="go" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="way" data-sc-reveal="up" data-sc-reveal-at="0.08 0.34">
+        <p class="eyebrow">If you have a project</p>
+        <h3>Bring us the messy problem with a deadline.</h3>
+        <p class="body">A 20-minute call first, where we&rsquo;ll tell you whether AI is even the right tool. Sometimes it isn&rsquo;t. If it is, you get a fixed quote in writing before any work starts, and at the end, someone on your team who knows how to run it.</p>
+        <dl><div><dt>The first call</dt><dd>Free, 20 minutes</dd></div>
+            <div><dt>The project</dt><dd>Quoted in writing</dd></div></dl>
+        <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us about the project <span aria-hidden="true">&rarr;</span></a>
+      </article>
+      <article class="way" data-sc-reveal="up" data-sc-reveal-at="0.12 0.38">
+        <p class="eyebrow">If you&rsquo;d rather read</p>
+        <h3>Or read along, one letter every Thursday.</h3>
+        <p class="body">One essay and three bits of AI news worth your time, short enough to read over a coffee. Free, and one click to leave.</p>
+        <dl><div><dt>The Thursday letter</dt><dd>Free</dd></div></dl>
+        <form class="letterform" novalidate><label class="sr-only" for="email-ways">Email address</label>
+          <input id="email-ways" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Subscribe</button>
+          <p class="fstatus" role="status" aria-live="polite"></p></form>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. THE RANGE: eight photographs as a deck of prints, sifted through one at a time -->
+<section class="range" id="range" data-sc-act="pin" data-sc-span="9.8" data-folio="The range" aria-labelledby="range-h">
+  <div class="rstage" data-sc-stage>
+    <h2 class="sr-only" id="range-h">The range: projects from orbit to a bookshelf</h2>
+
+    <figure class="rf" data-iw="1400" data-ih="1400" data-earth="1">
+      <div class="cam"><img data-src="/assets/f1-earth.webp" alt="The Earth from space, with Australia in daylight" width="1400" height="1400" decoding="async"><canvas class="orbit" aria-hidden="true"></canvas></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>01</i>Orbit &middot; European Space Agency</p>
+        <h3>FLEX satellite</h3>
+        <p class="cap">Summer 2019: our founder, aged 22, at the European Space Agency. His job was to work out how much fuel this satellite would need to last its whole mission.</p>
+      </div><p class="credit">Earth: NASA EPIC</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.55">
+      <div class="cam"><img data-src="/assets/f1b-antenna.webp" alt="A flat antenna panel: small gold squares in curved rows on a dark circuit board" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>02</i>One panel &middot; Satellite Catapult</p>
+        <h3>Antenna array optimisation</h3>
+        <p class="cap">2021, six months at the Satellite Applications Catapult. Lots of small antennas can work as one, and where each one sits changes the beam. He taught himself the physics, then wrote a genetic algorithm to search the layouts, because trying every one would take ten times the age of the Universe.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.36">
+      <div class="cam"><img data-src="/assets/f2-nsw.webp" alt="Eucalyptus forest at dusk in New South Wales, a koala asleep in the fork of a tall gum" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>03</i>New South Wales &middot; the PhD</p>
+        <h3>Species distribution modelling</h3>
+        <p class="cap">Half of his PhD came down to one question: how patchy can wildlife records get before a map made from them lies to you? He tested it on more than 400 real datasets.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="1200" data-ih="1200" data-ay="0.556" data-plume="0.701 0.653" data-crop-x="0.701">
+      <div class="cam"><img data-src="/assets/f3-reef.webp" alt="The Great Barrier Reef seen from orbit" width="1200" height="1200" decoding="async"><canvas class="plume" aria-hidden="true"></canvas></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>04</i>The sea &middot; the PhD</p>
+        <h3>Marine cloud brightening</h3>
+        <p class="cap">Then the other half. A boat off the Great Barrier Reef, spraying a fine mist of seawater to brighten clouds and shade the coral. The mist spread wider than any of the land-based rules said it would.</p>
+      </div><p class="credit">Reef: NASA/GSFC/LaRC/JPL, MISR Team &middot; plume drawn for illustration</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.73">
+      <div class="cam"><img data-src="/assets/f4-seabed.webp" alt="Sea pens standing in soft mud on the seabed, lit by a survey camera" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>05</i>The seabed &middot; Alan Turing Institute</p>
+        <h3>Sea pen detection</h3>
+        <p class="cap">December 2022, one week at the Alan Turing Institute. A team of ten taught a computer to find sea pens in murky seabed video for Cefas, the UK government&rsquo;s marine science agency. His job was keeping five teams of AI people pointed at what the marine scientists needed.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.759">
+      <div class="cam"><img data-src="/assets/f5-vans.webp" alt="Three white vans idling at dawn behind a small commercial kitchen, its back door lit" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>06</i>A test business &middot; Greener Edge</p>
+        <h3>Carbon Tracker</h3>
+        <p class="cap">2025, a prototype for Greener Edge, a carbon consultancy in North Wales. You tell it about your day in plain words and it works out the CO&#8322;. One test he gave it: three vans and a kitchen.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.545">
+      <div class="cam"><img data-src="/assets/f6-box.webp" alt="A small home server on a bookshelf, one green light on, in a lamp-lit living room" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>07</i>One machine &middot; now</p>
+        <h3>Crads-AI</h3>
+        <p class="cap">Now. We set up AI assistants for purpose-led businesses, built around the way they already work. Alex Mills: &ldquo;saving myself a good 10 hours a week.&rdquo;</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="1500" data-ih="1125" data-ay="0.62" data-crop-x="0.62">
+      <div class="cam"><img data-src="/assets/f7-basecamp.webp" alt="Two tents at base camp under a glacier and snow peaks in Kyrgyzstan, evening light" width="1500" height="1125" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>08</i>The letter &middot; Thursdays</p>
+        <h3>Restless Optimist</h3>
+        <p class="cap">One essay and three bits of AI news, for anyone trying to make sense of where this is going. This photo is from base camp in Kyrgyzstan, in the essay &ldquo;Which love?&rdquo;</p>
+      </div><p class="credit">Photo: Sam Davis</p></figcaption>
+    </figure>
+
+    <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
+
+<!-- 5. THE ORDER FORM -->
+<section class="order" id="order" data-sc-act="flow" data-folio="Order form" aria-labelledby="order-h">
+  <div class="wrap sheet">
+    <div>
+      <p class="eyebrow">Order form</p>
+      <h2 class="h-serif" id="order-h">Three ways to start, and what each one costs.</h2>
+      <ol class="lines" data-sc-in data-sc-stagger="90">
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 l5 6 l11 -14" fill="none" stroke="#C8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="what"><h3>The AI roadmap</h3><p>Two 30-minute calls, and a written report within three working days of the first</p></div>
+          <p class="price">A$250<span>free if a partner gave you a code</span></p>
+          <a class="go" href="/book/roadmap">Book a time <span aria-hidden="true">&rarr;</span></a>
+          <p class="sub"><em>After the report: stop there, set it up with us, or have us build it.</em><a class="go" href="/offer">What those cost <span aria-hidden="true">&rarr;</span></a></p></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 l5 6 l11 -14" fill="none" stroke="#C8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="what"><h3>A project</h3><p>A 20-minute call, then a fixed quote in writing before any work starts</p></div>
+          <p class="price">Quoted per project</p>
+          <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Email us <span aria-hidden="true">&rarr;</span></a></li>
+        <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 l5 6 l11 -14" fill="none" stroke="#C8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div class="what"><h3>The Thursday letter</h3><p>One essay and three bits of AI news, every Thursday</p></div>
+          <p class="price">Free</p>
+          <form class="letterform" novalidate><label class="sr-only" for="email-order">Email address</label>
+            <input id="email-order" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit">Subscribe</button>
+            <p class="fstatus" role="status" aria-live="polite"></p></form></li>
+      </ol>
+      <div class="terms">
+        <h3>Terms: three rules we work by</h3>
+        <ol>
+          <li>We never hold your data. It lives in accounts in your name; what you type goes to Claude, on Anthropic&rsquo;s servers.</li>
+          <li>AI before you hire, never instead of hiring.</li>
+          <li>You sign off everything that goes out in your name.</li>
+        </ol>
+      </div>
+    </div>
+    <aside class="margin" aria-label="What a client said about the price">
+      <figure class="mnote"><blockquote>&ldquo;After my first block with Sam I booked a second one on the spot, and told him to put his price up. For what he helps you do, he&rsquo;s worth a lot more than he charges.&rdquo;</blockquote>
+        <figcaption><img src="/assets/faces/samantha-philpot.jpg" alt="" width="40" height="40" loading="lazy">Samantha Philpot, Find Your People</figcaption></figure>
+    </aside>
+  </div>
+  <div class="wrap"><footer class="foot">
+    <nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer></div>
+</section>
+</main>
+
+<nav class="folio" aria-label="Contents">
+  <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Start here</span></button>
+  <ol id="contents" hidden>
+    <li><a href="#start">Start here</a></li>
+    <li><a href="#voices">In their words</a></li>
+    <li><a href="#ways">Three ways in</a></li>
+    <li><a href="#range">The range</a></li>
+    <li><a href="#order">Order form</a></li>
+  </ol>
+</nav>
+
+<script>
+/* Reduced motion: the range does not pin; its eight prints lie one under another, each with its words. */
+(function(){
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var r=document.getElementById('range'); r.setAttribute('data-sc-act','flow'); r.removeAttribute('data-sc-span'); r.classList.add('rm');
+})();
+</script>
+<script src="/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* ---------------------------------------------------------------------------
+   The first screen: one line joins the three doors, drawn from door one across
+   to door three, dropping into each door to an amber ring. The leaf lives in
+   the masthead beside the wordmark and has no traces of its own.
+   Positions are measured from the real door columns, so it holds at any width. */
+(function(){
+  var svg=document.getElementById('tree'), NS='http://www.w3.org/2000/svg';
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, drawn=false;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var q in a)e.setAttribute(q,a[q]);(p||svg).appendChild(e);return e}
+  function build(){
+    var box=svg.parentNode; if(getComputedStyle(box).display==='none') return;
+    var doors=document.querySelectorAll('.doorset .door'), b0=box.getBoundingClientRect();
+    var xs=[].map.call(doors,function(d){return d.getBoundingClientRect().left-b0.left});
+    var H=box.clientHeight, W=box.clientWidth, yb=6, ye=H-12, c=12, L=xs[0], R=xs[xs.length-1];
+    svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='';
+    var paths=[[el('path',{d:'M'+L+' '+ye+'V'+yb+'H'+(R-c)+'L'+R+' '+(yb+c)+'V'+ye,'class':'trace'}),.25,1.4]];
+    xs.slice(1,-1).forEach(function(x){var f=(x-L)/Math.max(1,R-L);
+      paths.push([el('path',{d:'M'+(x-c)+' '+yb+'L'+x+' '+(yb+c)+'V'+ye,'class':'trace'}),.25+f*1.15,.4]);});
+    var rings=xs.map(function(x){return el('circle',{cx:x,cy:ye,r:5,'class':'ring'})});
+    if(reduce||drawn) return;
+    drawn=true;
+    paths.forEach(function(q){var p=q[0], len=p.getTotalLength(); p.style.strokeDasharray=len; p.style.strokeDashoffset=len;
+      p.style.transition='stroke-dashoffset '+q[2]+'s cubic-bezier(.45,0,.2,1) '+q[1]+'s';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.strokeDashoffset=0})});});
+    rings.forEach(function(r,i){var f=(xs[i]-L)/Math.max(1,R-L); r.style.opacity=0; r.style.transition='opacity .35s ease-out '+(i===0?.2:.55+f*1.1)+'s';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){r.style.opacity=1})});});
+  }
+  build();
+  var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawn=true;build()},120)});
+})();
+
+/* ---------------------------------------------------------------------------
+   THE RANGE. Eight photographs as a deck of full-screen prints. The top print
+   fills the screen with its words on it, and the photograph drifts in a little
+   while they are read; then the scroll slides it off to the right with a turn,
+   words and all, its bone border showing, and the next print rises off the
+   pile underneath until it fills the screen. Scroll drives all of it, so it runs at the
+   reader's pace and reverses on the way back up. */
+(function(){
+  var sec=document.getElementById('range'), stage=sec.querySelector('.rstage'), RM=sec.classList.contains('rm');
+  var rail=[].slice.call(sec.querySelectorAll('.rail b'));
+  var F=[].slice.call(sec.querySelectorAll('.rf')).map(function(el){
+    function pair(a,d){var v=(el.getAttribute(a)||'').split(' ').map(parseFloat);return v.length===2&&!isNaN(v[0])?v:d}
+    return {el:el, cam:el.querySelector('.cam'), img:el.querySelector('.cam img'), cap:el.querySelector('.rcopy'),
+      txt:el.querySelector('.txt'), iw:+el.getAttribute('data-iw'), ih:+el.getAttribute('data-ih'), earth:el.hasAttribute('data-earth'),
+      ax:parseFloat(el.getAttribute('data-ax')||0.5), ay:parseFloat(el.getAttribute('data-ay')||0.5), plume:pair('data-plume',null),
+      cropX:el.hasAttribute('data-crop-x')?parseFloat(el.getAttribute('data-crop-x')):0.5, canvas:el.querySelector('canvas')};
+  });
+  var PL=F.filter(function(f){return f.plume})[0], PI=F.indexOf(PL);   // the print with the boat's plume
+  var N=F.length, U=1.15, HOLD=0.62, LAST=0.75, DEPTH=3.6, TRAVEL=(N-1)*U+LAST;
+  // how each print lies in the pile when it is not on top: its tilt (degrees) and offset (share of the screen)
+  var ROT=[-2.6,2.1,-1.6,2.8,-2.2,1.7,-2.9,1.4], JX=[.010,-.012,.013,-.008,.011,-.013,.008,-.010], JY=[.012,.016,-.010,.014,.013,-.011,.015,.010];
+  var W=0,H=0,dpr=1;
+
+  function layout(){
+    dpr=Math.min(2,window.devicePixelRatio||1);
+    W=stage.clientWidth; H=stage.clientHeight;
+    F.forEach(function(f){
+      var w=RM?f.el.clientWidth:W, h=RM?f.el.clientHeight:H, L; f.w=w; f.h=h;
+      if(f.earth){ var D=w>=h?h:Math.min(w*1.18,h*0.78); L={l:w>=h?w-D*0.947:(w-D)/2, t:w>=h?0:h*0.06, dw:D, dh:D}; }
+      else{ var k=Math.max(w/f.iw,h/f.ih), dw=f.iw*k, dh=f.ih*k;
+        // portrait shows a narrow slice: centre it on the subject (data-crop-x)
+        L={l:w<h?Math.min(0,Math.max(w-dw,w/2-f.cropX*dw)):(w-dw)*f.ax, t:(h-dh)*f.ay, dw:dw, dh:dh}; }
+      f.L=L; var st=f.img.style; st.left=L.l+'px'; st.top=L.t+'px'; st.width=L.dw+'px'; st.height=L.dh+'px';
+      st.transformOrigin=(w/2-L.l)+'px '+(h/2-L.t)+'px';                // drift about the screen's centre, like the overlays
+      if(f.canvas){ f.canvas.width=Math.round(w*dpr); f.canvas.height=Math.round(h*dpr); f.canvas.style.transformOrigin='50% 50%'; }
+    });
+  }
+
+  /* --- motion inside two prints: FLEX's orbit, and the plume off the boat --- */
+  function drawOrbit(f,ms){
+    var x=f.canvas.getContext('2d'), L=f.L, cx=L.l+0.503*L.dw, cy=L.t+0.4996*L.dh, R=0.4096*L.dw, a=R*1.13, b=a*0.5, rot=0.12, T=8000;
+    function pt(t){var ex=b*Math.cos(t), ey=-a*Math.sin(t);return {x:cx+ex*Math.cos(rot)-ey*Math.sin(rot), y:cy+ex*Math.sin(rot)+ey*Math.cos(rot), front:Math.cos(t)<0};}
+    function hid(p){return !p.front&&Math.hypot(p.x-cx,p.y-cy)<R;}
+    x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,f.w,f.h);
+    for(var i=0;i<360;i++){var p0=pt(i/360*6.2832), p1=pt((i+1)/360*6.2832); if(hid(p0)) continue;
+      x.strokeStyle=p0.front?'rgba(255,255,255,.42)':'rgba(255,255,255,.16)'; x.lineWidth=p0.front?1.3:1;
+      x.beginPath(); x.moveTo(p0.x,p0.y); x.lineTo(p1.x,p1.y); x.stroke();}
+    var t=(RM?1.15:(0.55+(ms%T)/T))*6.2832;
+    for(var k=0;k<110;k++){var p=pt(t-k*0.01); if(hid(p)) continue;
+      x.fillStyle='rgba(255,214,150,'+(0.7*(1-k/110))+')'; x.beginPath(); x.arc(p.x,p.y,2.6*(1-k/140),0,7); x.fill();}
+    var s=pt(t); if(!hid(s)){x.save(); x.shadowColor='rgba(255,190,110,.95)'; x.shadowBlur=26; x.fillStyle='#FFE2B8'; x.beginPath(); x.arc(s.x,s.y,5,0,7); x.fill(); x.restore();}
+  }
+  var P=[], plast=0;
+  function gauss(){var u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v);}
+  function drawPlume(f,now,emit){
+    var x=f.canvas.getContext('2d'), L=f.L, sc=L.dw/1440, bx=L.l+f.plume[0]*L.dw, by=L.t+f.plume[1]*L.dh;
+    var wx=-0.72, wy=-0.69, px=-wy, py=wx, U2=46*sc, life=7.5;
+    var dt=Math.max(0,Math.min(.05,(now-plast)/1000)); plast=now;
+    if(emit&&P.length===0) for(var m0=0;m0<1400;m0++) P.push({age:Math.random()*life,g:gauss(),h:gauss()*0.35,sz:0.6+Math.random()*0.8});
+    if(emit) for(var n=0;n<14;n++) P.push({age:0,g:gauss(),h:gauss()*0.35,sz:0.6+Math.random()*0.8});
+    x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,f.w,f.h); x.globalCompositeOperation='lighter';
+    for(var i=P.length-1;i>=0;i--){var q=P[i]; q.age+=dt; if(q.age>life){P.splice(i,1);continue;}
+      var d=U2*q.age/sc, sig=(3+0.42*Math.pow(d,1.08))*sc, wob=Math.sin(q.age*1.7+q.g*3)*sig*0.08; d*=sc;
+      var X=bx+wx*d+px*(q.g*sig+wob), Y=by+wy*d+py*(q.g*sig+wob)+q.h*sig*0.3;
+      var fr=q.age/life, al=0.2*(1-fr*0.85)*(fr<0.05?fr/0.05:1), r=(2.5+17*fr)*q.sz*sc;
+      var gr=x.createRadialGradient(X,Y,0,X,Y,r); gr.addColorStop(0,'rgba(235,248,255,'+al+')'); gr.addColorStop(1,'rgba(235,248,255,0)');
+      x.fillStyle=gr; x.beginPath(); x.arc(X,Y,r,0,7); x.fill();}
+    x.globalCompositeOperation='source-over';
+    x.fillStyle='rgba(255,255,255,.95)'; x.beginPath(); x.ellipse(bx,by,5*sc+1,2.2*sc+.5,-0.75,0,7); x.fill();
+    x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=1; x.beginPath(); x.moveTo(bx+5*sc,by+5*sc); x.lineTo(bx+26*sc,by+24*sc); x.stroke();
+  }
+
+  function clamp(v){return v<0?0:v>1?1:v}
+  function smooth(v){v=clamp(v);return v*v*v*(v*(v*6-15)+10)}
+  function win(v,a,b){return clamp((v-a)/(b-a))}
+
+  /* one print, words and all, at depth d in the pile (0 = on top and full screen, below 0 = sliding off); hold drifts the photograph in */
+  function place(f,i,d,hold){
+    var tx, ty, r, sc, br=1, op=1;
+    if(d<0){ var e=smooth(-d), rad; r=10*e; rad=r*Math.PI/180;
+      tx=e*(W/2+(W*Math.cos(rad)+H*Math.sin(rad))/2+40); ty=-0.06*H*e; sc=1-0.02*e; }
+    else{ var m=Math.min(d,1), dd=Math.min(d,3); r=ROT[i]*m; tx=JX[i]*W*dd; ty=JY[i]*H*dd; sc=1-0.08*m-0.035*(dd-m); br=1-0.38*m-0.12*(dd-m); op=clamp(DEPTH-d); }
+    var c=f.el.style;
+    c.transform=d===0?'none':'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) rotate('+r.toFixed(2)+'deg) scale('+sc.toFixed(4)+')';
+    c.filter=br<0.999?'brightness('+br.toFixed(3)+')':'none'; c.opacity=op.toFixed(3);
+    var z='scale('+(1+0.035*smooth(hold)).toFixed(4)+')'; f.img.style.transform=z; if(f.canvas) f.canvas.style.transform=z;
+  }
+
+  layout(); addEventListener('resize',layout);
+
+  if(RM){ // eight still photographs, each with its words; one still frame of each overlay
+    F.forEach(function(f,i){f.el.classList.add('on'); place(f,i,0,0);});
+    document.fonts&&document.fonts.ready.then(layout);
+    setTimeout(function(){ drawOrbit(F[0],0); for(var j=0;j<2600;j++)P.push({age:Math.random()*7.5,g:gauss(),h:gauss()*.35,sz:.6+Math.random()*.8}); plast=performance.now(); drawPlume(PL,plast,false); },300);
+    return;
+  }
+
+  var lastSig='';
+  function tick(now){
+    var p=parseFloat(sec.style.getPropertyValue('--sc-p'))||0, s=p*TRAVEL;
+    var k=Math.min(N-1,Math.floor(s/U)), last=k===N-1, local=clamp(last?(s-(N-1)*U)/LAST:(s-k*U)/U);
+    var h=last?local:clamp(local/HOLD), fl=last?0:win(local,HOLD,1), e=smooth(fl);
+    for(var i=0;i<N;i++){
+      var f=F[i], d=i<k?-1:(i===k?-fl:i-k-e), vis=i>=k&&d<DEPTH&&!(i===k&&fl>=1);
+      if(f.el.classList.contains('on')!==vis) f.el.classList.toggle('on',vis);
+      f.el.style.zIndex=N-i;
+      if(vis) place(f,i,d,i===k?h:0);
+    }
+    // overlays: the orbit while FLEX is showing, the plume while its print is on or nearly on top
+    if(F[0].el.classList.contains('on')) drawOrbit(F[0],now);
+    if(PL.el.classList.contains('on')&&PI-k-e<0.5) drawPlume(PL,now,true); else plast=now;
+
+    rail.forEach(function(b,i){var o=i===(fl>0.5?k+1:k); if(b.classList.contains('on')!==o) b.classList.toggle('on',o);});
+    var sig=k+':'+h.toFixed(2)+':'+fl.toFixed(2);
+    if(sig!==lastSig){ stage.setAttribute('data-sc-verify-state',sig); lastSig=sig; }
+    requestAnimationFrame(tick);
+  }
+  document.fonts&&document.fonts.ready.then(layout);
+  requestAnimationFrame(tick);
+})();
+
+/* ---------------------------------------------------------------------------
+   The range's photographs (about 3.9 MB) load once the reader is within two
+   screens of it, not on arrival. Native lazy loading can't do this here: the
+   zoom scales the prints up, so the browser counts them as near the screen. */
+(function(){
+  var r=document.getElementById('range'); if(!r) return;
+  var imgs=[].slice.call(r.querySelectorAll('img[data-src]'));
+  function go(){imgs.forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});}
+  if(!('IntersectionObserver' in window)){go();return;}
+  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){go();io.disconnect();}},{rootMargin:'200% 0px 200% 0px'});
+  io.observe(r);
+})();
+
+/* ---------------------------------------------------------------------------
+   The folio: names the section you are in; tap it for the contents. */
+(function(){
+  var nav=document.querySelector('.folio'), btn=nav.querySelector('button'), list=nav.querySelector('ol'), ti=nav.querySelector('.ftitle');
+  var secs=[].slice.call(document.querySelectorAll('[data-folio]')), cur='';
+  function upd(){ var mid=innerHeight*0.5, pick=secs[0];
+    for(var i=0;i<secs.length;i++) if(secs[i].getBoundingClientRect().top<=mid) pick=secs[i];
+    var f=pick.getAttribute('data-folio'); if(f!==cur){cur=f; ti.textContent=f;}
+    var r=scrollY<80; if(r!==nav.classList.contains('rest')){nav.classList.toggle('rest',r); if(r) close();} }
+  addEventListener('scroll',function(){requestAnimationFrame(upd);},{passive:true}); addEventListener('resize',upd); upd();
+  function close(){list.hidden=true;btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=list.hidden;list.hidden=!o;btn.setAttribute('aria-expanded',String(o));});
+  list.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!list.hidden){close();btn.focus();}});
+})();
+
+/* ---------------------------------------------------------------------------
+   The letter sign-up (same endpoint and messages as the live site). */
+(function(){
+  var MSG={sent:'Nearly there. Check your inbox for a link to confirm.',invalid:'That email doesn’t look right. Give it another go?',
+    slow:'Too many tries. Give it 15 minutes and try again.',error:'Something went wrong on our end. Email sam@crads-ai.com and we’ll add you by hand.'};
+  [].forEach.call(document.querySelectorAll('.letterform'),function(form){
+    var st=form.querySelector('.fstatus'), bt=form.querySelector('button');
+    form.addEventListener('submit',function(e){
+      e.preventDefault(); var email=form.email.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent=MSG.invalid;return;}
+      bt.disabled=true;
+      fetch('/api/newsletter/subscribe',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:email,source:location.pathname,website:form.website.value})})
+      .then(function(r){if(r.ok){form.reset();st.textContent=MSG.sent;return;}st.textContent=r.status===400?MSG.invalid:r.status===429?MSG.slow:MSG.error;})
+      .catch(function(){st.textContent=MSG.error;}).then(function(){bt.disabled=false;});
+    });
+  });
+})();
+</script>
+</body>
+</html>

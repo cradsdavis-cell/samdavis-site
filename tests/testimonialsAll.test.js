@@ -1,8 +1,8 @@
 // Every testimonials section lists every testimonial (Sam, 12 Nov 2026:
 // "Whenever you see a What clients say section, ALL of the testimonials need
 // to be listed"). The rendered strips take the whole set from
-// lib/testimonialsRender.js; the homepage carousel is static, so it is checked
-// against that set by name.
+// lib/testimonialsRender.js; the home page's list is static, so it is checked
+// against that set by name and by wording.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -21,11 +21,24 @@ test('no strip picks a subset of the quotes', () => {
   }
 });
 
-test('the homepage carousel carries every testimonial', () => {
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-  const proof = html.slice(html.indexOf('id="proof"'), html.indexOf('</section>', html.indexOf('id="proof"')));
-  const shown = [...proof.matchAll(/<span class="t-name">([^<]*)<\/span>/g)].map((m) => m[1]);
-  assert.deepStrictEqual([...shown].sort(), [...allNames].sort());
+// 5 Dec 2026: the business home page is home/index.html (Restless Optimist),
+// and "In their words" there is a static list with each client's face. It
+// still names every client in the published set, and every sentence shown is
+// that client's own, word for word (an excerpt may be shorter, never reworded).
+const decode = (t) => t.replace(/<[^>]+>/g, '').replace(/&rsquo;|&lsquo;|\u2019/g, "'").replace(/&ldquo;|&rdquo;|&hellip;/g, '').trim();
+test('the home page quotes: every client in the published set, in their own words', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'home/index.html'), 'utf8');
+  const voices = html.slice(html.indexOf('id="voices"'), html.indexOf('</section>', html.indexOf('id="voices"')));
+  const items = [...voices.matchAll(/<li><blockquote>([\s\S]*?)<\/blockquote>[\s\S]*?<b>([^<]+)<\/b>/g)];
+  assert.deepStrictEqual(items.map((m) => m[2]).sort(), [...allNames].sort(), 'every named client, and nobody else');
+  const plain = render.replace(/\u2019/g, "'");
+  for (const [, quote, name] of items) {
+    const own = plain.slice(plain.lastIndexOf('quote:', plain.indexOf(`name: "${name}"`)), plain.indexOf(`name: "${name}"`));
+    for (const sentence of decode(quote).split(/(?<=[.!?])\s+/)) {
+      assert.ok(own.includes(sentence.replace(/\.$/, '')), `${name}: not in their published quote: "${sentence}"`);
+    }
+  }
+  assert.strictEqual((voices.match(/<blockquote>/g) || []).length, items.length, 'no quote without a name');
 });
 
 test('every rendered strip is the homepage carousel (Sam, 12 Nov 2026)', () => {

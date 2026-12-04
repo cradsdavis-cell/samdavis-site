@@ -1,62 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
-<link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Restless Optimist, No. 2 · Sam Davis</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No. 2: When should you turn back? &middot; Restless Optimist, by Dr Sam Davis</title>
 <meta name="description" content="On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.">
-<link rel="stylesheet" href="/lib/site.css">
-<script defer src="/lib/site.js"></script>
-<link rel="canonical" href="https://crads-ai.com/newsletter/2">
+<link rel="canonical" href="https://restlessoptimist.co/newsletter/2">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Crads-AI">
-<meta property="og:url" content="https://crads-ai.com/newsletter/2">
+<meta property="og:site_name" content="Restless Optimist">
+<meta property="og:url" content="https://restlessoptimist.co/newsletter/2">
 <meta property="og:title" content="Restless Optimist, No. 2 · Sam Davis">
 <meta property="og:description" content="On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.">
-<meta property="og:image" content="https://crads-ai.com/writing/what-comes-after-agents/og.jpg">
+<meta property="og:image" content="https://restlessoptimist.co/writing/what-comes-after-agents/og.jpg">
 <meta name="author" content="Sam Davis">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/ro.css">
+<link rel="stylesheet" href="/ro-essay.css">
 <style>@media (max-width:620px){ .container{width:100%!important;border-radius:0!important} .px{padding-left:22px!important;padding-right:22px!important} .newsletter-web{background:#F1ECDC;}</style>
+<script defer src="/lib/analytics.js"></script>
 </head>
-<body>
-
-<nav class="site-nav-bar" aria-label="Primary">
-  <a href="/" class="brand" aria-label="crads-ai home">
-    <img src="/lib/img/sam-illustration-sm.png" alt="">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-  </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
-    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
-  </button>
-  <div class="nav-links" id="site-nav-links">
-    <a href="/how-it-works" class="nav-simple">How it works</a>
-    <div class="nav-group" data-open="false">
-      <a href="/offer" class="nav-trigger">Work with me</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work with me pages">▾</button>
-      <div class="nav-menu">
-        <a href="/book/roadmap">The AI roadmap</a>
-        <a href="/offer">Pricing</a>
-        <a href="/book/done-for-you">Done for you</a>
-        <a href="/membership">Membership</a>
-      </div>
-    </div>
-    <div class="nav-group" data-open="false">
-      <a href="/guides" class="nav-trigger current">Read</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Read pages">▾</button>
-      <div class="nav-menu">
-        <a href="/guides">Guides</a>
-        <a href="/writing">Writing</a>
-        <a href="/newsletter" class="current">Restless Optimist</a>
-        <a href="/docs">Docs</a>
-      </div>
-    </div>
-    <a href="/about" class="nav-simple">About</a>
-    <a href="/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
+<body class="essay-page">
+<span data-sc-progress></span>
+<header class="wrap">
+  <div class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></a>
+    <nav aria-label="Site"><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/about">About</a></nav>
   </div>
-</nav>
+</header>
 
-<main class="newsletter-web" data-issue="2" data-date="22 October 2026" data-subject="When should you turn back?">
+<div id="top">
+<div class="wrap">
+<header class="lhead" data-folio="No. 2: When should you turn back?">
+  <p class="eyebrow"><a href="/newsletter" style="color:inherit">Restless Optimist</a> &middot; No. 2 &middot; 22 October 2026</p>
+  <h1 class="h-serif" style="font-family:var(--serif);font-size:clamp(36px,4.4vw,60px);letter-spacing:-.02em;line-height:1.04">When should you turn back?</h1>
+</header>
+</div>
+<section class="issue-band" aria-label="The letter">
+  <div class="wrap"><div class="issue-wrap"><p class="issue-cap">As it went out by email.</p></div></div>
+  <div class="newsletter-web">
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F1ECDC;"><tr><td align="center" style="padding:28px 12px;">
 <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background:#FAF7EE;border:1px solid #CDD5C2;border-radius:14px;">
@@ -78,14 +62,14 @@
 
 <tr><td class="px" style="padding:24px 40px 0;">
 <p style="margin:0 0 14px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#A4582C;">The essay</p>
-<a href="https://crads-ai.com/writing/when-should-you-turn-back" style="text-decoration:none;"><img src="https://crads-ai.com/writing/when-should-you-turn-back/earnslaw-river.jpg" width="520" height="358" alt="A turquoise braided river running through a green valley towards snow-capped peaks under a clear blue sky" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:10px;"></a>
-<p class="h1" style="margin:22px 0 8px;font-family:'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;font-size:32px;line-height:1.1;font-weight:700;color:#173D2A;"><a href="https://crads-ai.com/writing/when-should-you-turn-back" style="color:#173D2A;text-decoration:none;">When Should You Turn Back?</a></p>
+<a href="/writing/when-should-you-turn-back" style="text-decoration:none;"><img src="https://restlessoptimist.co/writing/when-should-you-turn-back/earnslaw-river.jpg" width="520" height="358" alt="A turquoise braided river running through a green valley towards snow-capped peaks under a clear blue sky" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:10px;"></a>
+<p class="h1" style="margin:22px 0 8px;font-family:'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;font-size:32px;line-height:1.1;font-weight:700;color:#173D2A;"><a href="/writing/when-should-you-turn-back" style="color:#173D2A;text-decoration:none;">When Should You Turn Back?</a></p>
 <p style="margin:0 0 18px;font-family:'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;font-size:18px;font-style:italic;line-height:1.5;color:#45584C;">On wisdom, and whether a machine can know when to stop.</p>
 <p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#173D2A;">A few years ago I was in the Swiss Alps with my climbing partner, going to do a big mountaineering day out on the Joderhorn. We’d hiked in for about two or three hours and were nearly at the bottom of the route, about to start. Clouds came overhead, and it started hailing, only lightly.</p>
 <p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#173D2A;">I turned to my climbing partner and said, “I think we should turn back.”</p>
 <p style="margin:0 0 16px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;line-height:1.6;color:#173D2A;">We did. I just listened to my intuition. It felt like the right thing to do, even though at the time it wasn’t glaringly obvious that it was the call we should make.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0 4px;"><tr>
-<td style="border-radius:6px;background:#C2703D;"><a href="https://crads-ai.com/writing/when-should-you-turn-back" style="display:inline-block;padding:13px 24px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;color:#FAF7EE;text-decoration:none;border-radius:6px;">Read the essay · 8 min</a></td>
+<td style="border-radius:6px;background:#C2703D;"><a href="/writing/when-should-you-turn-back" style="display:inline-block;padding:13px 24px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:16px;font-weight:600;color:#FAF7EE;text-decoration:none;border-radius:6px;">Read the essay · 8 min</a></td>
 </tr></table>
 <p style="margin:12px 0 26px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:13px;color:#6E7C6F;">Built from my own ideas and stories, with Claude as a drafting partner.</p>
 </td></tr>
@@ -120,54 +104,53 @@
 </table>
 
 <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;"><tr><td class="px" style="padding:20px 40px 8px;font-family:Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:12px;line-height:1.6;color:#6E7C6F;text-align:center;">
-Want the next one? <a href="https://crads-ai.com/newsletter#subscribe" style="color:#6E7C6F;text-decoration:underline;">Sign up at crads-ai.com/newsletter</a><br>
-Sam Davis &middot; Crads-AI &middot; Sydney, Australia &middot; <a href="https://crads-ai.com" style="color:#6E7C6F;text-decoration:underline;">crads-ai.com</a><br>
+Want the next one? <a href="/newsletter#subscribe" style="color:#6E7C6F;text-decoration:underline;">Sign up at crads-ai.com/newsletter</a><br>
+Sam Davis &middot; Crads-AI &middot; Sydney, Australia &middot; <a href="https://restlessoptimist.co" style="color:#6E7C6F;text-decoration:underline;">crads-ai.com</a><br>
 News compiled with Claude's help and checked against the original sources.
 </td></tr></table>
 
 </td></tr></table>
 
-</main>
+</div>
+</section>
+</div>
 
-<footer class="site-footer wrap">
-  <div class="footer-contact">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-    <div><a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></div>
-    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
-    <div>+61 0493 302 154</div>
-    <div>Samuel Davis trading as Crads AI · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
-    <div class="location">Coogee, Sydney.</div>
+<section class="wrap" id="letter" data-folio="The Thursday letter" aria-labelledby="l-h">
+  <div class="after">
+    <aside class="letter">
+      <p class="eyebrow">The Thursday letter</p>
+      <h2 id="l-h">Or read along, one letter every Thursday.</h2>
+      <p class="body">One essay and three bits of AI news worth your time, short enough to read over a coffee. Free, and one click to leave.</p>
+      <form class="letterform" novalidate><label class="sr-only" for="email-e">Email address</label>
+        <input id="email-e" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+        <p class="fstatus" role="status" aria-live="polite"></p></form>
+    </aside>
+    <p class="back"><a class="go" href="/newsletter">Every issue <span aria-hidden="true">&rarr;</span></a></p>
   </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Work with me</h2>
-    <ul>
-      <li><a href="/book/roadmap">Book a roadmap</a></li>
-      <li><a href="/offer">Pricing</a></li>
-      <li><a href="/book/done-for-you">Done for you</a></li>
-      <li><a href="/membership">Membership</a></li>
-      <li><a href="/how-it-works">How it works</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Read</h2>
-    <ul>
-      <li><a href="/guides">Guides</a></li>
-      <li><a href="/writing">Writing</a></li>
-      <li><a href="/newsletter">Restless Optimist</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">The software</h2>
-    <ul>
-      <li><a href="/download">Download</a></li>
-      <li><a href="/docs">Docs</a></li>
-      <li><a href="/docs/faq">FAQ</a></li>
-      <li><a href="/docs/terms">Terms</a></li>
-      <li><a href="/docs/privacy-policy">Privacy</a></li>
-    </ul>
-  </div>
-</footer>
+</section>
 
+<section class="wrap" aria-label="Small print">
+  <footer class="foot">
+    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter" aria-current="page">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer>
+</section>
+
+<nav class="folio" aria-label="Contents">
+  <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">No. 2</span></button>
+  <ol id="contents" hidden>
+    <li><a href="#top">When should you turn back?</a></li>
+    <li><a href="#letter">The Thursday letter</a></li>
+  </ol>
+</nav>
+
+<script src="/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="/ro.js"></script>
 </body>
 </html>

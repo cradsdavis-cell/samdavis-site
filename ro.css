@@ -1,0 +1,128 @@
+/* Restless Optimist: the shared look for the inner pages (Projects, Websites,
+   Writing, About, Offer and Membership). Same tokens, masthead, small print and folio as the
+   home page, which still carries its own copy of these inline. On the port into
+   samdavis-site, the home page should take this file too. */
+
+/* ---------------------------------------------------------------- tokens */
+:root{
+  --ink:#173D2A; --bone:#FBFAF6; --paper:#F1EEE4; --amb:#C8862A; --soft:#4A5D53; --line:rgba(23,61,42,.16);
+  --sc-canvas:#FBFAF6; --sc-surface:#F1EEE4; --sc-ink:#173D2A; --sc-ink-soft:#4A5D53; --sc-accent:#C8862A; --sc-accent-ink:#173D2A;
+  --serif:'Fraunces',Georgia,serif; --body:Palatino,'Palatino Linotype','Book Antiqua',P052,Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --gut:clamp(22px,5.5vw,80px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bone);color:var(--ink)}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}
+a{color:inherit}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--gut)}
+.eyebrow{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:0}
+.h-serif{font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;letter-spacing:-.02em}
+.go{display:inline-block;font:600 14.5px/1.3 var(--sans);color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb);padding-bottom:3px}
+.go:hover,.go:focus-visible{color:var(--amb)}
+:focus-visible{outline:2px solid var(--amb);outline-offset:3px}
+[data-sc-progress]{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--amb);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* -------------------------------------------------------------- masthead */
+.mast{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:20px}
+.word{font-family:'Bodoni Moda',serif;font-variation-settings:'opsz' 96;font-weight:600;font-size:25px;letter-spacing:-.01em;margin:0;white-space:nowrap;text-decoration:none;color:var(--ink)}
+.word img{display:inline-block;height:36px;width:auto;vertical-align:-9px;margin-right:12px}
+.word span{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-left:14px;vertical-align:3px}
+.mast nav{display:flex;gap:30px}
+.mast nav a{font:500 14px var(--sans);text-decoration:none;padding:4px 0;border-bottom:1.5px solid transparent}
+.mast nav a:hover{color:var(--amb)}
+.mast nav a[aria-current=page]{border-bottom-color:var(--amb)}
+
+/* ------------------------------------------------------------ page head */
+.phead{padding:clamp(56px,9vh,104px) 0 clamp(48px,7vh,80px)}
+.phead h1{font-size:clamp(40px,4.4vw,64px);line-height:1.04;margin:18px 0 24px;max-width:14em;text-wrap:balance}
+.phead .lede{font-size:clamp(18px,1.45vw,21px);line-height:1.55;color:var(--soft);max-width:34em;margin:0 0 30px}
+
+/* a section's title line: heading left, a short note right, a rule under */
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:20px}
+.shead h2{font-size:clamp(30px,2.9vw,42px);line-height:1.06;margin:0}
+.shead p{margin:0;font:15px/1.5 var(--sans);color:var(--soft);max-width:30em}
+
+/* ------------------------------------------------- the Thursday letter form */
+.letterform{display:flex;max-width:360px;flex-wrap:wrap;position:relative}
+.letterform input[type=email]{flex:1;min-width:0;font:14px var(--sans);padding:10px 12px;border:1px solid var(--line);border-right:0;background:#fff;color:var(--ink);border-radius:0}
+.letterform button{font:600 14px var(--sans);padding:10px 16px;border:0;background:var(--ink);color:var(--bone);cursor:pointer;border-radius:0}
+.letterform button:hover{background:#0f2a1d}
+.letterform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fstatus{flex-basis:100%;font:13px/1.5 var(--sans);color:var(--soft);margin:8px 0 0;min-height:1px}
+
+/* ------------------------------- numbered steps on a line (Projects, Websites)
+   The line draws once the steps come into view, the rings landing in order.
+   The page adds class js to <html> in its head; ro.js adds .drawn. */
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px;position:relative;counter-reset:st}
+.steps::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);transform-origin:0 50%}
+.steps li{position:relative;padding-top:30px;counter-increment:st}
+.steps li::before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
+.steps li::after{content:"0" counter(st);position:absolute;right:0;top:12px;font:600 11.5px var(--sans);letter-spacing:.16em;color:var(--amb)}
+.steps strong{display:block;font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.012em;margin:0 0 12px}
+.steps span{display:block;font-size:17px;line-height:1.6;color:var(--soft)}
+.js .steps::before{transform:scaleX(0);transition:transform 1.3s cubic-bezier(.45,0,.2,1)}
+.js .steps li::before{opacity:0;transition:opacity .35s ease-out}
+.js .steps.drawn::before{transform:none}
+.js .steps.drawn li::before{opacity:1}
+.js .steps.drawn li:nth-child(1)::before{transition-delay:.05s}
+.js .steps.drawn li:nth-child(2)::before{transition-delay:.4s}
+.js .steps.drawn li:nth-child(3)::before{transition-delay:.75s}
+.js .steps.drawn li:nth-child(4)::before{transition-delay:1.1s}
+
+@media (max-width:1100px){ .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px} .steps::before{display:none} .steps li{border-top:2px solid var(--ink)} .js .steps li::before{opacity:1} }
+@media (max-width:900px){
+  .steps{grid-template-columns:1fr;gap:0;border-left:1.5px solid var(--ink);margin-left:4px;padding-left:24px}
+  .steps li{border-top:0;padding:0 0 30px}
+  .steps li::before{left:-31px;top:4px}
+  .steps li::after{display:none}
+}
+@media (prefers-reduced-motion:reduce){ .js .steps::before{transform:none;transition:none} .js .steps li::before{opacity:1;transition:none} }
+
+/* ------------------- two-column prose, a button, and a page's closing ask
+   (About, Websites, Offer, Membership): heading left, text right under a rule. */
+.duo{padding-top:clamp(80px,12vh,128px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px)}
+.duo h2{font-size:clamp(30px,2.9vw,42px);line-height:1.06;margin:0}
+.duo .body{border-top:1px solid var(--line);padding-top:22px}
+.duo p{font-size:18.5px;line-height:1.62;margin:0 0 18px;max-width:36em}
+.duo p a{text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.duo p a:hover{color:var(--amb)}
+.btn{display:inline-block;font:600 15px/1 var(--sans);color:var(--bone);background:var(--ink);text-decoration:none;padding:16px 24px;border:0;cursor:pointer}
+.btn:hover,.btn:focus-visible{background:#0f2a1d}
+.close{margin-top:clamp(80px,12vh,128px);border-top:2px solid var(--ink);padding-top:clamp(40px,6vh,64px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 60px;align-items:end}
+.close h2{font-size:clamp(32px,3.4vw,50px);line-height:1.06;margin:0;max-width:13em}
+.close .act{display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.close p{margin:0;font:15px/1.5 var(--sans);color:var(--soft)}
+.close p a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb);white-space:nowrap}
+.close p a:hover{color:var(--amb)}
+@media (max-width:900px){ .duo{grid-template-columns:1fr;gap:20px} .close{grid-template-columns:1fr} }
+
+/* ----------------------------------------------------------- small print */
+.foot{border-top:1px solid var(--line);margin-top:clamp(64px,10vh,112px);padding:28px 0 96px}
+.foot nav{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:18px}
+.foot nav a{font:500 14px var(--sans);text-decoration:none}
+.foot nav a:hover{color:var(--amb)}
+.small{font:13px/1.7 var(--sans);color:var(--soft);display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+.small p{margin:0}
+.small img{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:8px}
+
+/* ------------------------------------------------------- the folio pill */
+.folio{position:fixed;left:18px;bottom:18px;z-index:50;font-family:var(--sans)}
+/* out of the way until the visitor scrolls: on the first screen it would sit on the copy */
+.folio{transition:opacity .25s ease,transform .25s ease,visibility 0s linear 0s}
+.folio.rest{opacity:0;transform:translateY(8px);visibility:hidden;pointer-events:none;transition:opacity .25s ease,transform .25s ease,visibility 0s linear .25s}
+@media (prefers-reduced-motion:reduce){.folio,.folio.rest{transition:none}}
+.folio button{display:flex;gap:10px;align-items:center;font:500 12.5px var(--sans);background:var(--bone);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px 8px 12px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.folio button::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--amb)}
+.folio ol{position:absolute;left:0;bottom:46px;margin:0;padding:8px;list-style:none;background:var(--bone);border:1px solid var(--line);border-radius:12px;min-width:220px;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.folio ol a{display:block;padding:8px 10px;font-size:14px;text-decoration:none;border-radius:8px}
+.folio ol a:hover{background:var(--paper)}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width:900px){
+  .mast nav{display:none}
+  .shead{flex-direction:column;gap:10px}
+}
+@media (max-width:400px){ .word{font-size:22px} .word img{height:31px;vertical-align:-8px;margin-right:9px} .word span{margin-left:10px;font-size:10px} }
+@media (max-width:370px){ .word{font-size:20px} .word img{height:28px;vertical-align:-7px;margin-right:8px} .word span{margin-left:8px;font-size:9.5px} }

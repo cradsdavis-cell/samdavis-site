@@ -21,6 +21,16 @@
 // 2026-10-22 (site second pass): /offer is for business owners and says the
 // server only. The computer stays in one place on the site: the last item of
 // the how-it-works "Where it lives" list, in the software detail.
+//
+// 2026-12-05 (Restless Optimist): on /offer the "Where it lives" note is now
+// the "What else you pay for" section (id="costs"), and the home page lives at
+// home/index.html, so that is the home page scanned below. The Prices copy Sam
+// approved on 4 Dec 2026 (second-brain
+// drafts/restless-optimist-offer-membership-2026-12-04.md) writes the
+// Claude's-own-cloud option into that section in the open, with its limits,
+// where the 14 Oct page kept it in a closed "More options" fold. The test now
+// asks for what the approved copy says: the server first, then the cloud
+// option with its honest limits, and no computer.
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -28,37 +38,50 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const PAGES = [
-  'index.html', 'offer/index.html', 'how-it-works/index.html', 'about/index.html',
+  'home/index.html', 'offer/index.html', 'how-it-works/index.html', 'about/index.html',
   'book/walkthrough.html', 'book/guided-setup.html', 'lib/downloadPage.js', 'llms.txt',
   'guides/claude-remember-your-business/index.html', 'guides/ai-social-media-posts/index.html',
   'guides/ai-proposals-and-quotes/index.html',
 ];
 const LOCAL = /on this computer|on your own computer|or your own computer|local or hosted|hosted or local|same price either way|only awake when you are|free to run|if it lives on a server/i;
 
-const FOLD = /<details class="retainer-note more-options reveal-on-scroll">[\s\S]*?<\/details>/;
+// The hosting note: the first paragraph of the "What else you pay for" section.
+const COSTS = /<section\b[^>]*\bid="costs"[\s\S]*?<\/section>/;
+const WHERE = /<p>[\s\S]*?<\/p>/;
 
-const WHERE = /<strong>Where it lives\.<\/strong>[\s\S]*?<\/p>/;
+// The new pages write typographic characters as entities.
+const decode = (s) => s.replace(/&euro;/g, '€').replace(/&rsquo;|&#39;/g, "'").replace(/&nbsp;/g, ' ');
+const whereNote = (body) => {
+  const costs = body.match(COSTS);
+  const p = costs && costs[0].match(WHERE);
+  return p ? p[0] : null;
+};
 const LIVES_LOCAL = /<li><strong>Or on this computer, last on the list\.<\/strong>[^<]*<\/li>/;
 
 test('offer/index.html: Where it lives names the server only', () => {
-  const body = fs.readFileSync(path.join(ROOT, 'offer/index.html'), 'utf8');
-  const where = body.match(WHERE);
+  const body = decode(fs.readFileSync(path.join(ROOT, 'offer/index.html'), 'utf8'));
+  const where = whereNote(body);
   assert.ok(where, 'the Where it lives note');
-  assert.match(where[0], /small server in your own hosting account/);
-  assert.match(where[0], /from about €6 a month/);
-  assert.doesNotMatch(where[0], /computer|laptop/i, 'no local option on /offer');
+  // Was "On a small server in your own hosting account". The redesign says
+  // the same two things in other words: a server, billed by your own host
+  // and kept in your name.
+  assert.match(where, /the server bill, paid to your host/);
+  assert.match(where, /Both stay in your name/);
+  assert.match(where, /from about €6 a month/);
+  assert.doesNotMatch(where, /computer|laptop/i, 'no local option on /offer');
+  // The whole section, not only its first paragraph, stays clear of it.
+  assert.doesNotMatch(body.match(COSTS)[0], /computer|laptop/i, 'no local option anywhere in the section');
 });
 
-test('offer/index.html keeps ONE closed More options fold, now Claude\'s own cloud only', () => {
-  const body = fs.readFileSync(path.join(ROOT, 'offer/index.html'), 'utf8');
-  const folds = body.match(new RegExp(FOLD.source, 'g')) || [];
-  assert.strictEqual(folds.length, 1, 'exactly one fold');
-  assert.match(folds[0], /<summary>More options<\/summary>/);
-  assert.doesNotMatch(folds[0], /<details[^>]*\bopen\b/, 'closed by default');
-  assert.match(folds[0], /Claude's own cloud/, 'it carries the Claude-hosted option (tested 2026-10-14)');
-  assert.match(folds[0], /at most hourly/, 'with its honest limit');
-  assert.doesNotMatch(folds[0], /your own computer/, 'the computer moved out to Where it lives');
-  assert.ok(body.indexOf(body.match(WHERE)[0]) < body.indexOf(folds[0]), 'the server note comes first');
+test('offer/index.html: Claude\'s own cloud comes after the server, with its honest limits', () => {
+  const body = decode(fs.readFileSync(path.join(ROOT, 'offer/index.html'), 'utf8'));
+  const costs = body.match(COSTS)[0];
+  const cloud = costs.indexOf("It can also run on Claude's own cloud");
+  assert.ok(cloud > -1, 'the Claude-hosted option is named (tested 2026-10-14)');
+  assert.ok(costs.indexOf('the server bill, paid to your host') < cloud, 'the server comes first');
+  assert.match(costs.slice(cloud), /jobs then run at most hourly/, 'its limit: hourly at most');
+  assert.match(costs.slice(cloud), /your files sit with Anthropic/, 'and where the files sit');
+  assert.doesNotMatch(costs, /your own computer/);
 });
 
 test('how-it-works/index.html lists the computer LAST in Where it lives', () => {
@@ -72,7 +95,7 @@ test('how-it-works/index.html lists the computer LAST in Where it lives', () => 
 
 for (const rel of PAGES) {
   test(`${rel} carries no local-mode copy`, () => {
-    const body = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(FOLD, '').replace(LIVES_LOCAL, '');
+    const body = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(LIVES_LOCAL, '');
     const m = body.match(LOCAL);
     assert.ok(!m, `${rel}: found "${m && m[0]}"`);
   });

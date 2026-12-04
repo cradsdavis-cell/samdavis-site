@@ -1,6 +1,13 @@
-// tests/newsletterIndex.test.js - /newsletter is the home of Restless Optimist
-// (Sam, 3 Nov 2026): the name, a sign-up, the newest issue in full, then every
-// issue. The page is generated from the issue pages; this fails when it is stale.
+// tests/newsletterIndex.test.js - /newsletter is the home of the Thursday
+// letter, Restless Optimist (Sam, 3 Nov 2026): the name, a sign-up, the newest
+// issue in full, then every issue.
+//
+// 5 Dec 2026: the page and the five issue pages are the Restless Optimist
+// ones (the live archive's wording, the home page's sign-up form, each email
+// shown as it went out). scripts/build-newsletter-index.mjs still draws the
+// pre-rebrand design from pre-rebrand issue pages; bringing it over is a
+// go-live step (tests/goLive.test.js), and until then this file checks the
+// shipped pages themselves.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -9,32 +16,28 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+const issueNumbers = () => fs.readdirSync(path.join(ROOT, 'newsletter'))
+  .filter((n) => /^\d+$/.test(n) && fs.existsSync(path.join(ROOT, 'newsletter', n, 'index.html')))
+  .map(Number).sort((a, b) => b - a);
 
-test('newsletter/index.html is current (run `npm run newsletter`)', async () => {
-  const { readIssues, renderIndex } = await import('../scripts/build-newsletter-index.mjs');
-  assert.strictEqual(read('newsletter/index.html'), renderIndex(readIssues()));
-});
-
-test('/newsletter: name, sign-up spot, the booking notice, latest issue in full, every issue listed', async () => {
-  const { readIssues } = await import('../scripts/build-newsletter-index.mjs');
-  const issues = readIssues();
+test('/newsletter: name, sign-up, the booking notice, latest issue in full, every issue listed', () => {
+  const issues = issueNumbers();
   const html = read('newsletter/index.html');
   assert.match(html, /<h1>Restless Optimist<\/h1>/);
-  assert.match(html, /<div class="letter-signup"><\/div>/, 'site.js puts the sign-up form here');
+  assert.match(html, /<form class="letterform" novalidate>/, 'the sign-up form');
   assert.match(html, /every booking adds you, and every issue has a one-click unsubscribe/);
-  assert.match(html, new RegExp(`Latest issue <span>No\\. ${issues[0].number} `));
-  assert.ok(html.includes(issues[0].body), 'the newest issue is shown in full');
-  for (const i of issues) assert.ok(html.includes(`href="/newsletter/${i.number}"`), `No. ${i.number} is missing from the archive`);
+  assert.match(html, new RegExp(`Latest issue <span>No\\. ${issues[0]} `), 'the newest issue leads');
+  assert.match(html, /As it went out by email\./, 'shown as it was sent');
+  for (const n of issues) assert.ok(html.includes(`href="/newsletter/${n}"`), `No. ${n} is missing from the archive`);
 });
 
-test('every issue page is stamped, and no public copy carries a subscriber-only code', async () => {
-  const { readIssues } = await import('../scripts/build-newsletter-index.mjs');
-  const issues = readIssues();
+test('every issue page is titled by its number, and no public copy carries a subscriber-only code', () => {
+  const issues = issueNumbers();
   assert.ok(issues.length >= 3);
-  for (const i of issues) {
-    assert.ok(i.subject && i.date, `No. ${i.number} lacks data-subject or data-date`);
-    const page = read(`newsletter/${i.number}/index.html`);
-    assert.ok(!/[?&]code=/.test(page), `No. ${i.number} publishes a booking code`);
-    assert.match(page, /<title>Restless Optimist, No\. \d+ · Sam Davis<\/title>/);
+  for (const n of issues) {
+    const page = read(`newsletter/${n}/index.html`);
+    assert.ok(!/[?&]code=/.test(page), `No. ${n} publishes a booking code`);
+    assert.match(page, new RegExp(`<title>No\\. ${n}: [^<]+ &middot; Restless Optimist, by Dr Sam Davis</title>`));
+    assert.match(page, /As it went out by email\./);
   }
 });

@@ -1,3 +1,4 @@
+// Carried over from the live samdavis-site thanks.js (origin/main, 4 Dec); only the email and two messages ("we", "Send") changed.
 // thanks.js — polls booking-status until confirmed or race-loss
 (function () {
   'use strict';
@@ -66,9 +67,9 @@
       } catch (err) {
         errBox.textContent = err.message === 'invalid_email'
           ? "That email doesn't look right. Check it, or leave it blank."
-          : 'That didn\'t send. Email their name to cradsdavis@gmail.com instead.';
+          : 'That didn\'t send. Email their name to sam@crads-ai.com instead.';
         errBox.hidden = false;
-        btn.disabled = false; btn.textContent = 'Send to Sam';
+        btn.disabled = false; btn.textContent = 'Send';
       }
     });
   }
@@ -100,14 +101,14 @@
       if (consecutiveErrors >= 3) {
         header.textContent = 'Network error.';
         header.classList.remove('polling');
-        subhead.innerHTML = 'Can\'t reach the booking server. Refresh the page; if it persists, email <a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a> with your receipt.';
+        subhead.innerHTML = 'Can\'t reach the booking server. Refresh the page; if it persists, email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a> with your receipt.';
         return;
       }
     }
     if (attempts >= maxAttempts) {
       header.textContent = 'Still processing.';
       header.classList.remove('polling');
-      subhead.innerHTML = 'Booking is taking longer than expected. Email <a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a> with your receipt and I\'ll sort it manually.';
+      subhead.innerHTML = 'Booking is taking longer than expected. Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a> with your receipt and we\'ll sort it manually.';
       return;
     }
     setTimeout(poll, 2000);

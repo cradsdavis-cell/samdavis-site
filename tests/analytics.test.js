@@ -9,9 +9,15 @@ const path = require('path');
 const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
-const SITE_JS = fs.readFileSync(path.join(ROOT, 'lib', 'site.js'), 'utf8');
+// Two files carry the analytics code: site.js (the software's pages, with the
+// nav) and analytics.js (the restlessoptimist.co pages, which have their own
+// masthead). Both must behave the same.
+const SOURCES = {
+  'lib/site.js': fs.readFileSync(path.join(ROOT, 'lib', 'site.js'), 'utf8'),
+  'lib/analytics.js': fs.readFileSync(path.join(ROOT, 'lib', 'analytics.js'), 'utf8'),
+};
 
-function runSiteJs(href) {
+function runSiteJs(href, SITE_JS) {
   const sent = [];
   const clickHandlers = [];
   const doc = {
@@ -36,19 +42,39 @@ function runSiteJs(href) {
   return { sent, click, hasHandler: () => clickHandlers.length > 0 };
 }
 
-test('a click into booking or the download sends one event with from/to paths only', () => {
-  const r = runSiteJs('https://crads-ai.com/docs/faq?utm_source=linkedin');
-  assert.ok(r.hasHandler(), 'site.js registers a click listener');
-  r.click('/book/roadmap?code=X');
-  r.click('https://crads-ai.com/download');
-  r.click('/docs/first-hour');
-  r.click('https://example.com/book');
-  // JSON round-trip: objects built inside the vm sandbox have that realm's prototypes.
-  const events = JSON.parse(JSON.stringify(r.sent.filter((a) => a[0] === 'event')));
-  assert.deepStrictEqual(events, [
-    ['event', { name: 'Book click', data: { from: '/docs/faq', to: '/book/roadmap' } }],
-    ['event', { name: 'Download click', data: { from: '/docs/faq', to: '/download' } }],
-  ]);
+for (const [name, src] of Object.entries(SOURCES)) {
+  test(`${name}: a click into booking or the download sends one event with from/to paths only`, () => {
+    const r = runSiteJs('https://crads-ai.com/docs/faq?utm_source=linkedin', src);
+    assert.ok(r.hasHandler(), 'registers a click listener');
+    r.click('/book/roadmap?code=X');
+    r.click('https://crads-ai.com/download');
+    r.click('/docs/first-hour');
+    r.click('https://example.com/book');
+    // The business moved to restlessoptimist.co (5 Dec 2026): a booking click
+    // from a software page crosses domains and still counts, path only.
+    r.click('https://restlessoptimist.co/book/roadmap?code=X');
+    // JSON round-trip: objects built inside the vm sandbox have that realm's prototypes.
+    const events = JSON.parse(JSON.stringify(r.sent.filter((a) => a[0] === 'event')));
+    assert.deepStrictEqual(events, [
+      ['event', { name: 'Book click', data: { from: '/docs/faq', to: '/book/roadmap' } }],
+      ['event', { name: 'Download click', data: { from: '/docs/faq', to: '/download' } }],
+      ['event', { name: 'Book click', data: { from: '/docs/faq', to: '/book/roadmap' } }],
+    ]);
+  });
+}
+
+test('every restlessoptimist.co page counts its views: it loads lib/analytics.js', () => {
+  const { servedFiles } = require('../scripts/served.js');
+  const { siteOf } = require('../scripts/hosts.js');
+  // The client portal (/account) and the handout under /lib/content never carried
+  // analytics; they stay as they were.
+  const pages = servedFiles().filter((f) => f.endsWith('.html') && siteOf(f) === 'ro' && !/^(account|lib)\//.test(f));
+  assert.ok(pages.length >= 40, `expected the business pages, found ${pages.length}`);
+  const missing = pages.filter((f) => {
+    const html = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    return !html.includes('src="/lib/analytics.js"') && !html.includes('src="/lib/site.js"') && !html.includes('/_vercel/insights/script.js');
+  });
+  assert.deepStrictEqual(missing, []);
 });
 
 test('the thanks page strips the payment reference before anything is recorded', () => {

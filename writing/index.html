@@ -1,178 +1,181 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
-<link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Writing on AI ethics · Sam Davis</title>
-<meta name="description" content="Essays by Sam Davis on the questions underneath AI: what these systems will want, whose values they'll carry, and what we owe them.">
-<link rel="stylesheet" href="/lib/site.css">
-<script defer src="/lib/site.js"></script>
-<link rel="canonical" href="https://crads-ai.com/writing">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Writing · Restless Optimist, by Dr Sam Davis</title>
+<link rel="canonical" href="https://restlessoptimist.co/writing">
+<meta name="description" content="Essays on AI by our founder, Dr Sam Davis, and a free letter every Thursday: one essay and three bits of AI news worth your time.">
 <link rel="alternate" type="application/rss+xml" title="Sam Davis · Writing" href="/writing/feed.xml">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Crads-AI">
-<meta property="og:url" content="https://crads-ai.com/writing">
-<meta property="og:title" content="Writing on AI ethics · Sam Davis">
-<meta property="og:description" content="Essays by Sam Davis on the questions underneath AI: what these systems will want, whose values they'll carry, and what we owe them.">
-<meta property="og:image" content="https://crads-ai.com/writing/which-love/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Two yurts on a green valley floor below rocky mountains, Tian Shan, Kyrgyzstan">
-<meta name="author" content="Sam Davis">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Writing on AI ethics · Sam Davis">
-<meta name="twitter:description" content="Essays by Sam Davis on the questions underneath AI: what these systems will want, whose values they'll carry, and what we owe them.">
-<meta name="twitter:image" content="https://crads-ai.com/writing/which-love/og.jpg">
-<link rel="stylesheet" href="/writing/essay.css">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Essays by Sam Davis" href="/writing/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/ro.css">
+<style>
+/* ---------------------------------------------- head: essays, and the letter */
+.whead{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:clamp(40px,6vw,88px);align-items:end}
+.whead .meta{font:14px/1.6 var(--sans);color:var(--soft);margin:0}
+.whead .meta a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.whead .meta a:hover{color:var(--amb)}
+.letter{background:var(--paper);padding:28px 28px 24px;border-top:2px solid var(--ink);position:relative}
+.letter::before{content:"";position:absolute;left:28px;top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
+.letter h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:12px 0 10px}
+.letter p.body{font-size:16.5px;line-height:1.55;color:var(--soft);margin:0 0 18px}
+
+/* -------------------------------------------- the newest essay, set large */
+.lead{padding-bottom:clamp(56px,8vh,88px)}
+.lead a{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:center;text-decoration:none}
+.lead figure{margin:0;aspect-ratio:16/10;overflow:hidden;background:var(--paper)}
+.lead img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.lead a:hover img{transform:scale(1.025)}
+.lead .when{font:13.5px var(--sans);color:var(--soft);margin:14px 0 0}
+.lead h2{font-size:clamp(36px,3.6vw,54px);line-height:1.04;margin:14px 0 18px}
+.lead p.dek{font-size:clamp(18px,1.4vw,20px);line-height:1.55;color:var(--soft);margin:0 0 24px}
+.lead .go{pointer-events:none}
+.lead a:hover .go{color:var(--amb)}
+
+/* ---------------------------------------------- every other essay, a contents list */
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list a{display:grid;grid-template-columns:44px 200px minmax(0,1fr) 150px;gap:28px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.list .n{font:600 11.5px var(--sans);letter-spacing:.16em;color:var(--amb)}
+.list figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:var(--paper)}
+.list img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.list a:hover img{transform:scale(1.04)}
+.list h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:25px;line-height:1.18;letter-spacing:-.012em;margin:0 0 8px}
+.list a:hover h3{color:var(--amb)}
+.list p{margin:0;font-size:16.5px;line-height:1.55;color:var(--soft);max-width:40em}
+.list .when{font:13.5px/1.5 var(--sans);color:var(--soft);text-align:right}
+.essays{padding-bottom:clamp(24px,4vh,48px)}
+
+/* ------------------------- past letters, and the guides after the essays */
+.past{font:14px/1.6 var(--sans);margin:16px 0 0}
+.past a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.past a:hover{color:var(--amb)}
+.guides{padding-top:clamp(48px,8vh,88px)}
+.ghead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,64px);align-items:end;margin-bottom:28px}
+.ghead h2{font-size:clamp(32px,3vw,44px);line-height:1.05;margin:0}
+.ghead p.dek{font-size:17px;line-height:1.55;color:var(--soft);margin:0;max-width:36em}
+.glist{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.glist a{display:grid;grid-template-columns:44px minmax(0,1fr) 150px;gap:28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.glist .n{font:600 11.5px var(--sans);letter-spacing:.16em;color:var(--amb)}
+.glist h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.22;letter-spacing:-.01em;margin:0 0 8px}
+.glist a:hover h3{color:var(--amb)}
+.glist p{margin:0;font-size:16.5px;line-height:1.55;color:var(--soft);max-width:40em}
+.glist .go{justify-self:end;pointer-events:none}
+
+@media (max-width:900px){
+  .whead{grid-template-columns:1fr;gap:36px}
+  .lead a{grid-template-columns:1fr;gap:6px}
+  .list a{grid-template-columns:96px minmax(0,1fr);gap:8px 18px;align-items:start}
+  .list .n{display:none}
+  .list figure{grid-row:1/3}
+  .list h3{font-size:20px}
+  .list p{display:none}
+  .list .when{grid-column:2;text-align:left;font-size:12.5px}
+  .ghead{grid-template-columns:1fr;gap:12px}
+  .glist a{grid-template-columns:1fr;gap:4px;padding:20px 0}
+  .glist .n{display:none}
+  .glist h3{font-size:20px}
+  .glist .go{display:none}
+}
+</style>
+<script defer src="/lib/analytics.js"></script>
 </head>
 <body>
+<span data-sc-progress></span>
+<main>
 
-<nav class="site-nav-bar" aria-label="Primary">
-  <a href="/" class="brand" aria-label="crads-ai home">
-    <img src="/lib/img/sam-illustration-sm.png" alt="">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-  </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
-    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
-  </button>
-  <div class="nav-links" id="site-nav-links">
-    <a href="/how-it-works" class="nav-simple">How it works</a>
-    <div class="nav-group" data-open="false">
-      <a href="/offer" class="nav-trigger">Work with me</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work with me pages">▾</button>
-      <div class="nav-menu">
-        <a href="/book/roadmap">The AI roadmap</a>
-        <a href="/offer">Pricing</a>
-        <a href="/book/done-for-you">Done for you</a>
-        <a href="/membership">Membership</a>
-      </div>
+<section class="wrap" id="top" data-sc-act="flow" data-folio="Writing" aria-labelledby="w-h">
+  <header class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></a>
+    <nav aria-label="Site"><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing" aria-current="page">Writing</a><a href="/about">About</a></nav>
+  </header>
+  <div class="phead whead">
+    <div>
+      <p class="eyebrow">Writing</p>
+      <h1 class="h-serif" id="w-h">Essays</h1>
+      <p class="meta"><a href="/writing/feed.xml">Follow by RSS</a> &middot; Each essay says under its byline how it was written.</p>
     </div>
-    <div class="nav-group" data-open="false">
-      <a href="/guides" class="nav-trigger current">Read</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Read pages">▾</button>
-      <div class="nav-menu">
-        <a href="/guides">Guides</a>
-        <a href="/writing" class="current">Writing</a>
-        <a href="/newsletter">Restless Optimist</a>
-        <a href="/docs">Docs</a>
-      </div>
-    </div>
-    <a href="/about" class="nav-simple">About</a>
-    <a href="/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
+    <aside class="letter" aria-labelledby="l-h">
+      <p class="eyebrow">The Thursday letter</p>
+      <h2 id="l-h">Or read along, one letter every Thursday.</h2>
+      <p class="body">One essay and three bits of AI news worth your time, short enough to read over a coffee. Free, and one click to leave.</p>
+      <form class="letterform" novalidate><label class="sr-only" for="email-w">Email address</label>
+        <input id="email-w" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+        <p class="fstatus" role="status" aria-live="polite"></p></form>
+      <p class="past"><a href="/newsletter">Read every past letter</a></p>
+    </aside>
   </div>
-</nav>
+</section>
 
-<main class="writing-index">
-  <p class="eyebrow">Writing</p>
-  <h1>Essays</h1>
-  <p class="feed-link"><a href="/writing/feed.xml">Follow by RSS</a> · Each essay says under its byline how it was written.</p>
-  <a class="essay-card" href="/writing/snowball-or-napoleon">
-    <img src="/writing/snowball-or-napoleon/snowball-napoleon-barn.jpg" alt="" loading="lazy" width="1280" height="720">
+<section class="lead wrap" id="latest" data-sc-act="flow" data-folio="The latest" aria-label="The latest essay">
+  <a href="/writing/snowball-or-napoleon">
+    <figure><img src="/assets/writing/snowball-or-napoleon.jpg" alt="" width="1280" height="720"></figure>
     <div>
-      <h2>Snowball or Napoleon?</h2>
-      <p>Animal Farm’s windmill, and what more intelligence is for.</p>
-      <p class="meta">November 2026 · 7 min read</p>
+      <p class="eyebrow">The latest</p>
+      <p class="when">November 2026 &middot; 7 min read</p>
+      <h2 class="h-serif">Snowball or Napoleon?</h2>
+      <p class="dek">Animal Farm&rsquo;s windmill, and what more intelligence is for.</p>
+      <span class="go">Read the essay <span aria-hidden="true">&rarr;</span></span>
     </div>
   </a>
-  <a class="essay-card" href="/writing/crazy-idea-or-crazy-person">
-    <img src="/writing/crazy-idea-or-crazy-person/sunnataram-chedi.jpg" alt="" loading="lazy" width="825" height="950">
-    <div>
-      <h2>Crazy Idea or Crazy Person?</h2>
-      <p>On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.</p>
-      <p class="meta">October 2026 · 10 min read</p>
+</section>
+
+<section class="essays wrap" id="essays" data-sc-act="flow" data-folio="Every essay" aria-label="Every essay">
+  <ol class="list">
+    <li><a href="/writing/crazy-idea-or-crazy-person"><span class="n">02</span><figure><img src="/assets/writing/crazy-idea-or-crazy-person.jpg" alt="" width="825" height="950" loading="lazy"></figure>
+      <div><h3>Crazy Idea or Crazy Person?</h3><p>On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.</p></div><span class="when">October 2026<br>10 min read</span></a></li>
+    <li><a href="/writing/nice-or-kind"><span class="n">03</span><figure><img src="/assets/writing/nice-or-kind.jpg" alt="" width="1549" height="1033" loading="lazy"></figure>
+      <div><h3>Nice or Kind?</h3><p>On trust, masks, and what it would take to trust a mind smarter than us.</p></div><span class="when">October 2026<br>12 min read</span></a></li>
+    <li><a href="/writing/when-should-you-turn-back"><span class="n">04</span><figure><img src="/assets/writing/when-should-you-turn-back.jpg" alt="" width="1200" height="827" loading="lazy"></figure>
+      <div><h3>When Should You Turn Back?</h3><p>On wisdom, and whether a machine can know when to stop.</p></div><span class="when">October 2026<br>8 min read</span></a></li>
+    <li><a href="/writing/what-comes-after-agents"><span class="n">05</span><figure><img src="/assets/writing/what-comes-after-agents.jpg" alt="" width="800" height="600" loading="lazy"></figure>
+      <div><h3>What Comes After Agents?</h3><p>I&rsquo;ve been close to AI for nearly a decade. A diagram of its layers got me thinking about what comes next.</p></div><span class="when">September 2026<br>5 min read</span></a></li>
+    <li><a href="/writing/the-other-half-of-the-room"><span class="n">06</span><figure><img src="/assets/writing/the-other-half-of-the-room.jpg" alt="" width="1216" height="812" loading="lazy"></figure>
+      <div><h3>The Other Half of the Room</h3><p>Men and women are being sold stories about each other. The first AI most of us lived with was built to sell them. What should the next one be built for?</p></div><span class="when">September 2026<br>6 min read</span></a></li>
+    <li><a href="/writing/is-ten-percent-a-lot"><span class="n">07</span><figure><img src="/assets/writing/is-ten-percent-a-lot.jpg" alt="" width="1392" height="784" loading="lazy"></figure>
+      <div><h3>Is Ten Percent a Lot?</h3><p>AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?</p></div><span class="when">September 2026<br>6 min read</span></a></li>
+    <li><a href="/writing/which-love"><span class="n">08</span><figure><img src="/assets/writing/which-love.jpg" alt="" width="1500" height="1125" loading="lazy"></figure>
+      <div><h3>Which love?</h3><p>On superintelligence, what we should want it to feel, and what 2,500 years of contemplative practice might have to say about it.</p></div><span class="when">September 2026</span></a></li>
+  </ol>
+</section>
+
+<section class="guides wrap" id="guides" data-sc-act="flow" data-folio="Guides" aria-labelledby="g-h">
+  <div class="ghead">
+    <h2 class="h-serif" id="g-h">Guides</h2>
+    <p class="dek">Practical ways to use AI on the problems small-business owners keep bringing to our roadmap calls, starting with what plain Claude can already do.</p>
+  </div>
+  <ol class="glist">
+    <li><a href="/guides/claude-remember-your-business"><span class="n">01</span><div><h3>Claude forgets your business because it isn’t written where Claude reads</h3><p>Every Claude or ChatGPT chat starting from zero? Why AI forgets your business, how to give it lasting context today, and how a team’s AI use can add up.</p></div><span class="go">Read the guide <span aria-hidden="true">&rarr;</span></span></a></li>
+    <li><a href="/guides/ai-proposals-and-quotes"><span class="n">02</span><div><h3>Your next proposal is mostly written already</h3><p>Every bespoke proposal starting from a blank page? How to get Claude to draft proposals and quotes from your own past work, and keep the bespoke feel.</p></div><span class="go">Read the guide <span aria-hidden="true">&rarr;</span></span></a></li>
+    <li><a href="/guides/ai-social-media-posts"><span class="n">03</span><div><h3>Your posts can come from the week you’ve already had</h3><p>Posting by hand every week? How to use Claude to turn the work you’ve already done into posts for each platform, in your voice, with you editing every one.</p></div><span class="go">Read the guide <span aria-hidden="true">&rarr;</span></span></a></li>
+  </ol>
+  <footer class="foot">
+    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing" aria-current="page">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
-  </a>
-  <a class="essay-card" href="/writing/nice-or-kind">
-    <img src="/writing/nice-or-kind/abseil.jpg" alt="" loading="lazy" width="1549" height="1033">
-    <div>
-      <h2>Nice or Kind?</h2>
-      <p>On trust, masks, and what it would take to trust a mind smarter than us.</p>
-      <p class="meta">October 2026 · 12 min read</p>
-    </div>
-  </a>
-  <a class="essay-card" href="/writing/when-should-you-turn-back">
-    <img src="/writing/when-should-you-turn-back/earnslaw-river.jpg" alt="" loading="lazy" width="1200" height="827">
-    <div>
-      <h2>When Should You Turn Back?</h2>
-      <p>On wisdom, and whether a machine can know when to stop.</p>
-      <p class="meta">October 2026 · 8 min read</p>
-    </div>
-  </a>
-  <a class="essay-card" href="/writing/what-comes-after-agents">
-    <img src="/writing/what-comes-after-agents/xylo-dare-talk.jpg" alt="" loading="lazy" width="800" height="600">
-    <div>
-      <h2>What Comes After Agents?</h2>
-      <p>I’ve been close to AI for nearly a decade. A diagram of its layers got me thinking about what comes next.</p>
-      <p class="meta">September 2026 · 5 min read</p>
-    </div>
-  </a>
-  <a class="essay-card" href="/writing/the-other-half-of-the-room">
-    <img src="/writing/the-other-half-of-the-room/campfire.jpg" alt="" loading="lazy" width="1216" height="812">
-    <div>
-      <h2>The Other Half of the Room</h2>
-      <p>Men and women are being sold stories about each other. The first AI most of us lived with was built to sell them. What should the next one be built for?</p>
-      <p class="meta">September 2026 · 6 min read</p>
-    </div>
-  </a>
-  <a class="essay-card" href="/writing/is-ten-percent-a-lot">
-    <img src="/writing/is-ten-percent-a-lot/candlestick.jpg" alt="" loading="lazy" width="1392" height="784">
-    <div>
-      <h2>Is Ten Percent a Lot?</h2>
-      <p>AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?</p>
-      <p class="meta">September 2026 · 6 min read</p>
-    </div>
-  </a>
-  <a class="essay-card" href="/writing/which-love">
-    <img src="/writing/which-love/kg-yurts.jpg" alt="" loading="lazy" width="1500" height="1125">
-    <div>
-      <h2>Which love?</h2>
-      <p>On superintelligence, what we should want it to feel, and what 2,500 years of contemplative practice might have to say about it.</p>
-      <p class="meta">September 2026</p>
-    </div>
-  </a>
+  </footer>
+</section>
 </main>
 
-<footer class="site-footer wrap">
-  <div class="footer-contact">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-    <div><a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></div>
-    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
-    <div>+61 0493 302 154</div>
-    <div>Samuel Davis trading as Crads AI · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
-    <div class="location">Coogee, Sydney.</div>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Work with me</h2>
-    <ul>
-      <li><a href="/book/roadmap">Book a roadmap</a></li>
-      <li><a href="/offer">Pricing</a></li>
-      <li><a href="/book/done-for-you">Done for you</a></li>
-      <li><a href="/membership">Membership</a></li>
-      <li><a href="/how-it-works">How it works</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Read</h2>
-    <ul>
-      <li><a href="/guides">Guides</a></li>
-      <li><a href="/writing">Writing</a></li>
-      <li><a href="/newsletter">Restless Optimist</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">The software</h2>
-    <ul>
-      <li><a href="/download">Download</a></li>
-      <li><a href="/docs">Docs</a></li>
-      <li><a href="/docs/faq">FAQ</a></li>
-      <li><a href="/docs/terms">Terms</a></li>
-      <li><a href="/docs/privacy-policy">Privacy</a></li>
-    </ul>
-  </div>
-</footer>
+<nav class="folio" aria-label="Contents">
+  <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Writing</span></button>
+  <ol id="contents" hidden>
+    <li><a href="#top">Writing</a></li>
+    <li><a href="#latest">The latest</a></li>
+    <li><a href="#essays">Every essay</a></li>
+    <li><a href="#guides">Guides</a></li>
+  </ol>
+</nav>
 
+<script src="/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="/ro.js"></script>
 </body>
 </html>
