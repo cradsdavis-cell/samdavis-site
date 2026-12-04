@@ -18,6 +18,7 @@
   }
   if (!sessionId) {
     header.textContent = 'No session info.';
+    header.classList.remove('polling');
     subhead.textContent = 'If you just paid, check email for the receipt. Otherwise return to the booking page.';
     return;
   }

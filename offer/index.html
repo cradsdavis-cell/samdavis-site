@@ -15,14 +15,14 @@
 /* ------------------------------------------------- head: which one is you */
 .ohead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);gap:clamp(40px,6vw,96px);align-items:end}
 .ohead .lede a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.ohead .lede a:hover{color:var(--amb)}
+.ohead .lede a:hover{color:var(--amb-ink)}
 .which{border-top:2px solid var(--ink)}
-.which h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:16px 0 6px}
+.which h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:16px 0 6px}
 .which ol{list-style:none;margin:0;padding:0}
 .which a{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .which q{font-family:var(--serif);font-variation-settings:'opsz' 24,'SOFT' 50;font-weight:500;font-size:18px;line-height:1.35;quotes:"\201C" "\201D"}
 .which span{font:600 13.5px var(--sans);white-space:nowrap;color:var(--ink);border-bottom:1.5px solid var(--amb)}
-.which a:hover q,.which a:hover span{color:var(--amb)}
+.which a:hover q,.which a:hover span{color:var(--amb-ink)}
 
 /* ---------------------------------------------------- start here: the roadmap */
 .road{padding:clamp(72px,11vh,112px) 0;background:var(--paper)}
@@ -42,10 +42,10 @@
 .opt .amt{font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 30;font-weight:600;font-size:26px;line-height:1.2;margin:0 0 16px}
 .opt .says{font-family:var(--serif);font-variation-settings:'opsz' 24,'SOFT' 50;font-style:italic;font-size:18px;line-height:1.4;color:var(--soft);margin:0 0 6px}
 .opt .short{font-size:18px;line-height:1.5;margin:0 0 22px}
-.opt h4{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:0 0 10px}
+.opt h4{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 10px}
 .opt ul{margin:0 0 22px;padding:0 0 0 20px}
 .opt li{font-size:17.5px;line-height:1.55;margin:0 0 8px}
-.opt li::marker{color:var(--amb)}
+.opt li::marker{color:var(--amb-ink)}
 .opt p.runs,.opt p.not{font-size:17px;line-height:1.6;color:var(--soft);margin:0 0 14px;max-width:40em}
 .opt p.not b{color:var(--ink);font-weight:600}
 .bigger{margin-top:40px;background:var(--paper);padding:32px clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:20px clamp(32px,5vw,80px);border-top:2px solid var(--ink)}
@@ -58,16 +58,85 @@
 .month .who img{display:inline-block;width:44px;height:44px;border-radius:50%;object-fit:cover}
 .month .who p{margin:0;font:13.5px/1.45 var(--sans);color:var(--soft)}
 .month .who b{display:block;font-weight:600;color:var(--ink)}
-.month .mquote{border-top:1px solid var(--line);margin-top:28px;max-width:36em}
+.month .mquote{border-top:1px solid var(--line);margin:28px 0 0;max-width:36em}
 
 @media (max-width:900px){
   .ohead{grid-template-columns:1fr;gap:36px}
   .rgrid,.opt,.bigger{grid-template-columns:1fr}
   .opt{gap:8px;padding:36px 0}
+  .opt>div:first-child{padding-bottom:26px}
 }
 @media (max-width:420px){ .which a{flex-direction:column;gap:6px} }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimist">
+<meta property="og:url" content="https://restlessoptimist.co/offer">
+<meta property="og:title" content="Prices">
+<meta property="og:description" content="Start with an AI roadmap, then stop there, set it up with us, or have us build it. Every option is a fixed price, paid once, in Australian dollars.">
+<meta property="og:image" content="https://restlessoptimist.co/assets/og-restless-optimist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
 <script defer src="/lib/analytics.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://restlessoptimist.co"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Prices",
+      "item": "https://restlessoptimist.co/offer"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  "name": "Prices",
+  "url": "https://restlessoptimist.co/offer",
+  "itemListElement": [
+    {
+      "@type": "Offer",
+      "name": "AI roadmap",
+      "price": "250",
+      "priceCurrency": "AUD",
+      "url": "https://restlessoptimist.co/book/roadmap"
+    },
+    {
+      "@type": "Offer",
+      "name": "Walkthrough",
+      "price": "350",
+      "priceCurrency": "AUD",
+      "url": "https://restlessoptimist.co/book/walkthrough"
+    },
+    {
+      "@type": "Offer",
+      "name": "Guided setup",
+      "price": "700",
+      "priceCurrency": "AUD",
+      "url": "https://restlessoptimist.co/book/guided-setup"
+    },
+    {
+      "@type": "Offer",
+      "name": "Done for you",
+      "price": "1500",
+      "priceCurrency": "AUD",
+      "url": "https://restlessoptimist.co/book/done-for-you"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <span data-sc-progress></span>
@@ -124,7 +193,7 @@
         <p class="amt">A$1,500</p>
         <p class="says">&ldquo;Build it for me. Here&rsquo;s an hour.&rdquo;</p>
         <p class="short">Built and working. Your part: one form, two calls.</p>
-        <a class="go" href="/book/done-for-you">Book done for you <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="/book/done-for-you">Book done for you <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div>
         <h4>You end with</h4>
@@ -145,7 +214,7 @@
         <p class="amt">A$700</p>
         <p class="says">&ldquo;Set it up with me, on the call.&rdquo;</p>
         <p class="short">Working in your inbox and calendar.</p>
-        <a class="go" href="/book/guided-setup">Book a guided setup <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="/book/guided-setup">Book a guided setup <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div>
         <h4>You end with</h4>
@@ -165,7 +234,7 @@
         <p class="amt">A$350</p>
         <p class="says">&ldquo;Show me how to use it.&rdquo;</p>
         <p class="short">Set up, and you can drive it.</p>
-        <a class="go" href="/book/walkthrough">Book a walkthrough <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="/book/walkthrough">Book a walkthrough <span aria-hidden="true">&rarr;</span></a>
       </div>
       <div>
         <h4>You end with</h4>
@@ -221,7 +290,7 @@
     </div>
   </div>
   <footer class="foot">
-    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer" aria-current="page">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer" aria-current="page">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>

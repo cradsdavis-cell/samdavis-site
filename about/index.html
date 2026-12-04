@@ -16,6 +16,7 @@
 .ahead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:clamp(40px,6vw,96px);align-items:center}
 .ahead h1{max-width:none}
 .ahead p{font-size:clamp(17.5px,1.3vw,19px);line-height:1.62;color:var(--soft);max-width:34em;margin:0 0 18px}
+.ahead p.eyebrow{font-size:11.5px;line-height:1.3;color:var(--amb-ink);max-width:none;margin:0}
 .ahead p.lede{font-size:clamp(20px,1.6vw,23px);line-height:1.5;color:var(--ink);margin-bottom:26px}
 .ahead figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:#000;max-width:400px;justify-self:end;width:100%}
 .ahead figure img{width:100%;height:100%;object-fit:cover;display:block}
@@ -42,19 +43,19 @@
 .same{padding-top:clamp(80px,12vh,128px)}
 .ledger{list-style:none;margin:0;padding:0}
 .ledger li{display:grid;grid-template-columns:64px minmax(0,.85fr) minmax(0,1.35fr);gap:16px 40px;padding:34px 0;border-bottom:1px solid var(--line)}
-.ledger .n{font:600 11.5px/2.4 var(--sans);letter-spacing:.16em;color:var(--amb)}
+.ledger .n{font:600 11.5px/2.4 var(--sans);letter-spacing:.16em;color:var(--amb-ink)}
 .ledger h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:0 0 8px}
 .ledger .meta{display:block;font:13.5px/1.5 var(--sans);color:var(--soft)}
 .ledger p{margin:0;font-size:17.5px;line-height:1.62}
 .same .more{margin:30px 0 0;font-size:17.5px;line-height:1.6;color:var(--soft)}
 .same .more a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.same .more a:hover{color:var(--amb)}
+.same .more a:hover{color:var(--amb-ink)}
 
 
 /* ------------------------------------------------------ three rules */
 .rules{list-style:none;margin:0;padding:0;counter-reset:r}
 .rules li{counter-increment:r;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:0 0 20px;font-size:18.5px;line-height:1.55}
-.rules li::before{content:counter(r);font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;font-size:34px;line-height:1;color:var(--amb)}
+.rules li::before{content:counter(r);font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;font-size:34px;line-height:1;color:var(--amb-ink)}
 
 /* ------------------------------------------- three strands, one habit */
 .strands{list-style:none;margin:0 0 30px;padding:0}
@@ -88,7 +89,47 @@
 }
 @media (max-width:520px){ .rail ul{grid-template-columns:1fr;gap:22px} }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimist">
+<meta property="og:url" content="https://restlessoptimist.co/about">
+<meta property="og:title" content="About">
+<meta property="og:description" content="Dr Sam Davis: a scientist first (maths and physics at Manchester, the European Space Agency, a PhD at the University of Sydney), now helping businesses and organisations put AI to work.">
+<meta property="og:image" content="https://restlessoptimist.co/assets/og-restless-optimist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
 <script defer src="/lib/analytics.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://restlessoptimist.co"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "About",
+      "item": "https://restlessoptimist.co/about"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://restlessoptimist.co/about",
+  "mainEntity": {
+    "@id": "https://restlessoptimist.co/#sam-davis"
+  }
+}
+</script>
 </head>
 <body>
 <span data-sc-progress></span>
@@ -221,7 +262,7 @@
     </div>
   </div>
   <footer class="foot">
-    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about" aria-current="page">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about" aria-current="page">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>

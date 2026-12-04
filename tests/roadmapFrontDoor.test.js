@@ -32,7 +32,7 @@ test('/book/roadmap describes the roadmap as it runs, and stays paid with a code
   assert.match(html, /<h1\b[^>]*>AI roadmap<\/h1>/);
   // As it runs, in three steps (layout v5, 3 Nov 2026): call, report, call.
   assert.match(html, /<h2>Call one, 30 minutes<\/h2><p>We go through all the pain points in your business and get properly into the weeds\./);
-  assert.match(html, /<h2>The report, within 3 business days<\/h2><p>Where AI could help and what (I|we)'d start with/);
+  assert.match(html, /<h2>The report, within 3 business days<\/h2><p>Where AI could help and what (I|we)(?:'|&rsquo;)d start with/);
   assert.match(html, /<h2>Call two, 30 minutes<\/h2><p>We go through it together\./);
   assert.match(html, /<li>A\$250<\/li>/);
   assert.ok(!/one specific problem|two or three ways/i.test(html), 'the one-problem framing is gone');

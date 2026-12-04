@@ -11,11 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/ro.css">
 <style>
+/* a short page still fills the screen: the footer sits at the bottom, not mid-screen */
+#top{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+#top>.foot{margin-top:auto}
 .msg{max-width:780px}
 .msg h1{max-width:15em}
 .msg .lede{text-wrap:pretty}
 .msg .lede a,.note a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.msg .lede a:hover,.note a:hover{color:var(--amb)}
+.msg .lede a:hover,.note a:hover{color:var(--amb-ink)}
 .note{background:var(--paper);border-top:2px solid var(--ink);padding:26px 28px 24px;margin:0 0 24px;position:relative;max-width:680px}
 .note::before{content:"";position:absolute;left:28px;top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
 .note p{margin:0 0 12px;font-size:17px;line-height:1.6}
@@ -31,11 +34,11 @@
 .err{font:14px/1.5 var(--sans);color:#9a3b1f}
 .wlist{list-style:none;margin:0 0 36px;padding:0;border-top:2px solid var(--ink);max-width:760px;counter-reset:n}
 .wlist li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 20px;padding:20px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.6;counter-increment:n}
-.wlist li::before{content:counter(n,decimal-leading-zero);font:600 11.5px/30px var(--sans);letter-spacing:.16em;color:var(--amb)}
+.wlist li::before{content:counter(n,decimal-leading-zero);font:600 11.5px/30px var(--sans);letter-spacing:.16em;color:var(--amb-ink)}
 .tpl{margin:14px 0 0;background:var(--paper);padding:18px 20px;position:relative}
 .tpl pre{margin:0;font:14.5px/1.75 var(--sans);white-space:pre-wrap;color:var(--ink);padding-right:72px}
 .tpl button{position:absolute;top:12px;right:12px;font:600 12.5px var(--sans);padding:6px 10px;border:1px solid var(--line);background:var(--bone);color:var(--ink);cursor:pointer}
-.tpl button:hover{color:var(--amb)}
+.tpl button:hover{color:var(--amb-ink)}
 .sign{font-size:17px;line-height:1.6;max-width:680px;margin:0 0 12px}
 .sign a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
 @media (max-width:600px){
@@ -86,7 +89,7 @@ window.va('beforeSend', function (event) { return Object.assign({}, event, { url
     <p class="next"><a class="go" href="/offer">All offers and prices</a><a class="go" href="/">Home</a></p>
   </div>
   <footer class="foot">
-    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>

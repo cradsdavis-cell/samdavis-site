@@ -41,7 +41,7 @@ def show(path):
 
 CSS = """
 /* the certificate: one record on paper, the holder's name first */
-.cert-page{padding:clamp(48px,8vh,96px) 0 clamp(40px,6vh,72px)}
+.cert-page{padding:clamp(56px,9vh,104px) 0 clamp(40px,6vh,72px)}
 .cert-card{max-width:780px;background:var(--paper);border-top:2px solid var(--ink);padding:clamp(28px,4.4vw,56px);position:relative}
 .cert-card::before{content:"";position:absolute;left:clamp(28px,4.4vw,56px);top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
 .cert-card .cert-status{display:flex;align-items:center;gap:10px;font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 26px}
@@ -53,7 +53,7 @@ CSS = """
 .cert-card .cert-program span{display:block;font:500 14px/1.3 var(--sans);letter-spacing:0;color:var(--soft);margin:0 0 6px}
 .cert-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 28px;margin:0 0 34px;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cert-facts div{min-width:0}
-.cert-facts dt{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:0 0 6px}
+.cert-facts dt{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 6px}
 .cert-facts dd{margin:0;font:16px/1.45 var(--sans)}
 .cert-card h2{font:600 15px/1.3 var(--sans);margin:26px 0 8px}
 .cert-card p,.cert-card li{font-size:17px;line-height:1.6;color:var(--soft)}
@@ -62,13 +62,15 @@ CSS = """
 .cert-card li{position:relative;padding:3px 0 3px 22px}
 .cert-card li::before{content:"";position:absolute;left:1px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--amb)}
 .cert-card a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.cert-card a:hover{color:var(--amb)}
+.cert-card a:hover{color:var(--amb-ink)}
 .cert-claim{margin-top:34px;padding-top:6px;border-top:1px solid var(--line)}
 .cert-claim a{font-weight:600}
 .cert-claim em{font-style:italic;color:var(--ink)}
 
 /* the page about the certificate: check an ID, then what it means */
 .cert-explain{max-width:40em}
+/* on a wide screen the card and the explainer sit centred, as the essays do */
+@media (min-width:1001px){ .cert-card,.cert-explain{margin-left:auto;margin-right:auto} .cert-explain{max-width:680px} }
 .cert-explain h1{font-size:clamp(40px,4.4vw,64px);line-height:1.04;margin:18px 0 24px;text-wrap:balance}
 .cert-explain .lede{font-size:clamp(18px,1.45vw,21px);line-height:1.55;color:var(--soft);margin:0 0 26px}
 .cert-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -83,7 +85,8 @@ CSS = """
 .cert-explain h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:38px 0 8px}
 .cert-explain p,.cert-explain li{font-size:18.5px;line-height:1.62}
 .cert-explain p{margin:0 0 14px}
-.cert-explain p.meta{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:0 0 12px}
+.cert-explain p.eyebrow{font-size:11.5px;line-height:1.3;margin:0}
+.cert-explain p.meta{font:600 11.5px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 12px}
 .cert-explain ul{list-style:none;margin:0 0 16px;padding:0}
 .cert-explain li{position:relative;padding:5px 0 5px 26px}
 .cert-explain li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--amb)}
@@ -117,7 +120,7 @@ SHELL = """<!doctype html>
 </section>
 <div class="wrap">
   <footer class="foot">
-    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="../assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
@@ -145,10 +148,21 @@ def voice(body, n, where):
     return body
 
 
+def curl(page):
+    """Typographic quotes in the text a visitor reads; tags, scripts and styles are left alone."""
+    parts = []
+    for part in re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<[^>]+>)', page, flags=re.S):
+        if not part.startswith('<'):
+            part = re.sub(r'"([^"<>]+)"', r'&ldquo;\1&rdquo;', part)
+            part = re.sub(r"(?<=[\w.,;])'", '&rsquo;', part.replace('&#39;', "'"))
+        parts.append(part)
+    return ''.join(parts)
+
+
 def write(path, **kw):
     kw.setdefault('scripts', '')
     kw.setdefault('robots', '')
-    out.put_page(path, SHELL.format(css=CSS, **kw))
+    out.put_page(path, curl(SHELL.format(css=CSS, **kw)))
 
 
 # ---------------------------------------------------- one page per certificate

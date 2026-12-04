@@ -6,7 +6,7 @@
 .essay-page{
   --bg-main:var(--bone); --bg-soft:var(--paper); --bg-card:#E8E6DA; --bg-card-hi:#DDDCCF;
   --ink-deep:var(--ink); --ink-soft:var(--soft); --ink-faint:#5A685B;
-  --accent:var(--amb); --accent-deep:#9A6216; --accent-ink:#8A5712; --accent-glow:rgba(200,134,42,.18);
+  --accent:var(--amb); --accent-deep:#8A560E; --accent-ink:#8A5712; --accent-glow:rgba(200,134,42,.18);
   --rule:var(--line); --r-sm:2px; --r-md:0px;
   --fs-1:clamp(40px,4.4vw,64px); --fs-2:clamp(26px,2.3vw,32px); --fs-3:21px; --fs-body:18px; --fs-small:15px; --fs-micro:13px;
   --space-1:8px; --space-2:16px; --space-3:24px; --space-4:40px; --space-5:72px; --space-6:120px;
@@ -206,11 +206,15 @@
 .essay-body a.cite{color:var(--soft);border-bottom:1px dotted var(--soft)}
 .essay-body blockquote.pull{border-left:3px solid var(--amb)}
 .essay-body blockquote.pull p{font-family:var(--body);font-size:23px}
-.essay-body li::marker{color:var(--amb)}
+.essay-body li::marker{color:var(--amb-ink)}
 
 /* figures: photos and figures step out of the reading column */
 .essay-figure{margin:clamp(40px,6vh,64px) auto}
 .essay-figure img{border-radius:0}
+/* a photo taller than it is wide never outgrows the screen: the figure narrows to fit 82% of the screen height (--ar is its width over its height, set by the builder), so the caption stays under the picture's own edge */
+.essay-body .essay-figure.tall,.essay-body .essay-figure.tall.wide:not([style*="max-width"]){width:auto;max-width:min(100%,calc(82vh * var(--ar)));position:static;left:auto;transform:none}
+.essay-body .essay-figure.tall.portrait{max-width:min(480px,100%,calc(82vh * var(--ar)))}
+.essay-figure.photo figcaption .credit{opacity:1}
 .essay-figure figcaption{font:14px/1.5 var(--sans);color:var(--soft);text-align:left;margin-top:12px}
 .essay-body .essay-figure.wide:not([style*="max-width"]){width:min(980px,calc(100vw - 2 * var(--gut)));max-width:none;position:relative;left:50%;transform:translateX(-50%)}
 .essay-figure.diagram,.essay-figure.figure-card{border-radius:0;border-color:var(--line)}
@@ -230,9 +234,12 @@
 
 /* guides */
 .guide-list{list-style:none;padding:0;display:grid;gap:0;margin:8px 0 0;border-top:1px solid var(--line)}
+.essay-body .guide-list{padding-left:0}
 .guide-list li{padding:22px 0;border-bottom:1px solid var(--line);margin:0}
 .guide-list a{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;border:0}
 .guide-list a:hover{color:var(--accent-ink)}
+/* the arrow says the title is a link */
+.guide-list a::after{content:"→";font:600 17px/1 var(--sans);color:var(--amb-ink);margin-left:12px;white-space:nowrap}
 .guide-list p{margin:8px 0 0;font-size:17.5px;line-height:1.6;color:var(--soft)}
 .guide-cta{margin-top:2rem}
 .essay-body .guide-cta a.cta-primary{display:inline-block;font:600 15px/1 var(--sans);color:var(--bone);background:var(--ink);border:0;padding:16px 24px}
@@ -256,7 +263,7 @@
 .issue-band .newsletter-web>table{background:transparent!important}
 .issues{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--line)}
 .issues a{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.issues .no{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb)}
+.issues .no{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink)}
 .issues .subj{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.25}
 .issues .date{font:14px var(--sans);color:var(--soft);white-space:nowrap}
 .issues a:hover .subj{color:var(--accent-ink)}

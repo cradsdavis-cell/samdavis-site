@@ -74,6 +74,36 @@ ATTR = re.compile(r'\b(href|src|poster|data-src|action)="([^"]*)"')
 FULL = re.compile(r'https?://(?:www\.)?crads-ai\.com(?:/[^"\'\s<>)\\]*)?')
 
 
+OG_IMAGE = RO + '/assets/og-restless-optimist.jpg'
+
+
+def share(html):
+    """Link-preview tags (Open Graph, and the card type X reads), so a link posted on LinkedIn, Slack or
+    WhatsApp shows a title, a line and the wordmark card. A page that carries its own is left alone;
+    a noindex page gets none. Added 5 Dec 2026: the hand-built pages had none."""
+    head = html[:html.index('</head>')]
+    if re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', head):
+        return html
+    add = []
+    if 'property="og:title"' not in head:
+        title = re.search(r'<title>(.*?)</title>', head, re.S).group(1).strip()
+        short = re.sub(r'\s*·\s*Restless Optimist, by Dr Sam Davis$', '', title).replace('"', '&quot;')
+        desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', head)
+        url = re.search(r'<link rel="canonical" href="([^"]*)"', head).group(1)
+        add += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Restless Optimist">',
+                f'<meta property="og:url" content="{url}">', f'<meta property="og:title" content="{short}">']
+        if desc:
+            add.append(f'<meta property="og:description" content="{desc.group(1)}">')
+        add += [f'<meta property="og:image" content="{OG_IMAGE}">', '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">']
+    if 'name="twitter:card"' not in head:
+        add.append('<meta name="twitter:card" content="summary_large_image">')
+    if not add:
+        return html
+    i = html.index('</head>')
+    return html[:i] + '\n'.join(add) + '\n' + html[i:]
+
+
 def live(html, page):
     """html as a shell wrote it for `page` (a path like writing/x/index.html), in live form."""
     page_dir = posixpath.dirname(page)
@@ -84,6 +114,7 @@ def live(html, page):
         title = re.search(r'</title>', html)
         assert title, f'no title in {page}'
         html = html[:title.end()] + f'\n<link rel="canonical" href="{RO + clean("/" + page)}">' + html[title.end():]
+    html = share(html)
     head_end = html.index('</head>')
     html = html[:head_end] + ANALYTICS + html[head_end:]
     loose = re.findall(r'(?:href|src|poster|data-src|action)="(?!/|#|https?:|mailto:|tel:|data:)[^"]+"', html)

@@ -21,7 +21,7 @@
 .book-facts li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--amb)}
 /* the jump to the panel is for one-column screens only; the live class pair is book-cta book-jump */
 .book-intro .book-jump{display:none;margin-top:26px}
-.book-label{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb);margin:56px 0 0}
+.book-label{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:56px 0 0}
 .book-outcomes{list-style:none;margin:14px 0 0;padding:0;border-top:2px solid var(--ink);max-width:40em}
 .book-outcomes li{position:relative;padding:15px 0 15px 30px;border-bottom:1px solid var(--line);font-size:18px;line-height:1.55}
 .book-outcomes li::before{content:"";position:absolute;left:2px;top:24px;width:8px;height:8px;border-radius:50%;background:var(--amb)}
@@ -30,7 +30,7 @@
 .book-steps li:last-child{padding-bottom:4px}
 .book-steps li::before{content:"";position:absolute;left:-33px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
 .book-steps h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-.012em;margin:0 0 10px}
-.book-steps h2::before{content:"0" counter(bs);display:block;font:600 11.5px/1 var(--sans);letter-spacing:.16em;color:var(--amb);margin:0 0 10px}
+.book-steps h2::before{content:"0" counter(bs);display:block;font:600 11.5px/1 var(--sans);letter-spacing:.16em;color:var(--amb-ink);margin:0 0 10px}
 .book-steps p{font-size:17.5px;line-height:1.62;color:var(--soft);margin:0}
 .book-more{margin:56px 0 0;border-top:1px solid var(--line);padding-top:26px;max-width:40em}
 .book-more h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.012em;margin:0 0 16px}
@@ -39,14 +39,17 @@
 .book-list li{position:relative;padding:6px 0 6px 24px;font-size:17.5px;line-height:1.55}
 .book-list li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--amb)}
 .book-intro a:not(.book-jump):not(.book-cta),.book-panel a:not(.book-cta){color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.book-intro a:not(.book-jump):not(.book-cta):hover,.book-panel a:not(.book-cta):hover{color:var(--amb)}
+.book-intro a:not(.book-jump):not(.book-cta):hover,.book-panel a:not(.book-cta):hover{color:var(--amb-ink)}
 
 /* the panel */
 .book-panel{min-width:0;background:var(--paper);border-top:2px solid var(--ink);padding:30px 28px 26px;position:relative}
 .book-panel::before{content:"";position:absolute;left:28px;top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
 .book-panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
 .book-panel-head h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:clamp(26px,2.2vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0}
-.book-panel-head .price{flex:none;font:600 14.5px/1 var(--sans);background:var(--bone);border:1px solid var(--line);border-radius:999px;padding:8px 13px;white-space:nowrap}
+/* the price is plain type: as a pill it read as a button */
+.book-panel-head .price{flex:none;font:600 17px/1 var(--sans);white-space:nowrap}
+/* the panel stays beside the text while it fits on the screen (the script below adds .stick) */
+@media (min-width:1001px){ .book-panel.stick{position:sticky;top:24px} }
 .book-panel-head .price .price-was{color:var(--soft);font-weight:500}
 .field-note{font:13.5px/1.55 var(--sans);color:var(--soft);margin:14px 0 0}
 .book-policy{font:13px/1.6 var(--sans);color:var(--soft);margin:24px 0 0;padding-top:16px;border-top:1px solid var(--line)}
@@ -58,7 +61,7 @@
 .slot-error a{color:inherit}
 .slot-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scroll-snap-type:x proximity;scrollbar-width:thin}
 .slot-day-button{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:66px;padding:10px 8px;background:var(--bone);border:1px solid var(--line);color:var(--ink);cursor:pointer;font-family:var(--sans);border-radius:0}
-.slot-day-wd{font:600 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amb)}
+.slot-day-wd{font:600 10.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amb-ink)}
 .slot-day-dm{font:500 14px/1.3 var(--sans)}
 .slot-day-button:hover{border-color:var(--ink)}
 .slot-day-button.selected{background:var(--ink);border-color:var(--ink);color:var(--bone)}
@@ -112,7 +115,62 @@
   .quotes li:nth-child(5){grid-column:span 1}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimist">
+<meta property="og:url" content="https://restlessoptimist.co/book/walkthrough">
+<meta property="og:title" content="Walkthrough">
+<meta property="og:description" content="Walkthrough: an hour on how to use Claude Code and the Crads-AI app, the interview as homework, then 30 minutes on what it learned. Two sessions at least a day apart. A$350.">
+<meta property="og:image" content="https://restlessoptimist.co/assets/og-restless-optimist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
 <script defer src="/lib/analytics.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://restlessoptimist.co"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Prices",
+      "item": "https://restlessoptimist.co/offer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Walkthrough",
+      "item": "https://restlessoptimist.co/book/walkthrough"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://restlessoptimist.co/book/walkthrough#service",
+  "name": "Walkthrough",
+  "url": "https://restlessoptimist.co/book/walkthrough",
+  "description": "Walkthrough: an hour on how to use Claude Code and the Crads-AI app, the interview as homework, then 30 minutes on what it learned. Two sessions at least a day apart. A$350.",
+  "provider": {
+    "@id": "https://restlessoptimist.co/#sam-davis"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "350",
+    "priceCurrency": "AUD",
+    "url": "https://restlessoptimist.co/book/walkthrough"
+  }
+}
+</script>
 </head>
 <body>
 <main>
@@ -147,7 +205,7 @@
       <div class="book-more">
         <h2>Support and what to bring</h2>
         <p>From session 1 your <a href="/membership">first month of membership</a> is included: answers on Slack about your own setup within a working day, and the weekly group drop-in call. After that, stay on at A$99 a month, or leave it there; the assistant stays yours either way. One-off help is A$300 an hour. Not included: the server bill, paid to your hosting provider, and your Claude subscription. Sessions are not recorded.</p>
-        <p>Not included: connecting your email, calendar or other tools, skills, or the morning brief. That's the <a href="/book/guided-setup">guided setup</a>.</p>
+        <p>Not included: connecting your email, calendar or other tools, skills, or the morning brief. That&rsquo;s the <a href="/book/guided-setup">guided setup</a>.</p>
         <p>Bring: a laptop, a Claude subscription, a GitHub account, and a hosting account for a small server (or twenty minutes to make one).</p>
       </div>
     </div>
@@ -161,7 +219,7 @@
 </section>
 <div class="wrap">
   <footer class="foot">
-    <nav aria-label="Site"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
@@ -171,5 +229,10 @@
 </main>
 <script>window.SKU_SLUG='walkthrough';window.IS_PAID=true;</script>
   <script src="/book/_slot-picker.js"></script>
+<script>
+(function(){var p=document.querySelector('.book-panel');if(!p||!('ResizeObserver' in window))return;
+  function fit(){p.classList.toggle('stick',p.offsetHeight<innerHeight-48);}
+  new ResizeObserver(fit).observe(p);addEventListener('resize',fit);fit();})();
+</script>
 </body>
 </html>

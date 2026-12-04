@@ -6,10 +6,16 @@
   var nav=document.querySelector('.folio'); if(!nav) return;
   var btn=nav.querySelector('button'), list=nav.querySelector('ol'), ti=nav.querySelector('.ftitle');
   var secs=[].slice.call(document.querySelectorAll('[data-folio]')), cur='';
+  var lastY=scrollY, down=false, narrow=matchMedia('(max-width:900px)'), tight=matchMedia('(max-width:1700px)'), foot=document.querySelector('.foot');
   function upd(){ var mid=innerHeight*0.5, pick=secs[0];
     for(var i=0;i<secs.length;i++) if(secs[i].getBoundingClientRect().top<=mid) pick=secs[i];
     var f=pick.getAttribute('data-folio'); if(f!==cur){cur=f; ti.textContent=f;}
-    var r=scrollY<80; if(r!==nav.classList.contains('rest')){nav.classList.toggle('rest',r); if(r) close();} }
+    var y=scrollY; if(Math.abs(y-lastY)>6){down=y>lastY; lastY=y;}
+    /* on a phone the pill sits over the text, so it steps aside while you read down and comes back when you scroll up;
+       on a laptop it tucks down to its dot, which fits in the margin; and it leaves once the footer (the full menu) is on screen */
+    var away=down&&list.hidden, atFoot=!!foot&&foot.getBoundingClientRect().top<innerHeight-60;
+    var r=y<80||atFoot||(narrow.matches&&away); if(r!==nav.classList.contains('rest')){nav.classList.toggle('rest',r); if(r) close();}
+    nav.classList.toggle('tuck',!narrow.matches&&tight.matches&&away); }
   addEventListener('scroll',function(){requestAnimationFrame(upd);},{passive:true}); addEventListener('resize',upd); upd();
   function close(){list.hidden=true;btn.setAttribute('aria-expanded','false');}
   btn.addEventListener('click',function(e){e.stopPropagation();var o=list.hidden;list.hidden=!o;btn.setAttribute('aria-expanded',String(o));});

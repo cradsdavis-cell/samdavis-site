@@ -19,7 +19,7 @@
 .work{padding:clamp(80px,12vh,128px) 0;background:var(--paper)}
 .ledger{list-style:none;margin:0;padding:0}
 .ledger li{display:grid;grid-template-columns:64px minmax(0,.85fr) minmax(0,1.35fr);gap:16px 40px;padding:34px 0;border-bottom:1px solid var(--line)}
-.ledger .n{font:600 11.5px/2.4 var(--sans);letter-spacing:.16em;color:var(--amb)}
+.ledger .n{font:600 11.5px/2.4 var(--sans);letter-spacing:.16em;color:var(--amb-ink)}
 .ledger h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:0 0 8px}
 .ledger .meta{display:block;font:13.5px/1.5 var(--sans);color:var(--soft)}
 .ledger p{margin:0;font-size:17.5px;line-height:1.62;color:var(--ink)}
@@ -41,7 +41,7 @@
 .who h2{font-size:clamp(30px,2.9vw,42px);line-height:1.06;margin:14px 0 20px}
 .whogrid p{font-size:18.5px;line-height:1.6;color:var(--soft);margin:0 0 26px;max-width:34em}
 .data{margin-top:clamp(56px,8vh,84px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;border-top:1px solid var(--line);padding-top:26px}
-.data h2{font:600 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amb);margin:0}
+.data h2{font:600 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amb-ink);margin:0}
 .data p{margin:0;font-size:18px;line-height:1.6;color:var(--ink);max-width:40em}
 
 @media (max-width:1100px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -53,7 +53,50 @@
   .data{grid-template-columns:1fr;gap:10px}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimist">
+<meta property="og:url" content="https://restlessoptimist.co/projects">
+<meta property="og:title" content="Projects">
+<meta property="og:description" content="Bring us the messy problem with a deadline. A fixed quote before any work starts; work for the Alan Turing Institute, the European Space Agency, SEAF and Greener Edge.">
+<meta property="og:image" content="https://restlessoptimist.co/assets/og-restless-optimist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
 <script defer src="/lib/analytics.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://restlessoptimist.co"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://restlessoptimist.co/projects"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://restlessoptimist.co/projects#service",
+  "name": "Projects",
+  "url": "https://restlessoptimist.co/projects",
+  "description": "Bring us the messy problem with a deadline. A fixed quote before any work starts; work for the Alan Turing Institute, the European Space Agency, SEAF and Greener Edge.",
+  "provider": {
+    "@id": "https://restlessoptimist.co/#sam-davis"
+  }
+}
+</script>
 </head>
 <body>
 <span data-sc-progress></span>
@@ -68,7 +111,7 @@
     <p class="eyebrow">Projects</p>
     <h1 class="h-serif" id="pj-h">Bring us the messy problem with a deadline.</h1>
     <p class="lede">We&rsquo;ll build the first working piece inside the tools you&rsquo;re allowed to use, and leave your team able to run it. Every project gets a fixed quote before any work starts.</p>
-    <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us what you&rsquo;re working on <span aria-hidden="true">&rarr;</span></a>
+    <a class="btn" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us what you&rsquo;re working on <span aria-hidden="true">&rarr;</span></a>
   </div>
 </section>
 
@@ -126,7 +169,7 @@
     <p>Your documents stay in the tools and accounts you&rsquo;re allowed to use. You own what we build, and it&rsquo;s documented.</p>
   </div>
   <footer class="foot">
-    <nav aria-label="Site"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
