@@ -174,7 +174,7 @@ def guide_page(g):
   <header class="essay-head">
     <p class="eyebrow"><a href="/guides">Guides</a> · {g['minutes']} min read</p>
     <h1>{html.escape(smart(g['h1']), quote=False)}</h1>
-    <p class="essay-byline"><img src="/lib/img/sam-photo.jpg" alt="" width="36" height="36"> Sam Davis · Sydney · October 2026</p>
+    <p class="essay-byline"><img src="/lib/img/sam-photo.jpg" alt="" width="36" height="36"> Sam Davis · October 2026</p>
     <p class="essay-process">{PROCESS_NOTE}</p>
   </header>
   <article class="essay-body">

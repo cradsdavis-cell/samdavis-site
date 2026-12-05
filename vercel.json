@@ -35,7 +35,7 @@
     {
       "source": "/home",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/",
+      "destination": "https://restlessoptimist.co/?from=crads-ai",
       "permanent": true
     },
     {
@@ -148,49 +148,49 @@
     {
       "source": "/about",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/about",
+      "destination": "https://restlessoptimist.co/about?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/offer",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/offer",
+      "destination": "https://restlessoptimist.co/offer?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/membership",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/membership",
+      "destination": "https://restlessoptimist.co/membership?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/writing",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/writing",
+      "destination": "https://restlessoptimist.co/writing?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/guides",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/guides",
+      "destination": "https://restlessoptimist.co/guides?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/newsletter",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/newsletter",
+      "destination": "https://restlessoptimist.co/newsletter?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/certificates",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/certificates",
+      "destination": "https://restlessoptimist.co/certificates?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/referrals",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/referrals",
+      "destination": "https://restlessoptimist.co/referrals?from=crads-ai",
       "permanent": true
     },
     {
@@ -208,13 +208,13 @@
     {
       "source": "/projects",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/projects",
+      "destination": "https://restlessoptimist.co/projects?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/websites",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/websites",
+      "destination": "https://restlessoptimist.co/websites?from=crads-ai",
       "permanent": true
     },
     {
@@ -226,31 +226,31 @@
     {
       "source": "/book/:path*",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/book/:path*",
+      "destination": "https://restlessoptimist.co/book/:path*?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/writing/:path*",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/writing/:path*",
+      "destination": "https://restlessoptimist.co/writing/:path*?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/guides/:path*",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/guides/:path*",
+      "destination": "https://restlessoptimist.co/guides/:path*?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/newsletter/:path*",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/newsletter/:path*",
+      "destination": "https://restlessoptimist.co/newsletter/:path*?from=crads-ai",
       "permanent": true
     },
     {
       "source": "/certificates/:path*",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimist.co/certificates/:path*",
+      "destination": "https://restlessoptimist.co/certificates/:path*?from=crads-ai",
       "permanent": true
     },
     {

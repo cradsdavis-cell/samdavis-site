@@ -182,7 +182,7 @@ SHELL = """<!doctype html>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing"{cur}>Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="{up}assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
-      <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+      <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer>
 </section>
@@ -250,8 +250,12 @@ def head_meta(src):
     head = src[:src.index('</head>')]
     meta = [m for m in re.findall(r'<(?:meta|link)[^>]*>', head) if any(k in m for k in KEEP_META)]
     meta = [m.replace('content="Crads-AI"', 'content="Restless Optimist"') if 'og:site_name' in m else m for m in meta]
+    # a share title names the site the page is on now (the rebrand, 5 Dec 2026)
+    meta = [m.replace(' · Crads-AI"', ' · Restless Optimist"') if ('og:title' in m or 'twitter:title' in m) else m for m in meta]
     ld = re.search(r'<script type="application/ld\+json">.*?</script>', head, re.S)
-    return '\n'.join(meta + ([ld.group(0)] if ld else []))
+    # the first breadcrumb is this site's home page, so it carries this site's name
+    ld = ld.group(0).replace('"position": 1, "name": "Crads-AI"', '"position": 1, "name": "Restless Optimist"') if ld else None
+    return '\n'.join(meta + ([ld] if ld else []))
 
 
 # The voice (Sam, 4 Dec: "Stop saying "me" and use "Us"", then "everywhere"): the two index pages speak as
@@ -266,8 +270,24 @@ VOICE = {
 }
 
 
+# Search titles and descriptions (Sam, 5 Dec 2026): a title says what the page is, and a description
+# fits the 160 or so characters a search result shows. Applied after VOICE, so these read its output.
+SEARCH = {
+    'guides/index.html': [('<title>Guides &middot; Restless Optimist, by Dr Sam Davis</title>',
+                           '<title>Guides: using AI in a small business &middot; Restless Optimist</title>', 1),
+                          ('content="Guides: AI for the problems small businesses bring me · Restless Optimist"',
+                           'content="Guides: using AI in a small business · Restless Optimist"', 2)],
+    'newsletter/index.html': [
+        ('<title>The Thursday letter &middot; Restless Optimist, by Dr Sam Davis</title>',
+         '<title>The Thursday letter, a weekly email on AI &middot; Restless Optimist</title>', 1),
+        ('Restless Optimist, the weekly letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time, every Thursday. Read the latest issue and the archive, or sign up.',
+         'The Thursday letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time. Read the latest issue, or sign up.', 2),
+    ],
+}
+
+
 def write(path, page):
-    for old, new, n in VOICE.get(path, []):
+    for old, new, n in VOICE.get(path, []) + SEARCH.get(path, []):
         assert page.count(old) == n, (path, old, page.count(old))
         page = page.replace(old, new)
     # the footer menu marks the section a guide or a letter page belongs to
@@ -308,6 +328,9 @@ def essay_like(path, up, cur, end, last_folio=None):
     assert main.count('src="/lib/img/sam-photo.jpg"') <= 1, path
     main = main.replace('src="/lib/img/sam-photo.jpg"', f'src="{up}assets/about/sam-stage-face.jpg"')
     assert '="/lib/' not in main, f'{path}: /lib/ left'
+    # a guide's byline names no place (Sam, 5 Dec 2026); a no-op once the source page says so itself
+    if path.startswith('guides/'):
+        main = main.replace(' · Sydney · October 2026</p>', ' · October 2026</p>')
     left = re.findall(r'src="/[^"]*"', main)
     assert not left, f'{path}: root images left {left}'
 

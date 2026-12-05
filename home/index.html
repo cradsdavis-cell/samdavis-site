@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Restless Optimist, by Dr Sam Davis</title>
+<title>Restless Optimist: putting AI to work, by Dr Sam Davis</title>
 <link rel="canonical" href="https://restlessoptimist.co">
 <meta name="description" content="We help businesses and organisations put AI to work, and our founder, Dr Sam Davis, writes a free letter every Thursday for everyone trying to make sense of it.">
 <link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
@@ -44,7 +44,7 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,500px);gap:clamp(40px,6vw,88px);align-items:end;padding-top:clamp(28px,4.5vh,48px)}
 .hero h1{font-size:clamp(34px,3.25vw,47px);line-height:1.08;margin:20px 0 22px;max-width:15.5em;text-wrap:balance}
 .lede{font-size:19.5px;line-height:1.55;color:var(--soft);max-width:31em;margin:0;text-wrap:pretty}
-.plate{position:relative;overflow:hidden;aspect-ratio:5/4;background:var(--paper)}
+.plate{position:relative;overflow:hidden;aspect-ratio:5/4;background:var(--paper);margin:0}
 .plate img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:48% 50%;display:block}
 .plate figcaption{position:absolute;left:12px;bottom:10px;font:500 10.5px var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .branch{position:relative;height:clamp(52px,7vh,64px);flex:none;margin-top:clamp(22px,3.6vh,36px)}
@@ -79,21 +79,6 @@ a{color:inherit}
 .partners .cac{font:600 13px/1.15 var(--sans);color:#3b5a3c}
 
 /* ------------------------------------------------ 3. the doors in full */
-.ways{padding:clamp(80px,12vh,128px) 0 clamp(80px,12vh,128px)}
-.ways header{display:flex;align-items:baseline;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px}
-.ways h2{font-size:clamp(36px,3.6vw,52px);line-height:1.04;margin:0}
-.ways header p{margin:0;font:15px/1.5 var(--sans);color:var(--soft);max-width:30em}
-.waygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px;margin-top:37px}
-/* the rule and its ring are drawn inside the card's box: the scroll reveal clips to the box, and a ring hung above it lost its top half */
-.way{position:relative;padding-top:39px;background:linear-gradient(var(--ink),var(--ink)) 0 7px/100% 2px no-repeat}
-.way::before{content:"";position:absolute;left:0;top:1px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
-.way h3{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:clamp(25px,2.1vw,30px);line-height:1.14;letter-spacing:-.015em;margin:12px 0 16px}
-.way .body{font-size:17.5px;line-height:1.6;color:var(--soft);margin:0 0 24px}
-.way dl{margin:0 0 24px;border-top:1px solid var(--line)}
-.way dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font:14px/1.45 var(--sans)}
-.way dt{color:var(--ink);font-weight:600}
-.way dd{margin:0;color:var(--soft);text-align:right;white-space:nowrap}
-.way dd small{display:block;font-size:12px;white-space:normal}
 
 /* ---------------------------- 4. the range (a deck of full-screen prints) */
 .range{background:#000;color:#fff;--amb-ink:var(--amb)}
@@ -183,7 +168,11 @@ a{color:inherit}
   .mast nav a{padding:11px 0}
   .foot nav{gap:0 26px;margin-bottom:10px}
   .foot nav a{padding:12px 0}
-  .hero{grid-template-columns:1fr;gap:26px;align-items:start}
+  /* on a phone the three doors come before the photo, so the first action is on the first screen (Sam, 5 Dec 2026):
+     the hero's two children join the section's own column, and the photo takes the last place in it */
+  .hero{display:contents}
+  .hero>div{padding-top:clamp(28px,4.5vh,48px)}
+  .hero .plate{order:1;margin-top:34px}
   .branch{display:none}
   .doorset{grid-template-columns:1fr;gap:0;margin-top:34px;border-left:1.5px solid var(--ink);padding-left:22px}
   .door{position:relative;padding:4px 0 26px}
@@ -192,8 +181,6 @@ a{color:inherit}
   .faces{grid-template-columns:1fr;gap:34px}
   .partners{grid-template-columns:1fr 1fr;gap:20px 24px}
   .partners .eyebrow{grid-column:1/-1}
-  .ways header{flex-direction:column;gap:10px}
-  .waygrid{grid-template-columns:1fr;gap:48px}
   .rcopy .scrim{background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,0) 72%)}
   .rcopy .txt{left:22px;right:22px;bottom:78px;width:auto}
   .rcopy h3{font-size:32px;margin:14px 0 14px}
@@ -216,7 +203,7 @@ a{color:inherit}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Restless Optimist">
 <meta property="og:url" content="https://restlessoptimist.co">
-<meta property="og:title" content="Restless Optimist, by Dr Sam Davis">
+<meta property="og:title" content="Restless Optimist: putting AI to work, by Dr Sam Davis">
 <meta property="og:description" content="We help businesses and organisations put AI to work, and our founder, Dr Sam Davis, writes a free letter every Thursday for everyone trying to make sense of it.">
 <meta property="og:image" content="https://restlessoptimist.co/assets/og-restless-optimist.jpg">
 <meta property="og:image:width" content="1200">
@@ -224,6 +211,7 @@ a{color:inherit}
 <meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">
 <meta name="twitter:card" content="summary_large_image">
 <script defer src="/lib/analytics.js"></script>
+<script defer src="/ro-renamed.js"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -289,7 +277,7 @@ a{color:inherit}
       <h1 class="h-serif" id="hero-h">We help businesses and organisations put AI to work, and help everyone else make sense of it.</h1>
       <p class="lede">Our founder, Dr Sam Davis, trained as a scientist: maths and physics at Manchester, the European Space Agency at 22, then a PhD in environmental data science in Sydney.</p>
     </div>
-    <figure class="plate" style="margin:0"><img data-sc-parallax="-0.5" src="/assets/hero-presenting.jpg" alt="Sam Davis presenting at a lectern" width="650" height="520"></figure>
+    <figure class="plate"><img data-sc-parallax="-0.5" src="/assets/hero-presenting.jpg" alt="Sam Davis presenting at a lectern" width="650" height="520"></figure>
   </div>
   <div class="branch" aria-hidden="true"><svg id="tree"></svg></div>
   <div class="doorset">
@@ -302,7 +290,7 @@ a{color:inherit}
     <article class="door">
       <p class="who eyebrow">If you have a project</p>
       <h2>Bring us the messy problem with a deadline.</h2>
-      <p class="price"><b>A 20-minute call</b>, then a fixed quote<br>in writing before any work starts</p>
+      <p class="price"><b>A 30-minute call</b>, then a fixed quote<br>in writing before any work starts</p>
       <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us about the project <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="door">
@@ -345,44 +333,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 3. THE THREE DOORS, IN FULL -->
-<section class="ways" id="ways" data-sc-act="flow" data-folio="Three ways in" aria-labelledby="ways-h">
-  <div class="wrap">
-    <header><h2 class="h-serif" id="ways-h">Three ways in</h2>
-      <p>Whichever is yours, the first step is small, priced in plain sight, and you can stop after it.</p></header>
-    <div class="waygrid">
-      <article class="way" data-sc-reveal="up" data-sc-reveal-at="0.04 0.30">
-        <p class="eyebrow">If you run a business</p>
-        <h3>Start with an hour on everything that&rsquo;s slow or stuck.</h3>
-        <p class="body">You walk us through the whole business for 30 minutes: what&rsquo;s slow, what&rsquo;s stuck, what&rsquo;s in your head. We write up where AI could help and what we&rsquo;d start with, then go through it with you on a second call. You keep the report, and you can stop there.</p>
-        <dl><div><dt>The AI roadmap</dt><dd>A$250<small>free if a partner gave you a code</small></dd></div>
-            <div><dt>Then, a Guided Setup</dt><dd>A$700</dd></div></dl>
-        <a class="go" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
-      </article>
-      <article class="way" data-sc-reveal="up" data-sc-reveal-at="0.08 0.34">
-        <p class="eyebrow">If you have a project</p>
-        <h3>Bring us the messy problem with a deadline.</h3>
-        <p class="body">A 20-minute call first, where we&rsquo;ll tell you whether AI is even the right tool. Sometimes it isn&rsquo;t. If it is, you get a fixed quote in writing before any work starts, and at the end, someone on your team who knows how to run it.</p>
-        <dl><div><dt>The first call</dt><dd>Free, 20 minutes</dd></div>
-            <div><dt>The project</dt><dd>Quoted in writing</dd></div></dl>
-        <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us about the project <span aria-hidden="true">&rarr;</span></a>
-      </article>
-      <article class="way" data-sc-reveal="up" data-sc-reveal-at="0.12 0.38">
-        <p class="eyebrow">If you&rsquo;d rather read</p>
-        <h3>Or read along, one letter every Thursday.</h3>
-        <p class="body">One essay and three bits of AI news worth your time, short enough to read over a coffee. Free, and one click to leave.</p>
-        <dl><div><dt>The Thursday letter</dt><dd>Free</dd></div></dl>
-        <form class="letterform" novalidate><label class="sr-only" for="email-ways">Email address</label>
-          <input id="email-ways" type="email" name="email" autocomplete="email" placeholder="Your email" required>
-          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Subscribe</button>
-          <p class="fstatus" role="status" aria-live="polite"></p></form>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- 4. THE RANGE: eight photographs as a deck of prints, sifted through one at a time -->
+<!-- 3. THE RANGE: eight photographs as a deck of prints, sifted through one at a time -->
 <section class="range" id="range" data-sc-act="pin" data-sc-span="9.8" data-folio="The range" aria-labelledby="range-h">
   <div class="rstage" data-sc-stage>
     <h2 class="sr-only" id="range-h">The range: projects from orbit to a bookshelf</h2>
@@ -463,7 +414,7 @@ a{color:inherit}
   </div>
 </section>
 
-<!-- 5. THE ORDER FORM -->
+<!-- 4. THE ORDER FORM -->
 <section class="order" id="order" data-sc-act="flow" data-folio="Order form" aria-labelledby="order-h">
   <div class="wrap sheet">
     <div>
@@ -471,12 +422,12 @@ a{color:inherit}
       <h2 class="h-serif" id="order-h">Three ways to start, and what each one costs.</h2>
       <ol class="lines" data-sc-in data-sc-stagger="90">
         <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 l5 6 l11 -14" fill="none" stroke="#C8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="what"><h3>The AI roadmap</h3><p>Two 30-minute calls, and a written report within three working days of the first</p></div>
-          <p class="price">A$250<span>free if a partner gave you a code</span></p>
+          <div class="what"><h3>The AI roadmap</h3><p>Two 30-minute calls, and a written report within three working days of the first. You keep the report.</p></div>
+          <p class="price">A$250<span>free with a code</span></p>
           <a class="go" href="/book/roadmap">Book a time <span aria-hidden="true">&rarr;</span></a>
           <p class="sub"><em>After the report: stop there, set it up with us, or have us build it.</em><a class="go" href="/offer">What those cost <span aria-hidden="true">&rarr;</span></a></p></li>
         <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 l5 6 l11 -14" fill="none" stroke="#C8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          <div class="what"><h3>A project</h3><p>A 20-minute call, then a fixed quote in writing before any work starts</p></div>
+          <div class="what"><h3>A project</h3><p>A 30-minute call, then a fixed quote in writing before any work starts</p></div>
           <p class="price">Quoted per project</p>
           <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Email us <span aria-hidden="true">&rarr;</span></a></li>
         <li class="line"><span class="box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13 l5 6 l11 -14" fill="none" stroke="#C8862A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -506,7 +457,7 @@ a{color:inherit}
     <nav aria-label="Footer"><a href="/" aria-current="page">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
-      <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+      <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer></div>
 </section>
@@ -517,7 +468,6 @@ a{color:inherit}
   <ol id="contents" hidden>
     <li><a href="#start">Start here</a></li>
     <li><a href="#voices">In their words</a></li>
-    <li><a href="#ways">Three ways in</a></li>
     <li><a href="#range">The range</a></li>
     <li><a href="#order">Order form</a></li>
   </ol>

@@ -13,9 +13,9 @@ const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { servedHtml } = require('../scripts/served.js');
 
-// certificates/index.html says "Certificates issued before [the date the site
-// changes name] say Crads AI". The date is the day this goes live.
-test('no served page carries an unfilled placeholder', { todo: 'set the switch date on the certificates page at go-live' }, () => {
+// The certificates page once carried "[the date the site changes name]"; its
+// note now names no date (5 Dec 2026). Kept as a guard against the next one.
+test('no served page carries an unfilled placeholder', () => {
   for (const rel of servedHtml()) {
     if (rel.startsWith('docs/')) continue;
     const m = read(rel).match(/\[the date [^\]]*\]|\bTODO\b|\bTK\b/);

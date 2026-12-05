@@ -39,7 +39,7 @@ test('post-s4-decision hero offers the hourly rate (the retainer and the working
   const html = renderHeroCard({ user, nextSession: null });
   assert.match(html, /A\$300 an hour/);
   assert.doesNotMatch(html, /working session|book\/working-session/i);
-  assert.match(html, /href="mailto:cradsdavis@gmail\.com"/);
+  assert.match(html, /href="mailto:sam@crads-ai\.com"/);
   assert.doesNotMatch(html, /\$650|Retainer/);
 });
 
@@ -54,7 +54,7 @@ test('graduated hero offers the hourly rate', () => {
   const user = { state: 'graduated', email: 'a@b.com' };
   const html = renderHeroCard({ user, nextSession: null });
   assert.match(html, /Alumni|alumni/);
-  assert.match(html, /href="mailto:cradsdavis@gmail\.com"/);
+  assert.match(html, /href="mailto:sam@crads-ai\.com"/);
 });
 
 test('guided-setup client sees the two-session hero, not pack copy', () => {
@@ -70,7 +70,7 @@ test('guided-setup client sees the two-session hero, not pack copy', () => {
     nextSession: null, balance: { ...balance, remaining: 0, used: 2, activeBlock: null } });
   assert.match(done, /Both sessions booked/);
   assert.match(done, /A\$300 an hour/);
-  assert.match(done, /href="mailto:cradsdavis@gmail\.com"/);
+  assert.match(done, /href="mailto:sam@crads-ai\.com"/);
 });
 
 

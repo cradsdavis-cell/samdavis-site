@@ -17,9 +17,9 @@
     return;
   }
   if (!sessionId) {
-    header.textContent = 'No session info.';
+    header.textContent = 'We can’t see a booking on this page.';
     header.classList.remove('polling');
-    subhead.textContent = 'If you just paid, check email for the receipt. Otherwise return to the booking page.';
+    subhead.textContent = 'If you’ve just booked, your confirmation is on its way by email. If not, pick a time from the prices page.';
     return;
   }
 

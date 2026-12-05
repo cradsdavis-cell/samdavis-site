@@ -42,7 +42,7 @@ test('there is no root index.html: each domain has its own home page', () => {
 });
 
 test('the head names Restless Optimist and its own address', () => {
-  assert.ok(head.includes('<title>Restless Optimist, by Dr Sam Davis</title>'), 'title (Sam, 3 Dec 2026: the brand and the byline)');
+  assert.ok(head.includes('<title>Restless Optimist: putting AI to work, by Dr Sam Davis</title>'), 'title (Sam, 3 Dec 2026: the brand and the byline; 5 Dec: and what we do, between them)');
   assert.ok(head.includes('<link rel="canonical" href="https://restlessoptimist.co">'));
   const desc = head.match(/<meta name="description" content="([^"]*)">/)[1];
   assert.match(desc, /put AI to work/);
@@ -63,12 +63,14 @@ test('the opening says who we help, who Sam is, and gives the roadmap its price'
   assert.ok(!/href="[^"]*\/download"/.test(start), 'the software download is not an opening button');
 });
 
-test('five sections, in order', () => {
-  const ids = ['start', 'voices', 'ways', 'range', 'order'];
+// "Three ways in" was cut on 5 Dec 2026 (Sam): it repeated the first screen's three doors.
+test('four sections, in order', () => {
+  const ids = ['start', 'voices', 'range', 'order'];
   const order = ids.map((id) => body.indexOf(`<section class="${id}`));
   assert.ok(order.every((i) => i > -1), `a section is missing: ${order}`);
   assert.deepStrictEqual([...order].sort((a, b) => a - b), order, 'sections out of order');
-  assert.strictEqual((body.match(/<section\b/g) || []).length, 5, 'five sections, no more');
+  assert.strictEqual((body.match(/<section\b/g) || []).length, 4, 'four sections, no more');
+  assert.ok(!/id="ways"|href="#ways"/.test(html), 'nothing points at the cut section');
 });
 
 // Sam, 4 Nov to 24 Nov 2026: public quotes are real, named and consented
@@ -113,30 +115,13 @@ test('partners: under the quotes, linked to their own sites, no codes', () => {
   assert.ok(!/PITCHCLUB|TAP4ROADMAP|TAP4NEWS|CREW26|LINKEDIN26/.test(html), 'no booking code on the public page');
 });
 
-test('three ways in: the roadmap as it runs, a project, the letter', () => {
-  const ways = section('ways');
-  const heads = [...ways.matchAll(/<h3[^>]*>([^<]*)<\/h3>/g)].map((m) => m[1]);
-  assert.deepStrictEqual(heads, [
-    "Start with an hour on everything that's slow or stuck.",
-    'Bring us the messy problem with a deadline.',
-    'Or read along, one letter every Thursday.',
-  ]);
-  const t = text(ways);
-  // The roadmap as it runs: the whole business on a first call, a written report, a second call.
-  assert.match(t, /You walk us through the whole business for 30 minutes/);
-  assert.match(t, /then go through it with you on a second call/);
-  assert.match(t, /You keep the report, and you can stop there\./, 'the catch, named: no obligation after the report');
-  // A project: no price promised before it is scoped.
-  assert.match(t, /you get a fixed quote in writing before any work starts/);
-  assert.match(t, /we'll tell you whether AI is even the right tool\. Sometimes it isn't\./);
-  assert.match(t, /Free, and one click to leave\./);
-});
-
 test('the order form: prices in plain sight, and the full list one click away', () => {
   const order = section('order');
   const t = text(order);
   assert.match(t, /Two 30-minute calls, and a written report within three working days of the first/);
-  assert.match(t, /A\$250 ?free if a partner gave you a code/);
+  assert.match(t, /You keep the report\./);
+  assert.match(t, /After the report: stop there, set it up with us, or have us build it\./, 'the catch, named: no obligation after the report');
+  assert.match(t, /A\$250 ?free with a code/);
   assert.match(order, /<a class="go" href="\/book\/roadmap">Book a time/);
   assert.match(order, /href="\/offer">What those cost/, 'the setups and their prices live on /offer');
   assert.match(t, /Quoted per project/);
@@ -159,7 +144,7 @@ test('three rules we work by, in the safe data wording', () => {
 
 test('every booking button on the page books the roadmap', () => {
   const books = [...body.matchAll(/href="(\/book\/[^"]*)"/g)].map((m) => m[1]);
-  assert.ok(books.length >= 3, 'the opening, the first door and the order form');
+  assert.strictEqual(books.length, 2, 'the first door and the order form');
   for (const b of books) assert.strictEqual(b, '/book/roadmap');
 });
 

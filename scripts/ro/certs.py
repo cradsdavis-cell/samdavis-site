@@ -13,8 +13,7 @@ Each certificate page keeps its noindex: it carries a person's name.
 
 Future certificates name Restless Optimist as the issuer (Sam, 4 Dec 2026: "Change future
 ones"); the index page says so in the wording Sam approved the same day ("Yes, use it").
-SWITCH is the date the site changes name: set it at go-live (tests/goLive.test.js). Until
-then the "Who issues it" note shows a bracketed placeholder.
+The "Who issues it" note names no date (Sam, 5 Dec 2026: "Certificates issued while we were called Crads AI say Crads AI"), so nothing waits on go-live.
 
 Ported 5 Dec 2026 from build-certs.py in the second brain's build folder; same output.
 """
@@ -23,13 +22,12 @@ import out
 
 SIGNED = 'signed by Sam Davis, PhD'
 WITH = (' with Sam Davis, PhD', ' with our founder, Sam Davis, PhD')
-SWITCH = None  # e.g. '9 December 2026': the day the site becomes Restless Optimist (a go-live step)
 WHO = ('      <h3>Who issues it</h3>\n'
-       '      <p>Certificates issued before {date} say Crads AI, the name we traded under then. '
+       '      <p>Certificates issued while we were called Crads AI say Crads AI. '
        'Later ones say Restless Optimist. It is the same business, and both stay valid.</p>\n')
 INDEX_WORDS = [
     ('Every Crads AI completion certificate has an ID like', 'Every completion certificate we issue has an ID like'),
-    ("      <h3>What it isn't</h3>\n", WHO.format(date=SWITCH or '[the date the site changes name]') + "      <h3>What it isn't</h3>\n"),
+    ("      <h3>What it isn't</h3>\n", WHO + "      <h3>What it isn't</h3>\n"),
     ('issuing organisation Crads AI, the certificate ID', 'the issuing organisation named on your certificate, the certificate ID'),
     ('"completion certificate", Crads AI and the month it was issued.', '"completion certificate", the issuer named on your certificate and the month it was issued.'),
 ]
@@ -123,7 +121,7 @@ SHELL = """<!doctype html>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="../assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
-      <p>Samuel Davis trading as Crads AI &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+      <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer>
 </div>

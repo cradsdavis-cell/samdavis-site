@@ -43,7 +43,7 @@ http.createServer((req, res) => {
   const bare = clean.length > 1 ? clean.replace(/\/$/, '') : clean;
   if (bare !== pathname) { res.writeHead(308, { Location: bare + u.search }); return res.end(); }
   const r = resolve(host, pathname);
-  if (r.redirect) { res.writeHead(r.permanent ? 308 : 307, { Location: toLocal(r.redirect) + (r.redirect.includes('?') ? '' : u.search) }); return res.end(); }
+  if (r.redirect) { res.writeHead(r.permanent ? 308 : 307, { Location: toLocal(r.redirect) + (r.redirect.includes('?') ? u.search.replace(/^\?/, '&') : u.search) }); return res.end(); }
   if (r.file) return send(res, r.file);
   if (r.rewrite) {
     const dest = r.rewrite.split('?')[0];

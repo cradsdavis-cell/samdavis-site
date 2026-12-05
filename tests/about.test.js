@@ -39,7 +39,7 @@ function section(html, id) {
 // shared files are /ro.css and /ro.js, and the canonical is the new domain.
 test('about page has the canonical head', () => {
   const html = readAbout();
-  assert.ok(html.includes('<title>About · Restless Optimist, by Dr Sam Davis</title>'),
+  assert.ok(html.includes('<title>About Dr Sam Davis · Restless Optimist</title>'),
     'expected canonical title');
   assert.ok(html.includes('<link rel="canonical" href="https://restlessoptimist.co/about">'),
     'expected the canonical link on the new domain');
@@ -115,8 +115,9 @@ test('about page renders the canonical site-footer', () => {
   for (const href of ['/', '/projects', '/websites', '/writing', '/about', '/offer', '/membership']) {
     assert.ok(foot[0].includes(`href="${href}"`), `expected footer link to ${href}`);
   }
-  assert.match(foot[0], /Samuel Davis trading as Crads AI · ABN 26 929 349 775/,
-    'expected the trading name and ABN');
+  // no "trading as" until a business name is registered (Sam, 5 Dec 2026)
+  assert.match(foot[0], /Restless Optimist is run by Samuel Davis, a sole trader · ABN 26 929 349 775/,
+    'expected the legal name line and ABN');
 });
 
 // 2026-10-08: the rail swapped self-labels (skills pills, Recognition) for

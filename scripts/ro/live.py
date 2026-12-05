@@ -22,6 +22,8 @@ RO = 'https://restlessoptimist.co'
 CRADS = 'https://crads-ai.com'
 PRODUCT = ('/docs', '/how-it-works', '/download')  # stay on crads-ai.com
 ANALYTICS = '<script defer src="/lib/analytics.js"></script>\n'
+# the one-time line for a visitor an old crads-ai.com address sent here (ro-renamed.js)
+RENAMED = '<script defer src="/ro-renamed.js"></script>\n'
 
 
 def is_product(path):
@@ -87,7 +89,7 @@ def share(html):
     add = []
     if 'property="og:title"' not in head:
         title = re.search(r'<title>(.*?)</title>', head, re.S).group(1).strip()
-        short = re.sub(r'\s*·\s*Restless Optimist, by Dr Sam Davis$', '', title).replace('"', '&quot;')
+        short = re.sub(r'\s*·\s*Restless Optimist(?:, by Dr Sam Davis)?$', '', title).replace('"', '&quot;')
         desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', head)
         url = re.search(r'<link rel="canonical" href="([^"]*)"', head).group(1)
         add += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Restless Optimist">',
@@ -116,7 +118,7 @@ def live(html, page):
         html = html[:title.end()] + f'\n<link rel="canonical" href="{RO + clean("/" + page)}">' + html[title.end():]
     html = share(html)
     head_end = html.index('</head>')
-    html = html[:head_end] + ANALYTICS + html[head_end:]
+    html = html[:head_end] + ANALYTICS + RENAMED + html[head_end:]
     loose = re.findall(r'(?:href|src|poster|data-src|action)="(?!/|#|https?:|mailto:|tel:|data:)[^"]+"', html)
     assert not loose, f'{page}: relative references left: {loose[:5]}'
     return html

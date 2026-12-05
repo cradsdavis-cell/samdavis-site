@@ -79,7 +79,7 @@ test('offer/index.html: Claude\'s own cloud comes after the server, with its hon
   const cloud = costs.indexOf("It can also run on Claude's own cloud");
   assert.ok(cloud > -1, 'the Claude-hosted option is named (tested 2026-10-14)');
   assert.ok(costs.indexOf('the server bill, paid to your host') < cloud, 'the server comes first');
-  assert.match(costs.slice(cloud), /jobs then run at most hourly/, 'its limit: hourly at most');
+  assert.match(costs.slice(cloud), /scheduled jobs, like the morning brief, then run at most once an hour/, 'its limit: hourly at most');
   assert.match(costs.slice(cloud), /your files sit with Anthropic/, 'and where the files sit');
   assert.doesNotMatch(costs, /your own computer/);
 });

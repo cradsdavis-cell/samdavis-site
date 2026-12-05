@@ -108,7 +108,12 @@ test('a redirect between the two domains keeps the path, and every prefix rule h
     // The two home pages' file names: on either domain they go to the right
     // home page (tests/hosts.test.js); on a preview they open as files.
     if (r.source === '/home' || r.source === '/crads-ai') continue;
-    assert.strictEqual(r.destination, other + r.source, `${host}${r.source} must keep its path`);
+    // An old crads-ai.com page address arrives marked, so ro-renamed.js can say once
+    // that the business changed its name. Not where a payment, an invite or a
+    // referral link comes back, and never on the way to the software's pages.
+    const QUIET = ['/thanks', '/booking-failed', '/membership/:path*', '/r/:path*'];
+    const mark = host === 'crads-ai.com' && !QUIET.includes(r.source) ? '?from=crads-ai' : '';
+    assert.strictEqual(r.destination, other + r.source + mark, `${host}${r.source} must keep its path`);
     assert.strictEqual(r.permanent, true);
     if (r.source.endsWith('/:path*')) {
       const base = r.source.slice(0, -'/:path*'.length);
