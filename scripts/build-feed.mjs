@@ -10,6 +10,7 @@
 // portable HTML, diagrams as PNGs, drafting note first), so feed readers and the
 // Substack importer get the whole essay, not just the description.
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { syndicationHtml, essayLane } from './syndicate.mjs';
@@ -21,7 +22,13 @@ export const LANE_NS = 'https://crads-ai.com/ns/writing';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WRITING = path.join(ROOT, 'writing');
-const HOST = 'https://crads-ai.com';
+// The essays live on restlessoptimist.co since 5 Dec 2026 (scripts/hosts.js). The old
+// feed address on crads-ai.com redirects here, so readers keep their subscription.
+const { RO: HOST, CRADS } = createRequire(import.meta.url)('./hosts.js');
+// An essay published before the move keeps the guid it was first announced with,
+// so no feed reader shows the back catalogue as new. That address still works: it redirects.
+export const MOVED = '2026-12-05';
+export const guidOf = (it) => (it.date < MOVED ? `${CRADS}/writing/${it.slug}` : it.link);
 export const FEED_PATH = '/writing/feed.xml';
 
 const unescapeHtml = (s) => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
@@ -43,7 +50,7 @@ export function feedItems() {
     const src = fs.readFileSync(file, 'utf8');
     items.push({
       slug,
-      title: pick(src, /<title>([^<]+)<\/title>/, 'title', rel).replace(/\s*·\s*Sam Davis$/, ''),
+      title: pick(src, /<title>([^<]+)<\/title>/, 'title', rel).replace(/\s*(?:·|&middot;)\s*(?:Sam Davis|Restless Optimist, by Dr Sam Davis)$/, ''),
       description: pick(src, /<meta name="description" content="([^"]*)"/, 'meta description', rel),
       link: pick(src, /<link rel="canonical" href="([^"]+)"/, 'canonical', rel),
       date: pick(src, /"datePublished":"(\d{4}-\d{2}-\d{2})"/, 'datePublished', rel),
@@ -81,7 +88,7 @@ export function render() {
       '  <item>',
       `    <title>${esc(it.title)}</title>`,
       `    <link>${esc(it.link)}</link>`,
-      `    <guid isPermaLink="true">${esc(it.link)}</guid>`,
+      `    <guid isPermaLink="true">${esc(guidOf(it))}</guid>`,
       `    <pubDate>${rfc822(it.date)}</pubDate>`,
       '    <dc:creator>Sam Davis</dc:creator>',
       `    <crads:lane>${esc(it.lane)}</crads:lane>`,

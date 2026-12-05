@@ -19,7 +19,7 @@
 
 ## Start here
 
-- [Your AI brain, built for you](https://crads-ai.com/): For purpose-led businesses, charities and NFPs included: Claude set up to know your business and learn how you write, so it drafts your follow-ups from your own inbox and nothing goes until you say yes. Start with an AI roadmap. A$250 · up to 10 a week.
+- [Crads-AI: a free, open-source AI assistant on a server you own](https://crads-ai.com): A free, open-source AI assistant that runs on a server you own. It learns your voice, your people and your week, then does the admin.
 - [Docs](https://crads-ai.com/docs): How Crads AI works: getting a mineral, working with it, connecting it, keeping it running, and the legal detail.
 - [Questions, answered straight](https://crads-ai.com/docs/faq): The questions people actually ask before and after getting a mineral, each answered in a few sentences with the deep page beside it.
 - [Self-hosted Claude: what runs where](https://crads-ai.com/docs/self-hosted-claude): You cannot run Claude itself on a machine you own. You can own everything around it. What runs on your mineral, what goes to Anthropic, and the honest alternative.
@@ -87,42 +87,45 @@
 - [Your first week](https://crads-ai.com/docs/your-first-week): Seven days from a finished setup to an assistant you would miss: what to switch on, what to correct, and what to ask.
 - [Your mineral](https://crads-ai.com/docs/your-pebble-page): The machine itself: its name, where its backup goes, the computers that can open it, and your own pages.
 
-## Guides
-
-- [Guides: AI for the problems small businesses bring me](https://crads-ai.com/guides): Practical ways to use AI on the problems small-business owners keep bringing to my roadmap calls, starting with what plain Claude can already do.
-- [Write proposals and quotes faster with AI](https://crads-ai.com/guides/ai-proposals-and-quotes): Every bespoke proposal starting from a blank page? How to get Claude to draft proposals and quotes from your own past work, and keep the bespoke feel.
-- [Social media posts with AI, in your own voice](https://crads-ai.com/guides/ai-social-media-posts): Posting by hand every week? How to use Claude to turn the work you've already done into posts for each platform, in your voice, with you editing every one.
-- [Why Claude forgets your business (and the fix)](https://crads-ai.com/guides/claude-remember-your-business): Every Claude or ChatGPT chat starting from zero? Why AI forgets your business, how to give it lasting context today, and how a team's AI use can add up.
-
 ## Setup and support
 
-- [Discovery Call, Sam Davis](https://crads-ai.com/book/discovery): Book a free 30-minute Discovery call with Sam Davis, scope whether an AI executive assistant build fits your shape.
-- [Done for you](https://crads-ai.com/book/done-for-you): Done for you: fill in a form about your business, give me a one-hour call, and I build your AI brain on your own server. Then a 30-minute handover. A$1,500.
-- [Guided setup](https://crads-ai.com/book/guided-setup): Guided setup with Sam: an hour on how to use Claude Code and the app, the interview as homework, then two hours wiring it into your email, calendar and Slack or WhatsApp. Two sessions at least a day apart. A$700.
-- [AI roadmap](https://crads-ai.com/book/roadmap): AI roadmap with Sam: a 30-minute call on all the pain points in your business, a written report on where AI could help and what to start with, then a second 30-minute call to go through it together. A$250 · up to 10 a week.
-- [Walkthrough](https://crads-ai.com/book/walkthrough): Walkthrough with Sam: an hour on how to use Claude Code and the Crads-AI app, the interview as homework, then 30 minutes on what it learned. Two sessions at least a day apart. A$350.
-- [Completion certificates · Crads AI](https://crads-ai.com/certificates): What a Crads AI completion certificate means, how it's awarded, and how to check one.
-- [Membership](https://crads-ai.com/membership): Crads membership: answers to your Claude questions within a working day, and a weekly hour with other business owners using it. A$99 a month, cancel any time.
-- [Setup and support](https://crads-ai.com/offer): Start with an AI roadmap: two 30-minute calls and a written report on where AI could help in your business (A$250 · up to 10 a week). Then a walkthrough (A$350), a guided setup (A$700), and A$300 an hour on request.
+- [Discovery call](https://restlessoptimist.co/book/discovery): Book a free 30-minute Discovery call with our founder, Dr Sam Davis: scope whether an AI executive assistant build fits your shape.
+- [Book done for you, A$1,500](https://restlessoptimist.co/book/done-for-you): Done for you: fill in a form about your business, give us a one-hour call, and we build your AI brain on your own server. Then a 30-minute handover. A$1,500.
+- [Book a guided setup, A$700](https://restlessoptimist.co/book/guided-setup): Guided setup: two sessions that put Crads-AI to work in your email, calendar and other tools, with the interview as homework in between. A$700.
+- [Book an AI roadmap, A$250](https://restlessoptimist.co/book/roadmap): An AI roadmap: a 30-minute call on every pain point in your business, a written report on where AI could help, and a second call to go through it. A$250.
+- [Book a walkthrough, A$350](https://restlessoptimist.co/book/walkthrough): Walkthrough: an hour setting up Crads-AI and learning to use it, the interview as homework, then 30 minutes on what it learned. A$350.
+- [Completion certificates](https://restlessoptimist.co/certificates): What a Crads AI completion certificate means, how it's awarded, and how to check one.
+- [Membership, A$99 a month](https://restlessoptimist.co/membership): Answers when you're stuck, and an hour a week together: Slack answers within a working day and a weekly hour on video, for A$99 a month. Cancel any time.
+- [Prices: AI roadmap, setups, done for you](https://restlessoptimist.co/offer): Start with an AI roadmap, then stop there, set it up with us, or have us build it. Every option is a fixed price, paid once, in Australian dollars.
+
+## Guides
+
+- [Guides: using AI in a small business · Restless Optimist](https://restlessoptimist.co/guides): Practical ways to use AI on the problems small-business owners keep bringing to our roadmap calls, starting with what plain Claude can already do.
+- [Write proposals and quotes faster with AI · Restless Optimist](https://restlessoptimist.co/guides/ai-proposals-and-quotes): Every bespoke proposal starting from a blank page? How to get Claude to draft proposals and quotes from your own past work, and keep the bespoke feel.
+- [Social media posts with AI, in your own voice · Restless Optimist](https://restlessoptimist.co/guides/ai-social-media-posts): Posting by hand every week? How to use Claude to turn the work you've already done into posts for each platform, in your voice, with you editing every one.
+- [Why Claude forgets your business (and the fix) · Restless Optimist](https://restlessoptimist.co/guides/claude-remember-your-business): Every Claude or ChatGPT chat starting from zero? Why AI forgets your business, how to give it lasting context today, and how a team's AI use can add up.
 
 ## About
 
-- [About Dr Sam Davis](https://crads-ai.com/about): Dr Sam Davis sets up AI assistants for small-business owners. PhD (University of Sydney), European Space Agency, Alan Turing Institute, three years teaching engineering. Crads-AI is free and open source.
+- [Restless Optimist: putting AI to work, by Dr Sam Davis](https://restlessoptimist.co): We help businesses and organisations put AI to work, and our founder, Dr Sam Davis, writes a free letter every Thursday for everyone trying to make sense of it.
+- [About Dr Sam Davis](https://restlessoptimist.co/about): Dr Sam Davis trained as a scientist (Manchester, the European Space Agency, a PhD at Sydney) and now helps businesses and organisations put AI to work.
+- [AI projects on a fixed quote](https://restlessoptimist.co/projects): Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.
+- [A refreshed website for £300](https://restlessoptimist.co/websites): An updated version of your website, on the platform you already use. You see it before you pay anything, and it costs £300, once.
 
 ## Writing
 
-- [Restless Optimist](https://crads-ai.com/newsletter): Restless Optimist, Sam Davis’s weekly letter: one essay and three bits of AI news worth your time, every Thursday. Read the latest issue and the archive, or sign up.
-- [Restless Optimist, No. 1](https://crads-ai.com/newsletter/1): The first Crads-AI letter: where AI goes after agents, plus five bits of AI news worth knowing.
-- [Restless Optimist, No. 2](https://crads-ai.com/newsletter/2): On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.
-- [Restless Optimist, No. 3](https://crads-ai.com/newsletter/3): What it would take to trust a mind smarter than us, plus three bits of AI news worth your time.
-- [Restless Optimist, No. 4](https://crads-ai.com/newsletter/4): Where the line sits between a crazy idea and a crazy person, and what it means for AI. Plus three bits of AI news worth your time.
-- [Restless Optimist, No. 5](https://crads-ai.com/newsletter/5): AI researchers put the odds of AI ending humanity near one in ten. Plus three bits of AI news worth your time.
-- [Writing on AI ethics](https://crads-ai.com/writing): Essays by Sam Davis on the questions underneath AI: what these systems will want, whose values they'll carry, and what we owe them.
-- [Crazy Idea or Crazy Person?](https://crads-ai.com/writing/crazy-idea-or-crazy-person): On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.
-- [Is Ten Percent a Lot?](https://crads-ai.com/writing/is-ten-percent-a-lot): AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?
-- [Nice or Kind?](https://crads-ai.com/writing/nice-or-kind): On trust, masks, and what it would take to trust a mind smarter than us.
-- [Snowball or Napoleon?](https://crads-ai.com/writing/snowball-or-napoleon): Animal Farm’s windmill, and what more intelligence is for.
-- [The Other Half of the Room](https://crads-ai.com/writing/the-other-half-of-the-room): Men and women are being sold stories about each other. The first AI most of us lived with was built to sell them. What should the next one be built for?
-- [What Comes After Agents?](https://crads-ai.com/writing/what-comes-after-agents): I've been close to AI for nearly a decade. A diagram of its layers got me thinking about what comes next.
-- [When Should You Turn Back?](https://crads-ai.com/writing/when-should-you-turn-back): On wisdom, and whether a machine can know when to stop.
-- [Which love?](https://crads-ai.com/writing/which-love): On superintelligence, what we should want it to feel, and what 2,500 years of contemplative practice might have to say about it.
+- [Restless Optimist · the weekly letter from our founder, Dr Sam Davis](https://restlessoptimist.co/newsletter): The Thursday letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time. Read the latest issue, or sign up.
+- [Restless Optimist, No. 1](https://restlessoptimist.co/newsletter/1): The first Crads-AI letter: where AI goes after agents, plus five bits of AI news worth knowing.
+- [Restless Optimist, No. 2](https://restlessoptimist.co/newsletter/2): On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.
+- [Restless Optimist, No. 3](https://restlessoptimist.co/newsletter/3): What it would take to trust a mind smarter than us, plus three bits of AI news worth your time.
+- [Restless Optimist, No. 4](https://restlessoptimist.co/newsletter/4): Where the line sits between a crazy idea and a crazy person, and what it means for AI. Plus three bits of AI news worth your time.
+- [Restless Optimist, No. 5](https://restlessoptimist.co/newsletter/5): AI researchers put the odds of AI ending humanity near one in ten. Plus three bits of AI news worth your time.
+- [Essays on AI by Dr Sam Davis](https://restlessoptimist.co/writing): Essays on AI by our founder, Dr Sam Davis, and a free letter every Thursday: one essay and three bits of AI news worth your time.
+- [Crazy Idea or Crazy Person?](https://restlessoptimist.co/writing/crazy-idea-or-crazy-person): On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.
+- [Is Ten Percent a Lot?](https://restlessoptimist.co/writing/is-ten-percent-a-lot): AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?
+- [Nice or Kind?](https://restlessoptimist.co/writing/nice-or-kind): On trust, masks, and what it would take to trust a mind smarter than us.
+- [Snowball or Napoleon?](https://restlessoptimist.co/writing/snowball-or-napoleon): Animal Farm’s windmill, and what more intelligence is for.
+- [The Other Half of the Room](https://restlessoptimist.co/writing/the-other-half-of-the-room): Men and women are being sold stories about each other. The first AI most of us lived with was built to sell them. What should the next one be built for?
+- [What Comes After Agents?](https://restlessoptimist.co/writing/what-comes-after-agents): I've been close to AI for nearly a decade. A diagram of its layers got me thinking about what comes next.
+- [When Should You Turn Back?](https://restlessoptimist.co/writing/when-should-you-turn-back): On wisdom, and whether a machine can know when to stop.
+- [Which love?](https://restlessoptimist.co/writing/which-love): On superintelligence, what we should want it to feel, and what 2,500 years of contemplative practice might have to say about it.

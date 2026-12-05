@@ -2,7 +2,7 @@
 // Restless Optimist (Sam's weekly letter, "The Crads-AI letter" until 3 Nov 2026):
 // the name and the sign-up, the newest issue in full, then every issue.
 //   npm run newsletter   (then npm run sitemap && npm run llms)
-// Issues are the web copies at newsletter/<N>/index.html, written by the
+// Issues are the web copies at _src/newsletter/<N>/index.html, written by the
 // second brain's cockpit/tools/newsletter/web.mjs, which stamps each <main>
 // with data-issue, data-date and data-subject. tests/newsletterIndex.test.js
 // fails when this page is out of date.
@@ -14,7 +14,11 @@ import { createRequire } from 'node:module';
 const { navHTML, footerHTML } = createRequire(import.meta.url)('../lib/site.js');
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = path.join(ROOT, 'newsletter');
+// Since 5 Dec 2026 the issue pages this reads, and the index it writes, live in
+// _src/newsletter/ (never served): they are the letter as the second brain's
+// web.mjs and this script write it. scripts/ro/build.py then carries each one
+// into the Restless Optimist shell at /newsletter, and this script runs it.
+const DIR = path.join(ROOT, '_src', 'newsletter');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unesc = (s) => String(s).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -110,5 +114,6 @@ ${footerHTML()}
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = path.join(DIR, 'index.html');
   fs.writeFileSync(out, renderIndex(readIssues()));
-  console.log('wrote newsletter/index.html');
+  console.log('wrote _src/newsletter/index.html');
+  createRequire(import.meta.url)('./ro/run.js').buildRo();
 }

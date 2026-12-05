@@ -1,182 +1,240 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
-  <link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Crads membership: answers to your Claude questions within a working day, and a weekly hour with other business owners using it. A$99 a month, cancel any time.">
-  <title>Membership · Crads-AI</title>
-  <link rel="stylesheet" href="/lib/site.css">
-  <link rel="stylesheet" href="/book/_styles.css">
-  <link rel="canonical" href="https://crads-ai.com/membership">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Crads-AI">
-  <meta property="og:url" content="https://crads-ai.com/membership">
-  <meta property="og:title" content="Membership · Crads-AI">
-  <meta property="og:description" content="Answers to your Claude questions within a working day, and a weekly hour with other business owners using it. A$99 a month, cancel any time.">
-  <meta property="og:image" content="https://crads-ai.com/lib/img/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Membership · Crads-AI">
-  <meta name="twitter:description" content="Answers to your Claude questions within a working day, and a weekly hour with other business owners using it. A$99 a month, cancel any time.">
-  <meta name="twitter:image" content="https://crads-ai.com/lib/img/og-card.png">
-  <script defer src="/lib/site.js"></script>
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
-  <style>
-    .mem { max-width: calc(var(--read) + 2 * var(--gutter)); margin: 0 auto; padding: var(--space-5) var(--gutter) var(--space-6); }
-    .mem h1 { margin: 0.4rem 0 1rem; }
-    .mem h2 { margin-top: 2.6rem; }
-    .mem .lead { font-size: var(--fs-3); }
-    .mem-price { padding: var(--space-3) 0; margin: var(--space-4) 0; }
-    .mem-price .big { font-family: var(--serif); font-size: var(--fs-2); font-weight: 700; margin: 0; }
-    .mem-list { padding-left: 1.1rem; }
-    .mem-list li { margin: 0.7rem 0; }
-    .mem-invite { margin: var(--space-4) 0; }
-    .mem .slot-form button { margin-top: 0.8rem; }
-    .mem .form-error { color: #b3261e; margin-top: 0.8rem; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membership, A$99 a month · Restless Optimist</title>
+<link rel="canonical" href="https://restlessoptimist.co/membership">
+<meta name="description" content="Answers when you're stuck, and an hour a week together: Slack answers within a working day and a weekly hour on video, for A$99 a month. Cancel any time.">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/ro.css">
+<style>
+/* -------------------------------------------------------- head and price */
+.mhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(40px,6vw,96px);align-items:end}
+.mhead h1{max-width:15em}
+.tag{border-top:2px solid var(--ink);padding-top:18px}
+.tag .price{font-family:var(--serif);font-variation-settings:'opsz' 144,'SOFT' 30;font-weight:600;font-size:clamp(44px,4.6vw,64px);line-height:1;letter-spacing:-.02em;margin:0}
+.tag .per{font:14px/1.5 var(--sans);color:var(--soft);margin:10px 0 22px}
+
+/* ---------------------------------------------- what you get: four cards */
+.gets{padding-bottom:clamp(24px,4vh,48px)}
+.cards{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards li{background:var(--paper);padding:30px 30px 28px;border-top:2px solid var(--ink)}
+.cards h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:0 0 12px}
+.cards p{margin:0;font-size:17.5px;line-height:1.6;color:var(--soft)}
+.cards .when{display:block;font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 12px}
+
+/* ----------------------------------------------------------- the lists */
+.plain{list-style:none;margin:0;padding:0}
+.plain li{position:relative;padding:0 0 16px 26px;font-size:18px;line-height:1.6}
+.plain li::before{content:"";position:absolute;left:2px;top:11px;width:9px;height:9px;border-radius:50%;border:2px solid var(--amb)}
+
+/* --------------------------------------------------------------- join */
+.join{margin-top:clamp(80px,12vh,128px);padding:clamp(56px,9vh,96px) 0;background:var(--paper)}
+.jgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px)}
+.jgrid h2{font-size:clamp(30px,2.9vw,42px);line-height:1.06;margin:0}
+.jgrid p{font-size:17.5px;line-height:1.6;margin:0 0 18px;max-width:36em}
+.jgrid p a{text-decoration:none;border-bottom:1.5px solid var(--amb);white-space:nowrap}
+.invite{background:var(--bone);border-left:3px solid var(--amb);padding:14px 18px;margin:0 0 22px}
+.invite p{margin:0}
+.jform{max-width:460px;margin:6px 0 22px}
+.jform label.f{display:block;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.jform input[type=email]{width:100%;font:16px var(--sans);padding:12px 14px;border:1px solid rgba(23,61,42,.3);background:#fff;color:var(--ink);border-radius:0;margin:0 0 16px}
+.jform .tick{display:flex;gap:10px;align-items:flex-start;font:15px/1.45 var(--sans);margin:0 0 20px;padding:6px 0;cursor:pointer}
+.jform .tick input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink)}
+.jform .tick a{color:var(--ink)}
+.jform .btns{display:flex;flex-wrap:wrap;gap:12px}
+.jform .btn:disabled{opacity:.6;cursor:default}
+.ferr{font:14px/1.5 var(--sans);color:#8a2a12;margin:14px 0 0}
+.jsmall{font:14px/1.6 var(--sans)!important;color:var(--soft)}
+
+@media (max-width:900px){
+  .mhead,.jgrid{grid-template-columns:1fr;gap:28px}
+  .cards{grid-template-columns:1fr}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimist">
+<meta property="og:url" content="https://restlessoptimist.co/membership">
+<meta property="og:title" content="Membership, A$99 a month">
+<meta property="og:description" content="Answers when you're stuck, and an hour a week together: Slack answers within a working day and a weekly hour on video, for A$99 a month. Cancel any time.">
+<meta property="og:image" content="https://restlessoptimist.co/assets/og-restless-optimist.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/lib/analytics.js"></script>
+<script defer src="/ro-renamed.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://restlessoptimist.co"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Prices",
+      "item": "https://restlessoptimist.co/offer"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Membership",
+      "item": "https://restlessoptimist.co/membership"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://restlessoptimist.co/membership#service",
+  "name": "Membership",
+  "url": "https://restlessoptimist.co/membership",
+  "description": "Answers when you're stuck, and an hour a week together: Slack answers within a working day and a weekly hour on video, for A$99 a month. Cancel any time.",
+  "provider": {
+    "@id": "https://restlessoptimist.co/#sam-davis"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "99",
+    "priceCurrency": "AUD",
+    "url": "https://restlessoptimist.co/membership"
+  }
+}
+</script>
 </head>
 <body>
-<nav class="site-nav-bar" aria-label="Primary">
-  <a href="/" class="brand" aria-label="crads-ai home">
-    <img src="/lib/img/sam-illustration-sm.png" alt="">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-  </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
-    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
-  </button>
-  <div class="nav-links" id="site-nav-links">
-    <a href="/how-it-works" class="nav-simple">How it works</a>
-    <div class="nav-group" data-open="false">
-      <a href="/offer" class="nav-trigger current">Work with me</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work with me pages">▾</button>
-      <div class="nav-menu">
-        <a href="/book/roadmap">The AI roadmap</a>
-        <a href="/offer">Pricing</a>
-        <a href="/book/done-for-you">Done for you</a>
-        <a href="/membership" class="current">Membership</a>
-      </div>
+<span data-sc-progress></span>
+<main>
+
+<section class="wrap" id="top" data-sc-act="flow" data-folio="Membership" aria-labelledby="mb-h">
+  <header class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></a>
+    <nav aria-label="Site"><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/about">About</a></nav>
+  </header>
+  <div class="phead mhead">
+    <div>
+      <p class="eyebrow">Membership</p>
+      <h1 class="h-serif" id="mb-h">Answers when you&rsquo;re stuck, and an hour a week together.</h1>
+      <p class="lede">For business owners already using Claude, whether we set it up with you or you did it yourself. Ask us anything in Slack and get an answer within a working day, and bring whatever you&rsquo;re stuck on to a weekly hour on video.</p>
     </div>
-    <div class="nav-group" data-open="false">
-      <a href="/guides" class="nav-trigger">Read</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Read pages">▾</button>
-      <div class="nav-menu">
-        <a href="/guides">Guides</a>
-        <a href="/writing">Writing</a>
-        <a href="/newsletter">Restless Optimist</a>
-        <a href="/docs">Docs</a>
-      </div>
+    <div class="tag">
+      <p class="price">A$<span id="mem-price">99</span></p>
+      <p class="per">a month. Cancel any time.</p>
+      <a class="btn" href="#join">Join</a>
     </div>
-    <a href="/about" class="nav-simple">About</a>
-    <a href="/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
   </div>
-</nav>
+</section>
 
-<main class="mem">
-  <p class="eyebrow">Membership</p>
-  <h1>Answers when you're stuck, and an hour a week together.</h1>
-  <p class="lead">For business owners already using Claude, whether we set it up together or you did it yourself. Ask me anything in Slack and get an answer within a working day. Bring whatever you're stuck on to a weekly hour with other owners doing the same thing.</p>
-
-  <div class="mem-price">
-    <p class="big"><span id="mem-price">A$99</span> a month</p>
-    <p>Cancel any time.</p>
-  </div>
-
-  <h2>Your questions get answered within a working day</h2>
-  <p>Post in #help in the Crads Slack, one thread per question, and I'll answer within a working day. Most questions are small: a connection that dropped, a skill that does the wrong thing, a brief that keeps coming back vague. They're also the ones that stop people using it.</p>
-
-  <h2>Every Thursday, an hour with me and the other members</h2>
-  <p>Thursdays at 6pm Sydney time (7am UK), 60 minutes on video. Everyone brings one problem and we work through it on screen. You'll see how the others are using it in their businesses. Once a month the hour becomes a workshop on whatever came up most in #help. Every session is recorded, so a missed week costs you nothing.</p>
-
-  <h2>Fridays, you show what it did</h2>
-  <p>On Fridays, members post a screenshot and a line in #wins: something their assistant did that week. It keeps you using it, and you'll pinch a few ideas from other people's businesses.</p>
-
-  <h2>Every session is kept for you to go back to</h2>
-  <p>A shared folder for members. It starts with the drop-in and workshop recordings, and the recipe cards and worked examples of how to brief it go in as I write them up from what members ask.</p>
-
-  <h2>Who it's for</h2>
-  <ul class="mem-list">
-    <li><strong>You've done a walkthrough, guided setup or done for you with me.</strong> Your 30 days of support are your first month. A few days before they end I'll send you a link, so you can carry on with nothing charged until they do.</li>
-    <li><strong>You set it up yourself.</strong> A Crads-AI assistant, Claude Projects, Cowork or Claude Code: any of them.</li>
-    <li><strong>You use ChatGPT.</strong> You're welcome too. I'll help with method (what to hand over, how to brief it), not with ChatGPT's own settings.</li>
+<section class="gets wrap" id="gets" data-sc-act="flow" data-folio="What you get" aria-labelledby="gets-h">
+  <div class="shead"><h2 class="h-serif" id="gets-h">What you get</h2></div>
+  <ul class="cards">
+    <li><span class="when">Any day</span><h3>Your questions, answered within a working day</h3>
+      <p>Post in #help in the Crads Slack, one thread per question, and we&rsquo;ll answer it. Most questions are small: a connection that dropped, a skill that does the wrong thing, a brief that keeps coming back vague. They&rsquo;re also the ones that stop people using it.</p></li>
+    <li><span class="when">Thursdays</span><h3>An hour every Thursday</h3>
+      <p>Thursdays at 6pm Sydney, 7am UK, for 60 minutes on Google Meet. Six people at most; past that, a second hour opens. Everyone brings one problem and we work through it on screen. Once a month the hour becomes a workshop on whatever came up most in #help. Every session is recorded, so a missed week costs you nothing.</p></li>
+    <li><span class="when">Fridays</span><h3>Show what it did</h3>
+      <p>A screenshot and a line in #wins: something your assistant did that week. It keeps you using it.</p></li>
+    <li><span class="when">Any time</span><h3>A library to go back to</h3>
+      <p>A shared folder of the drop-in and workshop recordings, with worked examples of how to brief it added as we write them up from what members ask.</p></li>
   </ul>
+</section>
 
-  <h2>What it doesn't include</h2>
-  <ul class="mem-list">
-    <li>I don't build things for you inside the membership. If you'd like something built, that's A$300 an hour, agreed before I start.</li>
-    <li>No one-to-one calls outside the Thursday hour.</li>
-    <li>Your Claude subscription and any server bill stay yours, paid to them, as they are now.</li>
-    <li>Other members can read #help and #wins, so blur client names in screenshots. Anything private, message me directly.</li>
-    <li>Cancel any time: just tell me. You keep access to the end of the month you've paid for, and you stay in the community channel after you leave.</li>
-  </ul>
-
-  <h2 id="join">Join</h2>
-  <div class="mem-invite" id="mem-invite" hidden>
-    <p><strong>Your 30 days of support are your first month.</strong> Join now and nothing is charged until <span id="mem-starts">they end</span>. Cancel before then and nothing is charged at all.</p>
+<section class="wrap" id="for" data-sc-act="flow" data-folio="Who it&rsquo;s for" aria-labelledby="for-h">
+  <div class="duo">
+    <h2 class="h-serif" id="for-h">Who it&rsquo;s for</h2>
+    <div class="body">
+      <ul class="plain">
+        <li>You&rsquo;ve done a walkthrough, guided setup or done for you with us. Your 30 days of support are your first month. A few days before they end we&rsquo;ll send you a link. Join with that link, not the button on this page, and nothing is charged until your 30 days are up.</li>
+        <li>You set it up yourself: Crads-AI, Claude Projects, Cowork or Claude Code, any of them.</li>
+        <li>You use ChatGPT. You&rsquo;re welcome too. We&rsquo;ll help with method (what to hand over, how to brief it), not with ChatGPT&rsquo;s own settings.</li>
+      </ul>
+    </div>
   </div>
-  <form class="slot-form" id="mem-form" novalidate>
-    <div class="field" id="mem-email-field"><label for="mem-email">Email</label><input id="mem-email" type="email" name="email" autocomplete="email" required></div>
-    <div class="field field-check"><label for="mem-terms"><input id="mem-terms" type="checkbox" name="agreed_terms" value="yes" required><span>I agree to the <a href="/docs/terms" target="_blank" rel="noopener">terms of service</a>.</span></label></div>
-    <button type="submit" class="cta-primary" id="mem-submit">Join for A$99 a month</button>
-    <p class="form-error" id="mem-error" role="alert" hidden></p>
-  </form>
-  <p class="book-policy">Payment is by Stripe. Within a working day I'll add you to the Crads Slack, send the Thursday invite and share the library folder. Questions first? Email <a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a>.</p>
+</section>
+
+<section class="wrap" id="not" data-sc-act="flow" data-folio="What it doesn&rsquo;t include" aria-labelledby="not-h">
+  <div class="duo">
+    <h2 class="h-serif" id="not-h">What it doesn&rsquo;t include</h2>
+    <div class="body">
+      <ul class="plain">
+        <li>Building things for you. If you&rsquo;d like something built, that&rsquo;s A$300 an hour, agreed before we start.</li>
+        <li>One-to-one calls outside the Thursday hour.</li>
+        <li>Your Claude subscription and any server bill. They stay yours, paid to them, as they are now.</li>
+        <li>Other members can read #help and #wins, so blur client names in screenshots. Anything private, message our founder directly.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join" data-sc-act="flow" data-folio="Join" aria-labelledby="join-h">
+  <div class="wrap jgrid">
+    <h2 class="h-serif" id="join-h">Join</h2>
+    <div>
+      <div class="invite" id="mem-invite" hidden><p><strong>Your 30 days of support are your first month.</strong> Join now and nothing is charged until <span id="mem-starts">they end</span>. Cancel before then and nothing is charged at all.</p></div>
+      <p>Cancel any time: just tell us. You keep access to the end of the month you&rsquo;ve paid for, and you stay in the community channel after you leave.</p>
+      <form class="jform" id="mem-form" novalidate>
+        <div id="mem-email-field"><label class="f" for="mem-email">Email</label><input id="mem-email" type="email" name="email" autocomplete="email" required></div>
+        <label class="tick" for="mem-terms"><input id="mem-terms" type="checkbox" name="agreed_terms" value="yes" required><span>I agree to the <a href="https://crads-ai.com/docs/terms" target="_blank" rel="noopener">terms of service</a>.</span></label>
+        <div class="btns">
+          <button type="submit" class="btn">Join for A$<span class="mem-aud">99</span> a month</button>
+        </div>
+        <p class="ferr" id="mem-error" role="alert" hidden></p>
+      </form>
+      <p class="jsmall">Payment is by Stripe. Within a working day we&rsquo;ll add you to the Crads Slack, send the Thursday invite and share the library folder. Questions first? <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" aria-label="Small print">
+  <footer class="foot">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership" aria-current="page">Membership</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer>
+</section>
 </main>
 
-<footer class="site-footer wrap">
-  <div class="footer-contact">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-    <div><a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></div>
-    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
-    <div>+61 0493 302 154</div>
-    <div>Samuel Davis trading as Crads AI · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
-    <div class="location">Coogee, Sydney.</div>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Work with me</h2>
-    <ul>
-      <li><a href="/book/roadmap">Book a roadmap</a></li>
-      <li><a href="/offer">Pricing</a></li>
-      <li><a href="/book/done-for-you">Done for you</a></li>
-      <li><a href="/membership">Membership</a></li>
-      <li><a href="/how-it-works">How it works</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Read</h2>
-    <ul>
-      <li><a href="/guides">Guides</a></li>
-      <li><a href="/writing">Writing</a></li>
-      <li><a href="/newsletter">Restless Optimist</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">The software</h2>
-    <ul>
-      <li><a href="/download">Download</a></li>
-      <li><a href="/docs">Docs</a></li>
-      <li><a href="/docs/faq">FAQ</a></li>
-      <li><a href="/docs/terms">Terms</a></li>
-      <li><a href="/docs/privacy-policy">Privacy</a></li>
-    </ul>
-  </div>
-</footer>
+<nav class="folio" aria-label="Contents">
+  <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Membership</span></button>
+  <ol id="contents" hidden>
+    <li><a href="#top">Membership</a></li>
+    <li><a href="#gets">What you get</a></li>
+    <li><a href="#for">Who it&rsquo;s for</a></li>
+    <li><a href="#not">What it doesn&rsquo;t include</a></li>
+    <li><a href="#join">Join</a></li>
+  </ol>
+</nav>
 
+<script src="/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="/ro.js"></script>
 <script>
+/* Join, carried over from the live /membership: the same /api/membership calls,
+   the same signed invite link (?invite=) for setup clients, the same messages.
+   Prices are A$ only (Sam, 4 Dec): the API and Stripe charge A$. */
 (function () {
   var params = new URLSearchParams(location.search);
   var invite = params.get('invite') || '';
-  var priceAud = 99;
   var $ = function (id) { return document.getElementById(id); };
+  var form = $('mem-form'), err = $('mem-error');
 
-  function setPrice(p) {
-    priceAud = p;
-    $('mem-price').textContent = 'A$' + p;
-    $('mem-submit').textContent = 'Join for A$' + p + ' a month';
+  function setAud(p) {
+    $('mem-price').textContent = p;
+    [].forEach.call(document.querySelectorAll('.mem-aud'), function (s) { s.textContent = p; });
   }
 
   if (invite) {
@@ -189,52 +247,49 @@
       var b64 = invite.split('.')[0].replace(/-/g, '+').replace(/_/g, '/');
       var starts = Number(atob(b64).split('|')[2]);
       if (starts > Date.now() / 1000 + 3600) {
-        $('mem-starts').textContent = new Date(starts * 1000).toLocaleDateString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'long', day: 'numeric', month: 'long' });
+        $('mem-starts').textContent = new Date(starts * 1000).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
       } else {
         // Support has already ended: the first charge is today (api/membership.js).
         $('mem-invite').querySelector('p').textContent = 'Your 30 days of support have ended, so your first month starts today.';
       }
     } catch (e) { /* keep "they end" */ }
   }
-  setPrice(99);
 
   fetch('/api/membership').then(function (r) { return r.ok ? r.json() : null; }).then(function (o) {
-    if (!o) return;
-    setPrice(o.price_aud);
+    if (o && o.price_aud) setAud(o.price_aud);
   }).catch(function () {});
 
   var MESSAGES = {
     invalid_email: 'That email doesn’t look right.',
     terms_not_accepted: 'Please tick the box to agree to the terms.',
-    already_member: 'You’re already a member under that email. Email me if something looks wrong.',
-    invalid_invite: 'That invite link isn’t valid. Email me and I’ll send a fresh one.',
-    invite_expired: 'That invite link has expired. Email me and I’ll send a fresh one.',
+    already_member: 'You’re already a member under that email. Email us if something looks wrong.',
+    invalid_invite: 'That invite link isn’t valid. Email us and we’ll send a fresh one.',
+    invite_expired: 'That invite link has expired. Email us and we’ll send a fresh one.'
   };
 
-  $('mem-form').addEventListener('submit', function (e) {
+  form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var err = $('mem-error');
     err.hidden = true;
+    var btns = form.querySelectorAll('button');
     var body = {
       email: $('mem-email').value.trim(),
       agreed_terms: $('mem-terms').checked,
-      utm_source: params.get('utm_source') || '',
+      utm_source: params.get('utm_source') || ''
     };
     if (invite) body.invite = invite;
-    $('mem-submit').disabled = true;
+    [].forEach.call(btns, function (b) { b.disabled = true; });
+    function fail(code) {
+      err.textContent = MESSAGES[code] || 'Something went wrong. Please try again, or email us.';
+      err.hidden = false;
+      [].forEach.call(btns, function (b) { b.disabled = false; });
+    }
     fetch('/api/membership', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (x.ok && x.j.url) { location.href = x.j.url; return; }
-        err.textContent = MESSAGES[x.j && x.j.error] || 'Something went wrong. Please try again, or email me.';
-        err.hidden = false;
-        $('mem-submit').disabled = false;
+        fail(x.j && x.j.error);
       })
-      .catch(function () {
-        err.textContent = 'Something went wrong. Please try again, or email me.';
-        err.hidden = false;
-        $('mem-submit').disabled = false;
-      });
+      .catch(function () { fail(); });
   });
 })();
 </script>

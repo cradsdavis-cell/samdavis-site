@@ -1,5 +1,9 @@
-// scripts/build-sitemap.mjs - sitemap.xml is GENERATED, never hand-edited.
-//   node scripts/build-sitemap.mjs        writes sitemap.xml
+// scripts/build-sitemap.mjs - the sitemaps are GENERATED, never hand-edited.
+//   node scripts/build-sitemap.mjs        writes sitemap.xml and sitemap-crads-ai.xml
+//
+// One file per domain (scripts/hosts.js): sitemap.xml lists restlessoptimist.co,
+// sitemap-crads-ai.xml lists crads-ai.com. robots.txt names both, and vercel.json
+// sends crads-ai.com/sitemap.xml to the second file.
 //   import { expectedUrls }               what tests/sitemap.test.js pins
 //
 // Rules: every served HTML page on its clean URL, plus /download (a rewrite to
@@ -15,7 +19,8 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { ROOT, servedHtml, urlOf } = require('./served.js');
-const HOST = 'https://crads-ai.com';
+const { HOME, siteOf, originOf } = require('./hosts.js');
+export const FILES = { ro: 'sitemap.xml', crads: 'sitemap-crads-ai.xml' };
 
 const EXCLUDE_FILES = new Set(['404.html', 'thanks.html', 'booking-failed.html']);
 
@@ -28,12 +33,15 @@ function redirectSources() {
     .map((r) => r.source));
 }
 
-export function expectedUrls() {
+// site: 'ro' or 'crads'
+export function expectedUrls(site) {
+  if (site !== 'ro' && site !== 'crads') throw new Error('expectedUrls(site): ro or crads');
   const gone = redirectSources();
-  const urls = new Set(['/download']);
+  const urls = new Set(site === 'crads' ? ['/download'] : []);
   for (const rel of servedHtml()) {
     if (rel.startsWith('account/') || rel.startsWith('lib/')) continue; // portal + unlisted client materials
     if (EXCLUDE_FILES.has(rel)) continue;
+    if (siteOf(rel) !== site) continue;
     const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(src)) continue;
     const url = urlOf(rel);
@@ -82,8 +90,8 @@ export function contentDate(rel) {
   return commits[commits.length - 1].date;
 }
 
-function lastmod(url) {
-  const candidates = url === '/' ? ['index.html']
+function lastmod(url, site) {
+  const candidates = url === '/' ? [HOME[site]]
     : [url.slice(1) + '/index.html', url.slice(1) + '.html'];
   for (const rel of candidates) {
     if (fs.existsSync(path.join(ROOT, rel))) {
@@ -99,22 +107,24 @@ function lastmod(url) {
 
 function priority(url) {
   if (url === '/') return '1.0';
-  if (url === '/download' || url === '/docs' || url === '/offer') return '0.9';
+  if (url === '/download' || url === '/docs' || url === '/offer' || url === '/book/roadmap') return '0.9';
   if (url.startsWith('/docs/')) return '0.6';
   return '0.7';
 }
 
-export function render() {
+export function render(site) {
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
-  for (const u of expectedUrls()) {
-    lines.push(`  <url><loc>${HOST}${u}</loc><lastmod>${lastmod(u)}</lastmod><priority>${priority(u)}</priority></url>`);
+  for (const u of expectedUrls(site)) {
+    lines.push(`  <url><loc>${originOf(site)}${u}</loc><lastmod>${lastmod(u, site)}</lastmod><priority>${priority(u)}</priority></url>`);
   }
   lines.push('</urlset>', '');
   return lines.join('\n');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), render());
-  console.log(`sitemap.xml: ${expectedUrls().length} urls`);
+  for (const site of ['ro', 'crads']) {
+    fs.writeFileSync(path.join(ROOT, FILES[site]), render(site));
+    console.log(`${FILES[site]}: ${expectedUrls(site).length} urls`);
+  }
 }

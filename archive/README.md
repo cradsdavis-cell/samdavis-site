@@ -15,6 +15,7 @@ exists so the story is readable without archaeology.
 | `engineering/prepaid-booking.md` | A prepaid-booking design note that names a real client. | 2026-09-09 |
 | `2026-11-12-book-index/` | `book/index.html`, the "All booking options" page. Sam: one pricing page is enough; `/offer` lists every offer with its outcome and button, and `vercel.json` redirects `/book` there. | 2026-11-12 |
 | `2026-10-21-roadmap-front-door/` | `door-catalogue.png`, the annotated app screenshot from the software-first homepage. The homepage now sells the AI roadmap to small-business owners (bd session 21 Oct); the old page is in git history. | 2026-10-21 |
+| `2026-12-05-pre-rebrand/` | The Crads AI versions of every page the Restless Optimist rebrand replaced (home, About, offer, membership, booking, the Writing page, Referrals, the small pages; the essays, guides, letter issues and certificates are in `_src/`, still in use as sources), as they were on `main` at `ecb0db1`. The business moved to restlessoptimist.co and crads-ai.com became the software's site; the new essay, guide, letter, booking and certificate pages were generated from these word for word. README inside. | 2026-12-05 |
 
 Deleted outright on 2026-09-09 rather than archived (git has them): six
 publicly served `*.html.bak` files, three one-off KV backfill/seed scripts

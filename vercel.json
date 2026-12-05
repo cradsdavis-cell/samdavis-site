@@ -15,38 +15,74 @@
       "permanent": true
     },
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "www.restlessoptimist.co" }],
+      "destination": "https://restlessoptimist.co/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.restlessoptimist.co" }],
+      "destination": "https://restlessoptimist.co/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://restlessoptimist.co/",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/crads-ai",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://crads-ai.com/",
+      "permanent": true
+    },
+    {
+      "source": "/crads-ai",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://crads-ai.com/",
+      "permanent": true
+    },
+    {
       "source": "/book",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": false
     },
     {
       "source": "/book/ea-basic-build",
-      "destination": "/book/discovery",
+      "destination": "https://restlessoptimist.co/book/discovery",
       "permanent": true
     },
     {
       "source": "/book/group-block",
-      "destination": "/book/discovery",
+      "destination": "https://restlessoptimist.co/book/discovery",
       "permanent": true
     },
     {
       "source": "/group",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": true
     },
     {
       "source": "/onepager",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": true
     },
     {
       "source": "/build",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": true
     },
     {
       "source": "/build-onepager",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": true
     },
     {
@@ -56,61 +92,220 @@
     },
     {
       "source": "/book/single-session",
-      "destination": "/book/walkthrough",
+      "destination": "https://restlessoptimist.co/book/walkthrough",
       "permanent": true
     },
     {
       "source": "/book/working-session",
-      "destination": "/book/walkthrough",
+      "destination": "https://restlessoptimist.co/book/walkthrough",
       "permanent": true
     },
     {
       "source": "/book/coaching-block",
-      "destination": "/book/guided-setup",
+      "destination": "https://restlessoptimist.co/book/guided-setup",
       "permanent": true
     },
     {
       "source": "/book/continuation-retainer",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": true
     },
     {
       "source": "/system",
-      "destination": "/how-it-works",
+      "destination": "https://crads-ai.com/how-it-works",
       "permanent": true
     },
     {
       "source": "/overview",
-      "destination": "/how-it-works",
+      "destination": "https://crads-ai.com/how-it-works",
       "permanent": true
     },
     {
       "source": "/anatomy",
-      "destination": "/how-it-works",
+      "destination": "https://crads-ai.com/how-it-works",
       "permanent": true
     },
     {
       "source": "/dashboard",
-      "destination": "/download",
+      "destination": "https://crads-ai.com/download",
       "permanent": true
     },
     {
       "source": "/coaching",
-      "destination": "/offer",
+      "destination": "https://restlessoptimist.co/offer",
       "permanent": true
     },
     {
       "source": "/roadmap",
-      "destination": "/book/roadmap",
+      "destination": "https://restlessoptimist.co/book/roadmap",
       "permanent": false
     },
     {
       "source": "/r",
-      "destination": "/",
+      "destination": "https://restlessoptimist.co/",
       "permanent": false
+    },
+    {
+      "source": "/about",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/about?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/offer",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/offer?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/membership",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/membership?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/writing",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/writing?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/guides",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/guides?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/newsletter",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/newsletter?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/certificates",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/certificates?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/referrals",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/referrals?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/thanks",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/thanks",
+      "permanent": true
+    },
+    {
+      "source": "/booking-failed",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/booking-failed",
+      "permanent": true
+    },
+    {
+      "source": "/projects",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/projects?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/websites",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/websites?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/membership/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/membership/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/book/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/book/:path*?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/writing/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/writing/:path*?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/guides/:path*?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/newsletter/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/newsletter/:path*?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/certificates/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/certificates/:path*?from=crads-ai",
+      "permanent": true
+    },
+    {
+      "source": "/r/:path*",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimist.co/r/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://crads-ai.com/sitemap-crads-ai.xml",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://crads-ai.com/how-it-works",
+      "permanent": true
+    },
+    {
+      "source": "/download",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://crads-ai.com/download",
+      "permanent": true
+    },
+    {
+      "source": "/docs",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://crads-ai.com/docs",
+      "permanent": true
+    },
+    {
+      "source": "/docs/:path*",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://crads-ai.com/docs/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/download/:path*",
+      "has": [{ "type": "host", "value": "restlessoptimist.co" }],
+      "destination": "https://crads-ai.com/download/:path*",
+      "permanent": true
     }
   ],
   "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "/crads-ai/index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/home/index.html"
+    },
     {
       "source": "/account/login",
       "destination": "/account/login.html"

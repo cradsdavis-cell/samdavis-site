@@ -17,3 +17,8 @@ scratchpad/
 
 # Brand kit source — internal (carries gap notes + contact details)
 brand/
+
+# The pages as their own scripts write them (essays, guides, the letter,
+# certificates), before scripts/ro/build.py puts them in the Restless Optimist
+# shell at the served address. Never served. README inside.
+_src/

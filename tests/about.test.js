@@ -3,23 +3,48 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { NAV_ITEMS } = require('../lib/site.js');
+const vm = require('vm');
+
+// 2026-12-05: the About page was redrawn for the Restless Optimist rebrand
+// (new markup, /ro.css and /ro.js, masthead and footer written into the page,
+// copy in "we / our founder"). Each test below keeps the intent it had on the
+// old page; where the old structure is gone (accordion rows, sidebar, footer
+// partial) the test now checks the new page's equivalent, and says so.
+
+const ROOT = path.join(__dirname, '..');
 
 function readAbout() {
-  return fs.readFileSync(
-    path.join(__dirname, '..', 'about', 'index.html'),
-    'utf8'
-  );
+  return fs.readFileSync(path.join(ROOT, 'about', 'index.html'), 'utf8');
 }
 
+// The new pages write typographic characters as entities. Compare on the text
+// a reader sees, so a curly apostrophe or a middle dot never reads as a miss.
+function decode(s) {
+  return s
+    .replace(/&rsquo;|&lsquo;|&#39;/g, "'")
+    .replace(/&ldquo;|&rdquo;|&quot;/g, '"')
+    .replace(/&middot;/g, '·')
+    .replace(/&hellip;/g, '...')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&');
+}
+
+// One <section> by its id, tags and all.
+function section(html, id) {
+  const m = html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[\\s\\S]*?</section>`));
+  return m ? m[0] : null;
+}
+
+// Was: the Crads-AI title plus /lib/site.css and /lib/site.js. The rebrand's
+// shared files are /ro.css and /ro.js, and the canonical is the new domain.
 test('about page has the canonical head', () => {
   const html = readAbout();
-  assert.ok(html.includes('<title>About Dr Sam Davis · Crads-AI</title>'),
+  assert.ok(html.includes('<title>About Dr Sam Davis · Restless Optimist</title>'),
     'expected canonical title');
-  assert.ok(html.includes('href="/lib/site.css"'),
-    'expected shared CSS link');
-  assert.ok(html.includes('src="/lib/site.js"'),
-    'expected shared JS link');
+  assert.ok(html.includes('<link rel="canonical" href="https://restlessoptimist.co/about">'),
+    'expected the canonical link on the new domain');
+  assert.ok(html.includes('href="/ro.css"'), 'expected shared CSS link');
+  assert.ok(html.includes('src="/ro.js"'), 'expected shared JS link');
 });
 
 // 2026-08-16: this test asserted the retired FLAT nav, and had been failing on
@@ -29,151 +54,239 @@ test('about page has the canonical head', () => {
 // aria-label, a renamed label and a second class name each read as a missing
 // nav. Rule now: assert the DESTINATIONS and the current-marker, never the
 // surrounding attributes or the visible label, which are the designer's to move.
+//
+// 2026-12-05: the nav is the masthead (<header class="mast">), the current
+// marker is aria-current="page", and the destinations are the rebrand's four.
+// lib/site.js NAV_ITEMS still describes the old nav, so they are listed here.
 test('about page renders the canonical nav with About marked current', () => {
   const html = readAbout();
-  assert.match(html, /<nav class="site-nav-bar"[^>]*>/,
-    'expected canonical site-nav-bar');
-  assert.match(html, /<a[^>]*href="\/about"[^>]*class="[^"]*\bcurrent\b[^"]*"[^>]*>About<\/a>/,
-    'expected About link marked current (tolerates a class list)');
-  for (const href of ['/', ...NAV_ITEMS.map((i) => i.href)]) {
-    assert.ok(html.includes(`href="${href}"`), `expected nav link to ${href}`);
+  const mast = html.match(/<header class="mast"[^>]*>[\s\S]*?<\/header>/);
+  assert.ok(mast, 'expected the masthead');
+  assert.match(mast[0], /<nav\b[^>]*>/, 'expected a nav inside the masthead');
+  assert.match(mast[0], /<a[^>]*href="\/about"[^>]*aria-current="page"[^>]*>About<\/a>/,
+    'expected About link marked current');
+  assert.strictEqual((mast[0].match(/aria-current="page"/g) || []).length, 1,
+    'only About is marked current');
+  for (const href of ['/', '/projects', '/websites', '/writing', '/about']) {
+    assert.ok(mast[0].includes(`href="${href}"`), `expected nav link to ${href}`);
   }
 });
 
+// Was: <h1>Dr Sam Davis</h1> in the sidebar. The h1 now reads "Meet our
+// founder, Dr Sam Davis." and the full name leads the record rail.
 test('about page has identity rail with name and title', () => {
   const html = readAbout();
-  assert.match(html, /<h1>Dr Sam Davis<\/h1>/, 'expected Dr Sam Davis as the h1');
-  assert.ok(html.includes('Samuel Caradog Davis'), 'expected full name in the rail');
+  const h1s = html.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/g) || [];
+  assert.strictEqual(h1s.length, 1, 'expected exactly one h1');
+  assert.match(h1s[0], /Dr Sam Davis/, 'expected Dr Sam Davis in the h1');
+  const rail = section(html, 'record');
+  assert.ok(rail, 'expected the record rail');
+  assert.ok(rail.includes('Samuel Caradog Davis'), 'expected full name in the rail');
 });
 
+// Was: "Hi, I'm Sam.", Experience, Education, Outside work, "Things I've
+// built", "Every job I've had has been the same job", "You can check my work".
+// The full-record accordion (Experience, Education, builds, Outside work) is
+// not on the new page, so those four headings have no equivalent here. The
+// proof section and the check-our-work section carried over, reworded.
 test('about page has the four main section headings + intro heading', () => {
-  const html = readAbout();
-  assert.ok(html.includes('>Hi, I\'m Sam.<'), 'expected intro heading');
-  assert.ok(html.includes('>Experience<'), 'expected Experience heading');
-  assert.match(html, /<h2[^>]*>Education</, 'expected Education H2 heading');
-  assert.ok(html.includes('>Outside work<'), 'expected Outside work heading');
-  assert.match(html, /<h2[^>]*>Things I've built</, 'expected builds H2 heading');
-  assert.ok(html.includes(">Every job I've had has been the same job<"), 'expected the proof section');
-  assert.ok(html.includes('>You can check my work<'), 'expected the open-source / pricing section');
+  const html = decode(readAbout());
+  assert.match(html, /<h1\b[^>]*>Meet our founder, Dr Sam Davis\.<\/h1>/, 'expected intro heading');
+  const h2s = [...html.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  const expected = [
+    'In their words',
+    'Four jobs, and what came of each',
+    'You can check our work',
+    'Three rules we work by',
+    'Why Restless Optimist',
+    'Three strands, one habit',
+  ];
+  for (const h of expected) assert.ok(h2s.includes(h), `expected section heading: ${h}`);
+  assert.deepStrictEqual(h2s.filter((h) => expected.includes(h)), expected, 'sections in this order');
 });
 
+// Was: <footer class="site-footer wrap">. The rebrand footer is
+// <footer class="foot">: a site nav and the legal line.
 test('about page renders the canonical site-footer', () => {
-  const html = readAbout();
-  assert.ok(html.includes('<footer class="site-footer wrap">'),
-    'expected canonical site-footer');
+  const html = decode(readAbout());
+  const foot = html.match(/<footer class="foot"[^>]*>[\s\S]*?<\/footer>/);
+  assert.ok(foot, 'expected canonical site-footer');
+  assert.match(foot[0], /<nav\b[^>]*>/, 'expected the footer nav');
+  for (const href of ['/', '/projects', '/websites', '/writing', '/about', '/offer', '/membership']) {
+    assert.ok(foot[0].includes(`href="${href}"`), `expected footer link to ${href}`);
+  }
+  // no "trading as" until a business name is registered (Sam, 5 Dec 2026)
+  assert.match(foot[0], /Restless Optimist is run by Samuel Davis, a sole trader · ABN 26 929 349 775/,
+    'expected the legal name line and ABN');
 });
 
 // 2026-10-08: the rail swapped self-labels (skills pills, Recognition) for
 // checkable facts, so a stranger can verify who Sam is in ten seconds.
+//
+// 2026-12-05: the sidebar became the record rail (<section class="rail"
+// id="record">) and lost its "At a glance" heading; the photo moved to the
+// page head at /assets/about/sam-stage.jpg (the same on-stage photo).
 test('identity rail renders the At a glance facts (Education now in main column)', () => {
-  const html = readAbout();
-  assert.ok(html.includes('class="about-sidebar"'), 'expected sidebar');
-  assert.match(html, />At a glance</, 'expected At a glance heading');
-  for (const fact of ['PhD · University of Sydney', 'European Space Agency', 'Alan Turing Institute', 'Seven paying clients']) {
-    assert.ok(html.includes(fact), `expected rail fact: ${fact}`);
+  const html = decode(readAbout());
+  const rail = section(html, 'record');
+  assert.ok(rail, 'expected the record rail');
+  assert.match(rail, /<section class="rail\b/, 'expected the rail');
+  for (const fact of ['PhD · University of Sydney', 'European Space Agency', 'Alan Turing Institute']) {
+    assert.ok(rail.includes(fact), `expected rail fact: ${fact}`);
   }
   // Real photo, not the placeholder illustration
-  assert.ok(html.includes('src="/lib/img/sam-photo.jpg"'),
-    'expected the real photo in the identity rail');
-  // Recognition rule — Pik Perseverance framed as team member
+  assert.ok(html.includes('src="/assets/about/sam-stage.jpg"'),
+    'expected the real photo on the page');
+  assert.ok(fs.statSync(path.join(ROOT, 'assets', 'about', 'sam-stage.jpg')).size > 5000,
+    'expected the photo file to be shipped');
+  assert.ok(!/sam-illustration/.test(html), 'no placeholder illustration');
+  // Recognition rule: Pik Perseverance framed as team member
   assert.match(html, /part of the British Alpine Club team that made the first ascent/i,
     'Kyrgyzstan must be framed as team member, never expedition leader');
-  // Education should NOT live in the sidebar — extract sidebar HTML to verify
-  const sidebarMatch = html.match(/<aside class="about-sidebar">[\s\S]*?<\/aside>/);
-  assert.ok(sidebarMatch, 'sidebar block must exist');
-  assert.ok(!/<h[1-6][^>]*>Education<\/h[1-6]>/.test(sidebarMatch[0]),
+  // Education should NOT be a headed block in the rail
+  assert.ok(!/<h[1-6][^>]*>Education<\/h[1-6]>/.test(rail),
     'Education should have been moved out of sidebar');
+  // The client count is a checkable fact, and this test pins it. Seven on the
+  // 8 Oct page; eight since the 4 Dec 2026 About copy, counted from the Leads
+  // Tracker Pipeline tab (Roger and Ari paid after 8 Oct; the count is listed
+  // name by name in second-brain drafts/restless-optimist-about-websites-2026-12-04.md).
+  assert.ok(rail.includes('Eight paying clients'), 'expected rail fact: Eight paying clients');
 });
 
-test('education renders 4 accordion rows', () => {
-  const h = readAbout();
-  const eduMarkers = [
-    'University of Sydney',
-    'University of Manchester',
-    'Coleg Meirion Dwyfor',
-    'Ysgol y Moelwyn',
-  ];
-  for (const m of eduMarkers) {
-    assert.ok(h.includes(m), `expected education marker: ${m}`);
-  }
-  // 4 accordion bodies with edu-1 through edu-4
-  for (let i = 1; i <= 4; i++) {
-    assert.ok(h.includes(`id="edu-${i}"`), `expected body id edu-${i}`);
-  }
+// Was 'education renders 4 accordion rows' (ids edu-1 to edu-4: Sydney,
+// Manchester, Coleg Meirion Dwyfor, Ysgol y Moelwyn). The accordion is gone.
+// What the new page keeps of it is the two degrees, as facts in the rail.
+test('education shows as the two degrees in the record rail', () => {
+  const rail = section(decode(readAbout()), 'record');
+  assert.ok(rail, 'expected the record rail');
+  assert.match(rail, /<strong>PhD · University of Sydney<\/strong><span>[^<]*awarded 2026<\/span>/,
+    'expected the PhD, with the year it was awarded');
+  assert.match(rail, /<strong>First Class MPhys · Manchester<\/strong><span>Maths and Physics[^<]*<\/span>/,
+    'expected the Manchester degree');
 });
 
+// Was: <section class="about-intro"> with the Welsh line, the throughline
+// ("taking something technical and making it work for the people in the
+// room") and links to /offer and /how-it-works. The intro is now the page
+// head, in the third person. The old throughline sentence and the
+// /how-it-works link are not on the new page; the siblings it points to now
+// are /offer, /projects and /writing.
 test('about page intro section renders with sibling-page pointers', () => {
-  const h = readAbout();
-  assert.match(h, /<section class="about-intro">/, 'expected intro section');
-  assert.match(h, /I'm Welsh \(Caradog is my middle name\)/,
+  const h = decode(readAbout());
+  const intro = section(h, 'top');
+  assert.ok(intro, 'expected intro section');
+  assert.match(intro, /He's Welsh \(Caradog is his middle name\)/,
     'expected the Welsh identity line');
-  assert.match(h, /taking something technical and making it work for the people in the room/,
-    'expected the throughline');
-  assert.match(h, /href="\/offer"/, 'expected /offer sibling link');
-  assert.match(h, /href="\/how-it-works"/, 'expected /how-it-works sibling link');
+  assert.match(intro, /He trained as a scientist first\./, 'expected the scientist-first line');
+  const body = h.slice(h.indexOf('</header>'), h.indexOf('<footer'));
+  assert.match(body, /href="\/offer"/, 'expected /offer sibling link');
+  assert.match(body, /href="\/projects"/, 'expected /projects sibling link');
+  assert.match(body, /href="\/writing"/, 'expected /writing sibling link');
 });
 
+// The quotes now sit after the intro and the record rail (which was a sidebar
+// beside the intro before), and still ahead of the career record.
 test('the proof strip sits straight after the intro, and the CTA goes to the roadmap', () => {
   const h = readAbout();
-  const intro = h.indexOf('</section>', h.indexOf('class="about-intro"'));
-  const strip = h.indexOf('data-testimonials');
-  const experience = h.indexOf('>Experience<');
-  assert.ok(intro < strip && strip < experience, 'testimonials must come right after the intro');
+  const intro = h.indexOf('</section>', h.indexOf('id="top"'));
+  const strip = h.indexOf('<section class="words"');
+  const record = h.indexOf('id="same"');
+  assert.ok(intro > -1 && strip > -1 && record > -1, 'intro, quotes and the Four jobs record all exist');
+  assert.ok(intro < strip && strip < record, 'testimonials must come after the intro and before the career record');
+  const between = h.slice(intro, strip).match(/<section\b[^>]*>/g) || [];
+  assert.ok(between.length <= 1 && between.every((s) => /id="record"/.test(s)),
+    'only the record rail may sit between the intro and the quotes');
   assert.ok(!h.includes('/book/discovery'), 'About books the roadmap, not discovery');
   assert.ok(h.includes('href="/book/roadmap"'), 'expected roadmap CTA');
 });
 
+// Was: a data-testimonials anchor filled in by /lib/testimonialsRender.js. The
+// quotes are now written into the page, so the honesty rule is checked here
+// directly: every client in the renderer's list is quoted (Sam, 12 Nov 2026:
+// every testimonials section lists all of them), and every quote on the page
+// is that client's own words, sentence for sentence, under their own role.
 test('about page renders the real-testimonials proof strip anchor', () => {
   const h = readAbout();
-  assert.ok(h.includes('data-testimonials'),
-    'expected testimonials anchor section');
-  assert.ok(h.includes('src="/lib/testimonialsRender.js"'),
-    'expected shared testimonials renderer script');
+  const render = fs.readFileSync(path.join(ROOT, 'lib', 'testimonialsRender.js'), 'utf8');
+  const start = render.indexOf('[', render.indexOf('var TESTIMONIALS'));
+  const real = vm.runInNewContext(`(${render.slice(start, render.indexOf('];', start) + 1)})`);
+  assert.ok(real.length >= 5, 'the canonical testimonials were read');
+
+  const strip = section(h, 'words');
+  assert.ok(strip, 'expected testimonials section');
+  const shown = [...strip.matchAll(/<blockquote>([\s\S]*?)<\/blockquote>[\s\S]*?<b>([^<]+)<\/b>([^<]*)</g)]
+    .map((m) => ({ quote: decode(m[1]), name: m[2], role: decode(m[3]) }));
+  assert.deepStrictEqual(shown.map((s) => s.name).sort(), Array.from(real, (t) => t.name).sort(),
+    'every real testimonial is quoted, and nobody else');
+  const flat = (s) => s.replace(/\s+/g, ' ').trim();
+  for (const s of shown) {
+    const src = real.find((t) => t.name === s.name);
+    assert.strictEqual(s.role, src.role, `${s.name}: role as in the canonical list`);
+    const words = flat(s.quote.replace(/^"|"$/g, '').replace(/\.\.\./g, ' '));
+    for (const sentence of words.split(/(?<=[.!?])\s+/)) {
+      assert.ok(flat(src.quote).includes(sentence), `${s.name}: not their words: "${sentence}"`);
+    }
+  }
 });
 
 // 2026-09-09: the per-page nav-destination loop that lived here moved to
 // tests/navConsistency.test.js, which pins every served page's static nav to
 // lib/site.js navHTML() byte for byte (NAV_ITEMS is the one list).
 
-test('experience renders 9 accordion rows in reverse-chronological order', () => {
-  const h = readAbout();
-  const roleMarkers = [
-    'Building Crads-AI',
-    'SEAF / UWA',
-    'AMME, USYD',
-    'DARE ARC',
-    'Alan Turing Institute',
-    'Satellite Applications Catapult',
-    'Apadmi Ltd',
-    'European Space Agency',
-    'Harrow International School',
-  ];
-  for (const marker of roleMarkers) {
-    assert.ok(h.includes(marker), `expected role marker: ${marker}`);
-  }
+// Was 'experience renders 9 accordion rows in reverse-chronological order'
+// (Building Crads-AI, SEAF / UWA, AMME USYD, DARE ARC, Turing, Satellite
+// Applications Catapult, Apadmi, ESA, Harrow Bangkok). The accordion is gone;
+// the career record on the new page is the Four jobs ledger, oldest first.
+// The fuller record moved to /projects.
+test('the Four jobs ledger renders 4 rows in chronological order', () => {
+  const same = section(decode(readAbout()), 'same');
+  assert.ok(same, 'expected the Four jobs section');
+  const rows = [...same.matchAll(/<li><span class="n">(\d\d)<\/span><div><h3>([^<]+)<\/h3><span class="meta">([^<]+)<\/span>/g)]
+    .map((m) => [m[1], m[2], m[3]]);
+  assert.deepStrictEqual(rows, [
+    ['01', 'European Space Agency', '2019'],
+    ['02', 'Alan Turing Institute', '2022'],
+    ['03', 'University of Sydney', '2023 to 2025'],
+    ['04', 'Small businesses', '2025 to now'],
+  ]);
+  assert.match(same, /href="\/projects"/, 'the ledger points to the fuller record on /projects');
 });
 
+// Was: Wildly Calm in an accordion row carrying a "Side practice" badge
+// (class side-practice-label). It is now the third strand; what the badge
+// said is said in a sentence: it runs separately, with its own site.
 test('side practice block contains Wildly Calm with label', () => {
-  const h = readAbout();
-  assert.ok(h.includes('Wildly Calm'), 'expected Wildly Calm');
-  assert.ok(h.includes('side-practice-label'), 'expected side-practice label badge');
+  const strands = section(decode(readAbout()), 'strands');
+  assert.ok(strands, 'expected the strands section');
+  const row = (strands.match(/<li><h3>Wildly Calm<\/h3>[\s\S]*?<\/li>/) || [])[0];
+  assert.ok(row, 'expected Wildly Calm');
+  assert.match(row, /It runs separately, with its own site\./, 'expected it marked as separate from the business');
+  assert.match(row, /href="https:\/\/wildlycalm\.org\/?"/, 'expected the link to its own site');
 });
 
 // 2026-10-08 (Sam): shipped builds get rows; concepts are named in one line
 // underneath, and the page carries no headline build count.
+//
+// 2026-12-05: the builds list left About for /projects ("Things our founder
+// has built"), and About points there. The ruling is checked where the list
+// now lives: shipped builds are rows, no page carries a headline count, and a
+// concept that was never built is never a row. The one-line list of concepts
+// (TrailMate and the rest) is on neither page now.
 test('builds lists shipped work as rows and concepts as one line', () => {
-  const h = readAbout();
-  const builds = [
-    'Crads-AI',
-    'My own assistant',
-    'Carbon Tracker',
-    'Derwen',
-    'River mesh generator',
-    'Earlier ideas I specced but didn\'t build',
-    'TrailMate',
-  ];
-  assert.ok(!/7 builds|7 in 12 months/.test(h), 'no headline build count');
-  for (const b of builds) {
-    assert.ok(h.includes(b), `expected build: ${b}`);
+  const about = decode(readAbout());
+  const projects = decode(fs.readFileSync(path.join(ROOT, 'projects', 'index.html'), 'utf8'));
+  assert.match(about, /href="\/projects"/, 'About points to the Projects page');
+  for (const [name, h] of [['about', about], ['projects', projects]]) {
+    assert.ok(!/\b(\d+|five|six|seven|eight|nine|ten) (AI )?(builds|systems)\b|7 in 12 months|in 12 months/i.test(h),
+      `${name}: no headline build count`);
+  }
+  const at = projects.indexOf('Things our founder has built');
+  assert.ok(at > -1, 'expected the builds list on /projects');
+  const built = projects.slice(at, projects.indexOf('</section>', at));
+  for (const b of ['Crads-AI', 'Derwen']) {
+    assert.ok(built.includes(b), `expected build: ${b}`);
+  }
+  for (const concept of ['TrailMate', 'The Calm and the Storm', 'Waste2Wattage', 'Sasha', 'Owls Eat Rats', 'Wildlife Monitoring']) {
+    assert.ok(!built.includes(concept), `${concept} was specced, never built: not a row`);
   }
 });

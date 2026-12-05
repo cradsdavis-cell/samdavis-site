@@ -2,44 +2,28 @@
 // answer. Before 2026-09-09 nothing checked /docs at all: a docs page could be
 // retired in the app repo and every marketing link to it would 404 in silence.
 //
-// A site-relative href/src/poster resolves if it is: a served file, X/index.html,
-// X.html, a vercel.json rewrite or redirect source, or api/<path>.js. Redirect
-// destinations must resolve and must never themselves be a redirect source
-// (no chains, no loops). Nav items may not point at a redirect source.
+// Since 5 Dec 2026 one deploy answers two domains (scripts/hosts.js), so a link is
+// followed the way a browser would follow it: from the domain its page lives on,
+// through vercel.json (scripts/route.js), to a served file, a rewrite or a function.
+// Redirects must land in one hop and never chain. A page kept in this repo links
+// straight to where the page is; only the docs, which are generated in the app
+// repo, may still link through a redirect. Nav items never point at a redirect.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { ROOT, servedFiles, servedHtml } = require('../scripts/served.js');
-const { NAV_ITEMS } = require('../lib/site.js');
+const { ROOT, servedHtml } = require('../scripts/served.js');
+const { RO, CRADS, siteOf, originOf } = require('../scripts/hosts.js');
+const { resolve, land } = require('../scripts/route.js');
+const { NAV_ITEMS, FOOTER_GROUPS } = require('../lib/site.js');
 
 const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
-const served = new Set(servedFiles());
-const rewriteSources = (cfg.rewrites || []).map((r) => r.source);
-// host redirects (www to the bare domain) move the host, not the page: their
-// sources ("/" among them) are not page redirects
-const redirectSources = new Set((cfg.redirects || [])
-  .filter((r) => !(r.has || []).some((h) => h.type === 'host'))
-  .map((r) => r.source));
 
-function patternMatches(pattern, url) {
-  // vercel path patterns: literal, or :param segments
-  const re = new RegExp('^' + pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/:[A-Za-z0-9_]+/g, '[^/]+') + '$');
-  return re.test(url);
-}
-
-function resolves(url) {
-  const clean = url.split('#')[0].split('?')[0];
-  if (clean === '' || clean === '/') return true;
-  const rel = clean.replace(/^\//, '').replace(/\/$/, '');
-  if (served.has(rel)) return true;
-  if (served.has(`${rel}/index.html`)) return true;
-  if (served.has(`${rel}.html`)) return true;
-  if (rel.startsWith('api/') && (fs.existsSync(path.join(ROOT, `${rel}.js`)) || fs.existsSync(path.join(ROOT, rel, 'index.js')))) return true;
-  if (redirectSources.has(clean)) return true;
-  if (rewriteSources.some((p) => patternMatches(p, clean))) return true;
-  return false;
+// where a link on a page of `site` ends up: { url, hops, file | rewrite | notFound }
+function follow(url, site) {
+  const clean = url.split('#')[0].split('?')[0] || '/';
+  return land(new URL(clean, originOf(site)).href, cfg);
 }
 
 function linksIn(html) {
@@ -62,10 +46,25 @@ test('every site-relative link on every served page resolves', () => {
   for (const rel of servedHtml()) {
     const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
     for (const url of new Set(linksIn(html))) {
-      if (!resolves(url)) bad.push(`${rel} -> ${url}`);
+      if (follow(url, siteOf(rel)).notFound) bad.push(`${rel} -> ${url}`);
     }
   }
   assert.deepStrictEqual(bad, [], `dead internal links:\n${bad.join('\n')}`);
+});
+
+test('a page kept in this repo links straight to the page, never through a redirect', () => {
+  // The docs are generated in the app repo and catch up when it republishes; the
+  // account portal and the unlisted client materials are not part of either site.
+  const skip = (rel) => rel.startsWith('docs/') || rel.startsWith('account/') || rel.startsWith('lib/');
+  const bad = [];
+  for (const rel of servedHtml().filter((r) => !skip(r))) {
+    const html = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    for (const url of new Set(linksIn(html))) {
+      const end = follow(url, siteOf(rel));
+      if (end.hops) bad.push(`${rel} -> ${url} (redirects to ${end.url})`);
+    }
+  }
+  assert.deepStrictEqual(bad, [], `links that go through a redirect:\n${bad.join('\n')}`);
 });
 
 test('same-page fragment targets exist', () => {
@@ -80,32 +79,69 @@ test('same-page fragment targets exist', () => {
   assert.deepStrictEqual(bad, [], `dangling fragments:\n${bad.join('\n')}`);
 });
 
-// Host redirects (www to the bare domain, 2026-11-25) move every path to the
-// same path on the canonical host. They are not page redirects, so they are
-// checked for their exact shape instead of for a landing page. Two entries,
-// because Vercel's "/:path*" did not match the bare "/" in production
-// (www.crads-ai.com/ still answered 200 after #168 went live).
+// Host redirects move a request to the same path on another host: www to the bare
+// domain (2026-11-25), and since 5 Dec 2026 each domain's pages to the domain they
+// live on. Two entries per www host, because Vercel's "/:path*" did not match the
+// bare "/" in production (www.crads-ai.com/ still answered 200 after #168 went live).
 const isHostRedirect = (r) => (r.has || []).some((h) => h.type === 'host');
 
-test('the host redirects send www.crads-ai.com, home page included, to the same path on crads-ai.com', () => {
-  const www = [{ type: 'host', value: 'www.crads-ai.com' }];
-  const hostRedirects = (cfg.redirects || []).filter(isHostRedirect);
-  assert.deepStrictEqual(hostRedirects, [
-    { source: '/', has: www, destination: 'https://crads-ai.com/', permanent: true },
-    { source: '/:path*', has: www, destination: 'https://crads-ai.com/:path*', permanent: true },
-  ]);
-});
-
-test('redirects land on real pages and never chain', () => {
-  for (const r of (cfg.redirects || []).filter((x) => !isHostRedirect(x))) {
-    assert.ok(!redirectSources.has(r.destination), `${r.source} -> ${r.destination} chains into another redirect`);
-    assert.ok(resolves(r.destination), `${r.source} -> ${r.destination} does not resolve`);
+test('www goes to the bare domain, home page included, on both domains', () => {
+  for (const [www, bare] of [['www.crads-ai.com', CRADS], ['www.restlessoptimist.co', RO]]) {
+    const has = [{ type: 'host', value: www }];
+    const mine = (cfg.redirects || []).filter((r) => (r.has || []).some((h) => h.value === www));
+    assert.deepStrictEqual(mine, [
+      { source: '/', has, destination: `${bare}/`, permanent: true },
+      { source: '/:path*', has, destination: `${bare}/:path*`, permanent: true },
+    ]);
   }
 });
 
-test('nav items resolve and are not redirect sources', () => {
-  for (const it of NAV_ITEMS) {
-    assert.ok(resolves(it.href), `nav ${it.href} does not resolve`);
-    assert.ok(!redirectSources.has(it.href), `nav ${it.href} is a redirect source`);
+test('a redirect between the two domains keeps the path, and every prefix rule has an exact twin', () => {
+  const cross = (cfg.redirects || []).filter((r) => isHostRedirect(r) && !/^www\./.test(r.has[0].value));
+  assert.ok(cross.length > 20, `expected the domain split's redirects, saw ${cross.length}`);
+  const sources = new Set(cross.map((r) => `${r.has[0].value} ${r.source}`));
+  for (const r of cross) {
+    const host = r.has[0].value;
+    assert.ok(['crads-ai.com', 'restlessoptimist.co'].includes(host), `unexpected host ${host}`);
+    const other = host === 'crads-ai.com' ? RO : CRADS;
+    if (r.source === '/sitemap.xml') continue; // crads-ai.com's own sitemap, same host
+    // The two home pages' file names: on either domain they go to the right
+    // home page (tests/hosts.test.js); on a preview they open as files.
+    if (r.source === '/home' || r.source === '/crads-ai') continue;
+    // An old crads-ai.com page address arrives marked, so ro-renamed.js can say once
+    // that the business changed its name. Not where a payment, an invite or a
+    // referral link comes back, and never on the way to the software's pages.
+    const QUIET = ['/thanks', '/booking-failed', '/membership/:path*', '/r/:path*'];
+    const mark = host === 'crads-ai.com' && !QUIET.includes(r.source) ? '?from=crads-ai' : '';
+    assert.strictEqual(r.destination, other + r.source + mark, `${host}${r.source} must keep its path`);
+    assert.strictEqual(r.permanent, true);
+    if (r.source.endsWith('/:path*')) {
+      const base = r.source.slice(0, -'/:path*'.length);
+      const exact = sources.has(`${host} ${base}`) || resolve(host, base, cfg).redirect;
+      assert.ok(exact, `${host}${base} itself is not redirected: "/:path*" does not match the bare prefix`);
+    }
+  }
+});
+
+test('redirects land on real pages and never chain', () => {
+  for (const r of (cfg.redirects || [])) {
+    if (/:/.test(r.source)) continue; // prefix rules: tests/hosts.test.js walks every page through them
+    const hosts = isHostRedirect(r) ? [r.has[0].value] : ['crads-ai.com', 'restlessoptimist.co'];
+    for (const host of hosts) {
+      const end = land(`https://${host}${r.source}`, cfg);
+      assert.ok(!end.notFound, `${host}${r.source} -> ${end.url} does not resolve`);
+      assert.strictEqual(end.hops, 1, `${host}${r.source} takes ${end.hops} hops to reach ${end.url}`);
+    }
+  }
+});
+
+test('nav and footer items resolve and are not redirect sources', () => {
+  // lib/site.js is the software site's nav: a relative href is on crads-ai.com
+  const hrefs = [...NAV_ITEMS.map((i) => i.href), ...FOOTER_GROUPS.flatMap((g) => g.links.map((l) => l.href))];
+  for (const href of hrefs) {
+    if (/^https:\/\/github\.com\//.test(href)) continue;
+    const end = land(new URL(href, CRADS).href, cfg);
+    assert.ok(!end.notFound, `nav ${href} does not resolve`);
+    assert.strictEqual(end.hops, 0, `nav ${href} is a redirect source`);
   }
 });

@@ -8,10 +8,11 @@ After building, run `npm run nav` so the static nav matches lib/site.js NAV_ITEM
 Figures and diagrams are injected at anchor paragraphs (FIGURES below); in-text
 citations "(Author, 2024)" are linked to their reference entries.
 """
+import json
 import html, re, sys, pathlib
 
 SRC = pathlib.Path(sys.argv[1]).read_text()
-OUT = pathlib.Path(__file__).resolve().parent.parent / "writing" / "which-love" / "index.html"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "_src" / "writing" / "which-love" / "index.html"
 
 body_md = SRC[SRC.index("# Which love?"):]
 if body_md.lstrip().startswith("---"):
@@ -323,7 +324,7 @@ PAGE = f"""<!DOCTYPE html>
 <meta name="twitter:description" content="{html.escape(dek)}">
 <meta name="twitter:image" content="https://crads-ai.com/writing/which-love/og.jpg">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Article","headline":"Which love?","description":{html.escape(dek)!r},
+{{"@context":"https://schema.org","@type":"Article","headline":"Which love?","description":{json.dumps(dek)},
 "author":{{"@id":"https://crads-ai.com/#sam-davis","@type":"Person","name":"Sam Davis","url":"https://crads-ai.com/about"}},
 "image":"https://crads-ai.com/writing/which-love/og.jpg","datePublished":"2026-09-24","mainEntityOfPage":"https://crads-ai.com/writing/which-love"}}
 </script>
@@ -388,6 +389,13 @@ PAGE = f"""<!DOCTYPE html>
 </body>
 </html>
 """
+OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(PAGE)
 print(f"wrote {OUT} ({words} words, {minutes} min, {len(ref_keys)} refs, "
       f"{PAGE.count('class=\"cite\"')} linked citations)")
+
+# The page above is the essay as this script writes it, kept in _src/ (never served).
+# scripts/ro/build.py carries it into the Restless Optimist shell at writing/<slug>/.
+# A new essay also needs a line on the Writing page (writing/index.html) first.
+import subprocess
+subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "ro" / "build.py")], check=True)
