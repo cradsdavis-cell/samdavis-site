@@ -3,5 +3,5 @@ Allow: /
 Disallow: /account/
 Disallow: /api/
 
-Sitemap: https://restlessoptimist.co/sitemap.xml
+Sitemap: https://restlessoptimism.com/sitemap.xml
 Sitemap: https://crads-ai.com/sitemap-crads-ai.xml

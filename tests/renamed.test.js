@@ -34,25 +34,25 @@ function visit(url, stored) {
 }
 
 test('an arrival from an old address sees the line once, and the marker leaves the address', () => {
-  const first = visit('https://restlessoptimist.co/offer?from=crads-ai');
+  const first = visit('https://restlessoptimism.com/offer?from=crads-ai');
   assert.strictEqual(first.shown, 1);
   assert.strictEqual(first.address, '/offer');
-  assert.match(first.html, /Crads AI’s services are now Restless Optimist\. Same business, same prices\./);
+  assert.match(first.html, /Crads-AI’s services are now Restless Optimist\. Same business, same prices\./);
   assert.match(first.html, /still at <a href="https:\/\/crads-ai\.com">crads-ai\.com<\/a>\./);
-  const again = visit('https://restlessoptimist.co/about?from=crads-ai', first.store);
+  const again = visit('https://restlessoptimism.com/about?from=crads-ai', first.store);
   assert.strictEqual(again.shown, 0, 'shown once per browser');
   assert.strictEqual(again.address, '/about');
 });
 
 test('everything else in the address survives: codes, invites, anchors', () => {
-  const v = visit('https://restlessoptimist.co/book/roadmap?code=LINKEDIN26&from=crads-ai#pick');
+  const v = visit('https://restlessoptimism.com/book/roadmap?code=LINKEDIN26&from=crads-ai#pick');
   assert.strictEqual(v.address, '/book/roadmap?code=LINKEDIN26#pick');
-  const m = visit('https://restlessoptimist.co/membership?invite=abc.def&from=crads-ai');
+  const m = visit('https://restlessoptimism.com/membership?invite=abc.def&from=crads-ai');
   assert.strictEqual(m.address, '/membership?invite=abc.def');
 });
 
 test('no marker, no line: an ordinary visit is left alone', () => {
-  for (const url of ['https://restlessoptimist.co/offer', 'https://restlessoptimist.co/offer?from=linkedin', 'https://restlessoptimist.co/thanks?session_id=x']) {
+  for (const url of ['https://restlessoptimism.com/offer', 'https://restlessoptimism.com/offer?from=linkedin', 'https://restlessoptimism.com/thanks?session_id=x']) {
     const v = visit(url);
     assert.strictEqual(v.shown, 0, url);
     assert.strictEqual(v.address, new URL(url).pathname + new URL(url).search, url);
@@ -60,7 +60,7 @@ test('no marker, no line: an ordinary visit is left alone', () => {
   }
 });
 
-test('every restlessoptimist.co page loads the script, and no crads-ai.com page does', () => {
+test('every restlessoptimism.com page loads the script, and no crads-ai.com page does', () => {
   for (const rel of servedHtml()) {
     if (rel.startsWith('account/') || rel.startsWith('lib/')) continue;
     const has = fs.readFileSync(path.join(ROOT, rel), 'utf8').includes('<script defer src="/ro-renamed.js"></script>');

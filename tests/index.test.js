@@ -2,7 +2,7 @@
 //
 // 5 Dec 2026: Restless Optimist is the brand of everything Sam does, and
 // Crads-AI is the software only. So there are two home pages in this repo:
-//   home/index.html      served at restlessoptimist.co/  (the business)
+//   home/index.html      served at restlessoptimism.com/  (the business)
 //   crads-ai/index.html  served at crads-ai.com/         (the software)
 // vercel.json picks one by domain (tests/hosts.test.js). The Crads-AI home page
 // these tests used to pin (21 Oct to 3 Dec 2026) is in
@@ -43,22 +43,33 @@ test('there is no root index.html: each domain has its own home page', () => {
 
 test('the head names Restless Optimist and its own address', () => {
   assert.ok(head.includes('<title>Restless Optimist: putting AI to work, by Dr Sam Davis</title>'), 'title (Sam, 3 Dec 2026: the brand and the byline; 5 Dec: and what we do, between them)');
-  assert.ok(head.includes('<link rel="canonical" href="https://restlessoptimist.co">'));
+  assert.ok(head.includes('<link rel="canonical" href="https://restlessoptimism.com">'));
   const desc = head.match(/<meta name="description" content="([^"]*)">/)[1];
-  assert.match(desc, /put AI to work/);
-  assert.match(desc, /our founder, Dr Sam Davis/, 'the site says "we", and Sam is "our founder" (Sam, 4 Dec 2026)');
+  assert.match(desc, /^We work out where AI can help in your business, and build it with you\./, 'the headline sentence, as on the page (Sam, 6 Dec 2026)');
+  assert.match(desc, /[Oo]ur founder, Dr Sam Davis/, 'the site says "we", and Sam is "our founder" (Sam, 4 Dec 2026)');
   assert.ok(!/coach/i.test(desc), 'no coaching framing in the description');
   assert.ok(!/crads-ai\.com/.test(head), 'nothing in the head points at the old address');
 });
 
-test('the opening says who we help, who Sam is, and gives the roadmap its price', () => {
+test('the opening says what we do with a business and what we write, and gives the roadmap its price', () => {
   const start = section('start');
-  assert.match(start, /<h1[^>]*>We help businesses and organisations put AI to work, and help everyone else make sense of it\.<\/h1>/);
-  assert.match(text(start), /Our founder, Dr Sam Davis, trained as a scientist/);
+  // Sam, 6 Dec 2026, after Brian Lamy's read: the 4 Dec sentence with its two vague phrases made concrete,
+  // and no founder CV on the first screen (it lives on About).
+  assert.match(start, /<h1[^>]*>We work out where AI can help in your business, and build it with you\. For everyone else, we write about where it(?:'|’|&rsquo;)s heading\.<\/h1>/);
+  assert.match(start, /<p class="lede">Start with two short calls and a written report, bring us a project, or just read along\.<\/p>/);
+  assert.ok(!/trained as a scientist/.test(start), 'the founder CV is not on the first screen');
   // The roadmap as it runs (public-copy-claims): everything that's slow or stuck, never one thing.
   assert.match(start, /Start with an hour on everything that's slow or stuck\./);
   assert.ok(!/pick one thing/i.test(html), 'never "pick one thing"');
-  assert.match(text(start), /Roadmap call and report · A\$250/);
+  // 5 Dec 2026 (design loop round 3, Sam's yes): the opening names its reader, the door says what the
+  // hour is, and the line under the price is the no-pressure one (it used to announce the next sale).
+  // 6 Dec 2026: Sam took the reader label off again ("cluttered and not really true"); the bar's three
+  // stream labels now say who each part is for.
+  assert.ok(!/For small businesses, charities/.test(start), 'no reader label above the headline');
+  assert.match(start, /<p class="who eyebrow">If you are curious<\/p>/, 'the third door wears the bar\'s label');
+  assert.match(text(start), /Two 30-minute calls and a written report\s·\sA\$250/);
+  assert.match(text(start), /After the report: stop there, set it up with us, or have us build it\./);
+  assert.ok(!/Then a Guided Setup/.test(start), 'the first door does not announce the next sale');
   assert.match(start, /href="\/book\/roadmap"/, 'the business door books the roadmap');
   assert.ok(!/href="[^"]*\/download"/.test(start), 'the software download is not an opening button');
 });
@@ -118,11 +129,11 @@ test('partners: under the quotes, linked to their own sites, no codes', () => {
 test('the order form: prices in plain sight, and the full list one click away', () => {
   const order = section('order');
   const t = text(order);
-  assert.match(t, /Two 30-minute calls, and a written report within three working days of the first/);
+  assert.match(t, /Two 30-minute calls, and a written report within 3 business days of the first/);
   assert.match(t, /You keep the report\./);
   assert.match(t, /After the report: stop there, set it up with us, or have us build it\./, 'the catch, named: no obligation after the report');
-  assert.match(t, /A\$250 ?free with a code/);
-  assert.match(order, /<a class="go" href="\/book\/roadmap">Book a time/);
+  assert.match(t, /A\$250 ?free with a code from a partner or our founder's LinkedIn/);
+  assert.match(order, /<a class="go" href="\/book\/roadmap">Book a roadmap/);
   assert.match(order, /href="\/offer">What those cost/, 'the setups and their prices live on /offer');
   assert.match(t, /Quoted per project/);
   // 16 Nov 2026 ruling: charities pay through grant-ready work, no discount.
@@ -132,9 +143,11 @@ test('the order form: prices in plain sight, and the full list one click away', 
 test('three rules we work by, in the safe data wording', () => {
   const order = section('order');
   assert.match(order, /Terms: three rules we work by/, 'Sam, 23 Nov 2026: "Three rules I work by"; "we" since 4 Dec');
-  const rules = [...order.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]).filter((r) => /hold your data|before you hire|sign off/.test(r));
+  const rules = [...order.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]).filter((r) => /never hold your|before you hire|sign off/.test(r));
   assert.strictEqual(rules.length, 3);
-  assert.match(rules[0], /^We never hold your data\./);
+  // 6 Dec 2026 (Sam: "Yes, narrow it"): the rule is about the assistant's data; the roadmap
+  // call's transcript, the report and booking details are kept, so "your data" said too much.
+  assert.match(rules[0], /^We never hold your assistant(?:'|’|&rsquo;)s data\./);
   assert.match(rules[0], /what you type goes to Claude, on Anthropic's servers\./);
   assert.strictEqual(rules[1], 'AI before you hire, never instead of hiring.');
   assert.strictEqual(rules[2], 'You sign off everything that goes out in your name.');
@@ -156,15 +169,15 @@ test('the home page counts its views and loads nothing from the old design', () 
 test('structured data: the site, the roadmap service and Sam', () => {
   const blocks = ldBlocks(html);
   const site = blocks.find((b) => b['@type'] === 'WebSite');
-  assert.ok(site && site.name === 'Restless Optimist' && site.url === 'https://restlessoptimist.co');
+  assert.ok(site && site.name === 'Restless Optimist' && site.url === 'https://restlessoptimism.com');
   const svc = blocks.find((b) => b['@type'] === 'Service');
   assert.ok(svc, 'Service block');
   assert.strictEqual(svc.offers.price, '250');
   assert.strictEqual(svc.offers.priceCurrency, 'AUD');
-  assert.strictEqual(svc.url, 'https://restlessoptimist.co/book/roadmap');
+  assert.strictEqual(svc.url, 'https://restlessoptimism.com/book/roadmap');
   const sam = blocks.find((b) => b['@type'] === 'Person');
   assert.ok(sam, 'Person block kept');
-  assert.strictEqual(sam['@id'], 'https://restlessoptimist.co/#sam-davis', 'the id the essays point their author at');
+  assert.strictEqual(sam['@id'], 'https://restlessoptimism.com/#sam-davis', 'the id the essays point their author at');
   assert.match(sam.homeLocation.name, /^Ffestiniog/, 'Ffestiniog since 3 Dec 2026; Coogee retired');
   assert.ok(!JSON.stringify(blocks).includes('crads-ai.com'), 'nothing in the business data points at the software domain');
 });
@@ -189,13 +202,13 @@ test('the software home page: what it is, the download, and the way across to a 
   assert.match(text(soft), /free, open-source AI assistant that runs on a server you own/);
   assert.match(soft, /href="\/download"/, 'the download is the first button here');
   assert.match(soft, /href="\/docs\/first-hour"/);
-  assert.match(soft, /href="https:\/\/restlessoptimist\.co\/book\/roadmap"/, 'a setup is booked on the business site');
-  assert.match(soft, /href="https:\/\/restlessoptimist\.co\/offer"/);
+  assert.match(soft, /href="https:\/\/restlessoptimism\.com\/book\/roadmap"/, 'a setup is booked on the business site');
+  assert.match(soft, /href="https:\/\/restlessoptimism\.com\/offer"/);
   const app = ldBlocks(soft).find((b) => b['@type'] === 'SoftwareApplication');
   assert.ok(app && app.isAccessibleForFree === true && app.offers.price === '0', 'the software is still free');
   assert.strictEqual(app.url, 'https://crads-ai.com');
   // public-copy-claims: what users type goes to Claude on Anthropic's servers.
   assert.ok(!/data stays with you|stays local|never leaves/i.test(soft));
-  assert.ok(!/A\$\d/.test(soft), 'no service prices on the software page: they live on restlessoptimist.co/offer');
+  assert.ok(!/A\$\d/.test(soft), 'no service prices on the software page: they live on restlessoptimism.com/offer');
   assert.ok(!soft.includes('—'), 'no em dashes');
 });

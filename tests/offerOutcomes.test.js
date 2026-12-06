@@ -25,8 +25,16 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 // on /offer the roadmap block has its price and what you get but no outcome
 // line, and Bespoke became "Something bigger", described in one paragraph. So
 // the roadmap's line is checked on its booking page only, and Bespoke has none.
+//
+// 5 Dec 2026 (Sam, "Yes, apply all", round 3 of the design loop): the roadmap
+// booking page's lede became a sentence on what happens ("We go through
+// everything that's slow or stuck in your business, then write up where AI
+// could help and the steps to do each one yourself."), held by
+// tests/roadmapFrontDoor.test.js. The one-pager's "You end with" row covers
+// the four setups and has no roadmap line, so nothing there differs. The old
+// line ("Know where AI fits, and what to do first.") is no longer checked.
 const OUTCOMES = {
-  roadmap: { line: 'Know where AI fits, and what to do first.', page: 'book/roadmap.html', onOffer: false },
+  roadmap: { line: 'Know where AI fits, and what to do first.', onOffer: false },
   walkthrough: { line: 'Set up, and you can drive it.', page: 'book/walkthrough.html' },
   'guided-setup': { line: 'Working in your inbox and calendar.', page: 'book/guided-setup.html' },
   'done-for-you': { line: 'Built and working. Your part: one form, two calls.', page: 'book/done-for-you.html' },

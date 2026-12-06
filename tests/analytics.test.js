@@ -10,7 +10,7 @@ const vm = require('vm');
 
 const ROOT = path.join(__dirname, '..');
 // Two files carry the analytics code: site.js (the software's pages, with the
-// nav) and analytics.js (the restlessoptimist.co pages, which have their own
+// nav) and analytics.js (the restlessoptimism.com pages, which have their own
 // masthead). Both must behave the same.
 const SOURCES = {
   'lib/site.js': fs.readFileSync(path.join(ROOT, 'lib', 'site.js'), 'utf8'),
@@ -50,9 +50,9 @@ for (const [name, src] of Object.entries(SOURCES)) {
     r.click('https://crads-ai.com/download');
     r.click('/docs/first-hour');
     r.click('https://example.com/book');
-    // The business moved to restlessoptimist.co (5 Dec 2026): a booking click
+    // The business moved to restlessoptimism.com (5 Dec 2026): a booking click
     // from a software page crosses domains and still counts, path only.
-    r.click('https://restlessoptimist.co/book/roadmap?code=X');
+    r.click('https://restlessoptimism.com/book/roadmap?code=X');
     // JSON round-trip: objects built inside the vm sandbox have that realm's prototypes.
     const events = JSON.parse(JSON.stringify(r.sent.filter((a) => a[0] === 'event')));
     assert.deepStrictEqual(events, [
@@ -63,7 +63,7 @@ for (const [name, src] of Object.entries(SOURCES)) {
   });
 }
 
-test('every restlessoptimist.co page counts its views: it loads lib/analytics.js', () => {
+test('every restlessoptimism.com page counts its views: it loads lib/analytics.js', () => {
   const { servedFiles } = require('../scripts/served.js');
   const { siteOf } = require('../scripts/hosts.js');
   // The client portal (/account) and the handout under /lib/content never carried

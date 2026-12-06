@@ -17,7 +17,7 @@ Ported 5 Dec 2026 from build-essays.py in the second brain's build folder
 (client-deliverables/website-demos/builds/restless-optimist), which made these pages for the
 port; the output is the same, byte for byte.
 """
-import html as H, re
+import html as H, json, re
 import out
 
 SRC_PAGES = out.SRC
@@ -169,7 +169,7 @@ SHELL = """<!doctype html>
 <header class="wrap">
   <div class="mast">
     <a class="word" href="/"><img src="{up}assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></a>
-    <nav aria-label="Site"><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing"{cur}>Writing</a><a href="/about">About</a></nav>
+    <nav aria-label="Site"><a class="s" href="/offer"><span class="for">If you run a business</span><span class="to">The AI roadmap</span></a><a class="s" href="/projects"><span class="for">If you have a project</span><span class="to">Projects</span></a><a class="s" href="/writing"{cur}><span class="for">If you are curious</span><span class="to">Writing</span></a><a class="about" href="/about">About</a></nav>
   </div>
 </header>
 
@@ -182,6 +182,7 @@ SHELL = """<!doctype html>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing"{cur}>Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="{up}assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
       <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer>
@@ -201,11 +202,11 @@ SHELL = """<!doctype html>
 </html>
 """
 
-# the home page's approved letter wording, as on the Writing page
+# the wording of the home page's third door (Sam, 6 Dec 2026: "Yes, match it"); the Writing page's own box keeps "One letter, every Thursday." beside its heading
 LETTER = """<aside class="letter">
       <p class="eyebrow">The Thursday letter</p>
-      <h2 id="l-h">Or read along, one letter every Thursday.</h2>
-      <p class="body">One essay and three bits of AI news worth your time, short enough to read over a coffee. Free, and one click to leave.</p>
+      <h2 id="l-h">Or go deep into the AI conversation with us, every Thursday.</h2>
+      <p class="body">One essay and three bits of AI news: the technical, the economic, the political and the philosophical. Free, and one click to leave.</p>
       {form}
     </aside>"""
 FORM = """<form class="letterform" novalidate><label class="sr-only" for="email-{fid}">Email address</label>
@@ -246,7 +247,28 @@ def slugify(s):
     return re.sub(r'[^a-z0-9]+', '-', text(s).lower().replace('’', '').replace("'", '')).strip('-')
 
 
-def head_meta(src):
+# The share card of the pages that have no picture of their own: the guides, the guides index, the
+# letter and its issues (7 Dec 2026). Their own scripts still name the old site's card
+# (lib/img/og-card.png, the software's since the stone logo) or, for a letter issue, one essay's
+# photo whatever the issue is about; here they take the Restless Optimist wordmark card instead.
+CARD = 'https://crads-ai.com/assets/og-restless-optimist.jpg'   # live() moves it to this site's address
+CARD_ALT = 'Restless Optimist, by Dr Sam Davis'
+OLD_CARDS = ('https://crads-ai.com/lib/img/og-card.png', 'https://crads-ai.com/writing/what-comes-after-agents/og.jpg')
+ORG = {'@id': 'https://crads-ai.com/#organization'}             # the Organization entry on the home page
+MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
+
+
+def iso_date(label):
+    """'26 November 2026' -> '2026-11-26'; 'October 2026' (issue 1 gives no day) -> '2026-10'."""
+    m = re.fullmatch(r'(?:(\d{1,2}) )?([A-Z][a-z]+) (\d{4})', label.strip())
+    assert m and m.group(2) in MONTHS, label
+    month = f'{m.group(3)}-{MONTHS.index(m.group(2)) + 1:02d}'
+    return month + (f'-{int(m.group(1)):02d}' if m.group(1) else '')
+
+
+def head_meta(src, card=False, ld_extra=None):
+    """The head tags a page keeps. card=True gives it the wordmark share card; ld_extra is
+    structured data for a page whose source has none (a letter issue)."""
     head = src[:src.index('</head>')]
     meta = [m for m in re.findall(r'<(?:meta|link)[^>]*>', head) if any(k in m for k in KEEP_META)]
     meta = [m.replace('content="Crads-AI"', 'content="Restless Optimist"') if 'og:site_name' in m else m for m in meta]
@@ -255,6 +277,24 @@ def head_meta(src):
     ld = re.search(r'<script type="application/ld\+json">.*?</script>', head, re.S)
     # the first breadcrumb is this site's home page, so it carries this site's name
     ld = ld.group(0).replace('"position": 1, "name": "Crads-AI"', '"position": 1, "name": "Restless Optimist"') if ld else None
+    if card:
+        assert sum(any(o in m for o in OLD_CARDS) for m in meta if 'og:image"' in m) == 1, 'expected one old share card'
+        for o in OLD_CARDS:
+            meta = [m.replace(o, CARD) for m in meta]
+            ld = ld.replace(o, CARD) if ld else ld
+        meta = [m for m in meta if 'og:image:' not in m]
+        i = next(k for k, m in enumerate(meta) if 'property="og:image"' in m)
+        meta[i + 1:i + 1] = ['<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                             f'<meta property="og:image:alt" content="{CARD_ALT}">']
+        if ld:
+            # a guide said it was "about" the software, whose entry is on the other site now; what holds on
+            # this one is who publishes it
+            n = ld.count('"about": {"@id": "https://crads-ai.com/#crads-ai"}')
+            assert n <= 1, n
+            ld = ld.replace('"about": {"@id": "https://crads-ai.com/#crads-ai"}', '"publisher": ' + json.dumps(ORG))
+    if ld_extra:
+        assert not ld, 'this page has structured data of its own'
+        ld = '<script type="application/ld+json">\n' + json.dumps(ld_extra, ensure_ascii=False) + '\n</script>'
     return '\n'.join(meta + ([ld] if ld else []))
 
 
@@ -298,9 +338,9 @@ def write(path, page):
             assert page[i:].count(link) == 1, (path, link)
             page = page[:i] + page[i:].replace(link, f'<a href="/{top}" aria-current="page">{label}</a>')
             # and the masthead marks Writing, the section both hang off (as it does on an essay)
-            head = '<a href="/writing">Writing</a>'
+            head = '<a class="s" href="/writing">'
             assert page[:i].count(head) == 1, (path, head)
-            page = page[:i].replace(head, '<a href="/writing" aria-current="page">Writing</a>') + page[i:]
+            page = page[:i].replace(head, '<a class="s" href="/writing" aria-current="page">') + page[i:]
     out.put_page(path, page)
 
 
@@ -349,8 +389,17 @@ def essay_like(path, up, cur, end, last_folio=None):
         items.append('    <li><a href="#references">References</a></li>')
     if last_folio:
         items.append(f'    <li><a href="#letter">{last_folio}</a></li>')
-    page = SHELL.format(title=H.escape(title), meta=head_meta(src), main=main, short=H.escape(short),
+    page = SHELL.format(title=H.escape(title), meta=head_meta(src, card=path.startswith('guides/')), main=main, short=H.escape(short),
                         folio='\n'.join(items), up=up, cur=cur, after=end, extra_head='')
+    if re.match(r'guides/[a-z0-9-]+/index\.html', path):
+        # A guide's search title is the one its own page carries (its <title> in _src, the same
+        # words as its share title), not its heading, and ends with the short name: with the
+        # heading and the full byline the three ran 88 to 116 characters (Sam, 7 Dec 2026).
+        own = re.search(r'<title>([^<]+) · Crads-AI</title>', src)
+        assert own, f'{path}: no search title of its own'
+        old = f'<title>{H.escape(title)} &middot; Restless Optimist, by Dr Sam Davis</title>'
+        assert page.count(old) == 1, (path, old)
+        page = page.replace(old, f'<title>{own.group(1)} &middot; Restless Optimist</title>')
     write(path, page)
     return title, len(items), len(re.findall(r'<figure', main))
 
@@ -410,7 +459,7 @@ main = f"""<div class="wrap">
 </section>
 </div>"""
 folio = '\n'.join(['    <li><a href="#top">Restless Optimist</a></li>', '    <li><a href="#latest">Latest issue</a></li>', '    <li><a href="#issues">Every issue</a></li>'])
-write('newsletter/index.html', SHELL.format(title='The Thursday letter', meta=head_meta(home), main='<main>\n' + main + '\n</main>', short='Restless Optimist',
+write('newsletter/index.html', SHELL.format(title='The Thursday letter', meta=head_meta(home, card=True), main='<main>\n' + main + '\n</main>', short='Restless Optimist',
                                             folio=folio, up='../', cur='', after='', extra_head=EMAIL_STYLE + '\n'))
 
 for n, no, subj, date in issues:
@@ -428,5 +477,18 @@ for n, no, subj, date in issues:
   <div class="newsletter-web">{body}</div>
 </section>"""
     folio = '\n'.join([f'    <li><a href="#top">{subj}</a></li>', '    <li><a href="#letter">The Thursday letter</a></li>'])
-    write(f'newsletter/{n}/index.html', SHELL.format(title=f'{no}: {subj}', meta=head_meta(src), main='<main>\n' + main + '\n</main>', short=no,
+    # what a search engine reads about an issue: its subject, its line, its date, who wrote and published it
+    # (7 Dec 2026). Every value is the page's own; the day comes from the date the issue prints.
+    url = f'https://crads-ai.com/newsletter/{n}'
+    desc = H.unescape(re.search(r'<meta name="description" content="([^"]*)"', src).group(1))
+    article = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Article', 'headline': text(subj), 'description': desc,
+         'author': {'@id': 'https://crads-ai.com/#sam-davis', '@type': 'Person', 'name': 'Sam Davis', 'url': 'https://crads-ai.com/about'},
+         'publisher': ORG, 'datePublished': iso_date(text(date)), 'mainEntityOfPage': url, 'image': CARD,
+         'isPartOf': {'@type': 'Periodical', 'name': 'Restless Optimist: the Thursday letter', 'url': 'https://crads-ai.com/newsletter'}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Restless Optimist', 'item': 'https://crads-ai.com'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'The Thursday letter', 'item': 'https://crads-ai.com/newsletter'},
+            {'@type': 'ListItem', 'position': 3, 'name': f'{text(no)}: {text(subj)}', 'item': url}]}]}
+    write(f'newsletter/{n}/index.html', SHELL.format(title=f'{no}: {subj}', meta=head_meta(src, card=True, ld_extra=article), main='<main>\n' + main + '\n</main>', short=no,
                                                    folio=folio, up='../../', cur='', after=after('/newsletter', 'Every issue'), extra_head=EMAIL_STYLE + '\n'))

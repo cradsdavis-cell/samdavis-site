@@ -17,6 +17,9 @@ SLUG = "snowball-or-napoleon"
 SRC = pathlib.Path(sys.argv[1]).read_text()
 OUT = pathlib.Path(__file__).resolve().parent.parent / "_src" / "writing" / SLUG / "index.html"
 DATE_PUBLISHED = "2026-11-24"
+# What a search result and a link preview show under the title (Sam, 7 Dec 2026). The
+# standfirst on the page, and on the Writing page, stays the essay's own first line.
+DESC = "In Animal Farm, the windmill was meant to bring a three-day week. It ended up milling corn for profit. On AI, and what more intelligence is for."
 
 body_md = SRC[SRC.index("# Snowball or Napoleon?"):SRC.index("## References")]
 
@@ -163,10 +166,8 @@ for b in blocks:
 words = len(re.findall(r"\w+", text_only))
 minutes = max(1, round(words / 230))
 e_title = html.escape(TITLE)
-e_dek = html.escape(smart(dek))
 url = f"https://crads-ai.com/writing/{SLUG}"
 OG_IMG = f"https://crads-ai.com/writing/{SLUG}/og.jpg"
-jsonld_desc = smart(dek).replace("\\", "\\\\").replace('"', '\\"')
 
 def ref(rid, text, url=None):
     link = f' <a class="ref-link" href="{url}" target="_blank" rel="noopener">link</a>' if url else ""
@@ -200,7 +201,7 @@ PAGE = f"""<!DOCTYPE html>
 <link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{e_title} · Sam Davis</title>
-<meta name="description" content="{e_dek}">
+<meta name="description" content="{html.escape(DESC)}">
 <meta name="essay-lane" content="with-claude">
 <link rel="stylesheet" href="/lib/site.css">
 <script defer src="/lib/site.js"></script>
@@ -210,7 +211,7 @@ PAGE = f"""<!DOCTYPE html>
 <meta property="og:site_name" content="Crads-AI">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e_title} · Sam Davis">
-<meta property="og:description" content="{e_dek}">
+<meta property="og:description" content="{html.escape(DESC)}">
 <meta property="og:image" content="{OG_IMG}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -218,10 +219,10 @@ PAGE = f"""<!DOCTYPE html>
 <meta name="author" content="Sam Davis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{e_title}">
-<meta name="twitter:description" content="{e_dek}">
+<meta name="twitter:description" content="{html.escape(DESC)}">
 <meta name="twitter:image" content="{OG_IMG}">
 <script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"Article","headline":"{TITLE}","description":"{jsonld_desc}",
+{{"@context":"https://schema.org","@type":"Article","headline":"{TITLE}","description":"{DESC}",
 "author":{{"@id":"https://crads-ai.com/#sam-davis","@type":"Person","name":"Sam Davis","url":"https://crads-ai.com/about"}},
 "image":"{OG_IMG}","datePublished":"{DATE_PUBLISHED}","mainEntityOfPage":"{url}"}}
 </script>

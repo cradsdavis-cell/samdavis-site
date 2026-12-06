@@ -5,7 +5,7 @@ Thursday letter and its issues, the completion certificates.
     npm run ro            python3 scripts/ro/build.py           write what changed
     npm run ro:check      python3 scripts/ro/build.py --check   write nothing; exit 1 if a page is stale
 
-How a page gets published now (since the move to restlessoptimist.co, 5 Dec 2026):
+How a page gets published now (since the move to restlessoptimism.com, 5 Dec 2026):
   1. its own script writes the page into _src/ as it always has (scripts/build-essay-*.py,
      scripts/build-guides.py, scripts/build-newsletter-index.mjs, the letter's web copy from
      the second brain, scripts/certificate-page.js). _src/ is never served;

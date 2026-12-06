@@ -51,8 +51,8 @@ test('how-it-works: roadmap, setup, after, then the software detail', () => {
   assert.deepStrictEqual(tags.map((t) => t.split(' · ')[1]), ['The roadmap', 'The setup', 'After'], 'three steps, in order');
   assert.match(steps, /all the pain points in your business and get properly into the weeds/, 'the roadmap described as it runs');
   assert.match(steps, />What you have once it is running\.</, 'expected the after step');
-  // 5 Dec 2026: the roadmap is booked on the business site, restlessoptimist.co.
-  assert.match(steps, /class="cta-primary" href="https:\/\/restlessoptimist\.co\/book\/roadmap">Book an AI roadmap</, 'the one button books the roadmap');
+  // 5 Dec 2026: the roadmap is booked on the business site, restlessoptimism.com.
+  assert.match(steps, /class="cta-primary" href="https:\/\/restlessoptimism\.com\/book\/roadmap">Book an AI roadmap</, 'the one button books the roadmap');
   assert.strictEqual((html.match(/class="cta-primary"/g) || []).length, 1, 'one primary button on the page');
   for (const h of ['>Context<', '>Connections<', '>Capabilities<', '>Cadence<']) {
     assert.ok(html.includes(h), `expected layer heading ${h}`);
@@ -69,7 +69,7 @@ test('how-it-works: roadmap, setup, after, then the software detail', () => {
 
 test('how-it-works page links /offer, and not the retired discovery call', () => {
   const html = readHIW();
-  assert.match(html, /href="https:\/\/restlessoptimist\.co\/offer"/, 'expected the prices link, at its new address (5 Dec 2026)');
+  assert.match(html, /href="https:\/\/restlessoptimism\.com\/offer"/, 'expected the prices link, at its new address (5 Dec 2026)');
   assert.ok(!/href="[^"]*\/book\/discovery"/.test(html), 'the discovery call is off the site (3 Nov 2026)');
 });
 

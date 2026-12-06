@@ -2,7 +2,7 @@
 //
 // One deployment serves two domains (5 Dec 2026, Sam: Restless Optimist is the
 // brand of everything; Crads AI is the software only):
-//   restlessoptimist.co  the business: home, services and booking, prices,
+//   restlessoptimism.com  the business: home, services and booking, prices,
 //                        membership, writing, guides, the letter, projects,
 //                        websites, about, certificates, referrals.
 //   crads-ai.com         the software: its home page, How it works, the docs
@@ -14,7 +14,7 @@
 // llms.txt) and every test that asks "where does this page live" reads here.
 'use strict';
 
-const RO = 'https://restlessoptimist.co';
+const RO = 'https://restlessoptimism.com';
 const CRADS = 'https://crads-ai.com';
 
 // URL prefixes that belong to the software site. Everything else is the business.

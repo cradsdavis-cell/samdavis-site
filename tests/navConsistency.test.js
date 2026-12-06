@@ -1,7 +1,7 @@
 // tests/navConsistency.test.js - every served page of the software's site
 // (crads-ai.com: its home page, How it works and the docs) carries exactly one
 // nav and it is the nav lib/site.js renders (NAV_ITEMS is the only list).
-// 5 Dec 2026: the business pages moved to restlessoptimist.co with their own
+// 5 Dec 2026: the business pages moved to restlessoptimism.com with their own
 // masthead and footer, written into each page; the last test here holds those
 // to one footer menu. So NAV_ITEMS is now the software's nav: how it works, the
 // docs, the download, the code, and one button across to a roadmap. The static
@@ -36,7 +36,7 @@ function pages() {
 const allNavHrefs = () => NAV_ITEMS.flatMap((i) => [i.href, ...(i.children || []).map((c) => c.href)]);
 const FOOTER_RE = /<footer class="site-footer[^"]*"[^>]*>[\s\S]*?<\/footer>/g;
 
-const RO = 'https://restlessoptimist.co';
+const RO = 'https://restlessoptimism.com';
 
 test('NAV_ITEMS is the software nav, with one button across to a roadmap', () => {
   const hrefs = allNavHrefs();
@@ -46,7 +46,7 @@ test('NAV_ITEMS is the software nav, with one button across to a roadmap', () =>
   assert.ok(!hrefs.includes('/account/login'), 'Sign in is not in the nav');
   assert.ok(!hrefs.includes('/coaching') && !hrefs.includes('/system'), 'coaching-era hubs are not in the nav');
   // Everything that moved is linked at its new address, never through a redirect.
-  for (const h of hrefs) assert.ok(!/^\/(offer|book|membership|writing|guides|newsletter|about)\b/.test(h), `${h} moved to restlessoptimist.co`);
+  for (const h of hrefs) assert.ok(!/^\/(offer|book|membership|writing|guides|newsletter|about)\b/.test(h), `${h} moved to restlessoptimism.com`);
 });
 
 test('the footer keeps the software links here and sends the paid offer across', () => {
@@ -126,9 +126,9 @@ test('no page links the account portal from its nav or footer', () => {
   }
 });
 
-// The business pages (restlessoptimist.co) carry their own footer, written
+// The business pages (restlessoptimism.com) carry their own footer, written
 // into each page. One menu on every one of them, so no page drifts.
-test('every restlessoptimist.co page carries the one footer menu', () => {
+test('every restlessoptimism.com page carries the one footer menu', () => {
   const { siteOf } = require('../scripts/hosts.js');
   const strip = (f) => f.replace(/ aria-current="page"/g, '').replace(/\s+/g, ' ');
   const ro = servedHtml().filter((rel) => siteOf(rel) === 'ro' && !/^(account|lib)\//.test(rel));

@@ -1,7 +1,7 @@
 // scripts/build-sitemap.mjs - the sitemaps are GENERATED, never hand-edited.
 //   node scripts/build-sitemap.mjs        writes sitemap.xml and sitemap-crads-ai.xml
 //
-// One file per domain (scripts/hosts.js): sitemap.xml lists restlessoptimist.co,
+// One file per domain (scripts/hosts.js): sitemap.xml lists restlessoptimism.com,
 // sitemap-crads-ai.xml lists crads-ai.com. robots.txt names both, and vercel.json
 // sends crads-ai.com/sitemap.xml to the second file.
 //   import { expectedUrls }               what tests/sitemap.test.js pins

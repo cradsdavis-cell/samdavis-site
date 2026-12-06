@@ -1,4 +1,4 @@
-// Carried over from the live samdavis-site book/_slot-picker.js (origin/main, 4 Dec); only the email and the form note about the letter changed.
+// Carried over from the live samdavis-site book/_slot-picker.js (origin/main, 4 Dec); only the email, the form note about the letter and the pattern that finds the code note changed.
 // book/_slot-picker.js — vanilla JS slot picker for /book/<sku> pages
 // Window globals expected: SKU_SLUG (string), IS_PAID (boolean); optional EMPTY_SLOTS_HTML (string)
 (function () {
@@ -78,7 +78,7 @@
     pill.setAttribute('aria-label', `${listed}, A$${q.pay_aud} with your code`);
     pill.classList.add('price-coded');
     const note = panel.querySelector('.book-panel-head + .field-note');
-    if (note) note.textContent = note.textContent.replace(/Got a code\?.*$/, 'Your code is already in the booking form.');
+    if (note) note.textContent = note.textContent.replace(/Got a code[^?]*\?.*$/, 'Your code is already in the booking form.');
     // A$0 with the code: Checkout takes no card (payment_method_collection if_required;
     // every A$0 roadmap checkout since Sep 2026 completed with no payment), and Stripe
     // sends no receipt for nothing paid (Sam, 23 Nov 2026).

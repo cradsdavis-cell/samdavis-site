@@ -1,6 +1,6 @@
 // tests/sitemap.test.js - each domain's sitemap must equal what
 // scripts/build-sitemap.mjs would write. A page added or retired without
-// `npm run sitemap` fails here. sitemap.xml is restlessoptimist.co;
+// `npm run sitemap` fails here. sitemap.xml is restlessoptimism.com;
 // sitemap-crads-ai.xml is crads-ai.com (scripts/hosts.js).
 'use strict';
 const test = require('node:test');
@@ -56,7 +56,7 @@ test('the product pages are in the crads-ai.com sitemap', () => {
   }
 });
 
-test('the business pages are in the restlessoptimist.co sitemap', () => {
+test('the business pages are in the restlessoptimism.com sitemap', () => {
   const have = new Set(locs('ro'));
   for (const u of ['/', '/offer', '/book/roadmap', '/projects', '/websites', '/about', '/writing', '/guides', '/newsletter', '/membership']) {
     assert.ok(have.has(`${RO}${u}`), `expected ${u} in sitemap.xml`);

@@ -66,7 +66,11 @@ test('the v5 prices are the only prices on the offer and book pages', () => {
       // 4 Dec 2026 (Sam approved the Restless Optimist home copy, "Yes, opening A"):
       // it shows the first step and the one after it, A$250 and A$700, and sends
       // the rest to Prices ("What those cost").
-      assert.deepStrictEqual([...prices].sort(), ['A$250', 'A$700'], `${rel}: the roadmap and the guided setup, nothing else`);
+      // 5 Dec 2026 (design loop round 3, Sam: "Yes, apply it"): the first door's second line,
+      // "Then a Guided Setup · A$700", became "After the report: stop there, set it up with us,
+      // or have us build it." So the home page now shows the roadmap's price alone, and the
+      // setups' prices are one click away on Prices.
+      assert.deepStrictEqual([...prices].sort(), ['A$250'], `${rel}: the roadmap's price, nothing else`);
       assert.match(src, /href="\/offer">What those cost/, `${rel}: links the full prices`);
     } else {
       assert.ok(prices.has('A$250') && prices.has('A$700') && prices.has('A$350') && prices.has('A$99'), `${rel}: the roadmap, the two v5 prices and membership expected`);

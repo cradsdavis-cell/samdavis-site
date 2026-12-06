@@ -16,6 +16,8 @@
 .book-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr);gap:clamp(40px,6vw,96px);align-items:start;padding:clamp(56px,9vh,104px) 0 0}
 .book-intro h1{font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;letter-spacing:-.02em;font-size:clamp(40px,4.4vw,64px);line-height:1.04;margin:0 0 20px;max-width:14em;text-wrap:balance}
 .book-lede{font-size:clamp(19px,1.5vw,22px);line-height:1.5;color:var(--soft);max-width:30em;margin:0 0 26px;text-wrap:pretty}
+.book-lede:has(+.book-proof){margin-bottom:14px}
+.book-proof{font-size:16px;line-height:1.5;font-weight:500;color:var(--ink);max-width:34em;margin:0 0 26px;padding-left:14px;border-left:2px solid var(--amb)}
 .book-facts{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}
 .book-facts li{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
 .book-facts li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;border:1.5px solid var(--amb)}
@@ -123,7 +125,7 @@
 <section class="wrap" id="top" aria-labelledby="bk-h">
   <header class="mast">
     <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></a>
-    <nav aria-label="Site"><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/about">About</a></nav>
+    <nav aria-label="Site"><a class="s" href="/offer"><span class="for">If you run a business</span><span class="to">The AI roadmap</span></a><a class="s" href="/projects"><span class="for">If you have a project</span><span class="to">Projects</span></a><a class="s" href="/writing"><span class="for">If you are curious</span><span class="to">Writing</span></a><a class="about" href="/about">About</a></nav>
   </header>
   <div class="book-container book-layout">
     <div class="book-intro">
@@ -150,7 +152,7 @@
       </ol>
       <div class="book-more">
         <h2>Support and what to bring</h2>
-        <p>From session 1 your <a href="/membership">first month of membership</a> is included: answers on Slack about your own setup within a working day, and the weekly group drop-in call. After that, stay on at A$99 a month, or leave it there; the assistant stays yours either way. Not included: the server bill, paid to your hosting provider, and your Claude subscription. Sessions are not recorded.</p>
+        <p>From session 1 your <a href="/membership">first month of membership</a> is included: answers on Slack about your own setup within a working day, and the Thursday hour (a weekly group call on video). After that, stay on at A$99 a month, or leave it there; the assistant stays yours either way. Not included: the server bill, paid to your hosting provider, and your Claude subscription. Sessions are not recorded.</p>
         <p>Not included: connecting your email, calendar or other tools, skills, or the morning brief. That&rsquo;s the <a href="/book/guided-setup">guided setup</a>.</p>
         <p>Bring: a laptop, a Claude subscription, a GitHub account, and a hosting account for a small server (or twenty minutes to make one).</p>
       </div>
@@ -166,7 +168,7 @@
         <p>Or write to <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a> directly.</p>
       </div>
       <div id="slot-picker" hidden></div>
-      <div class="book-policy">Pay once for your seat in both sessions. After payment you get a calendar invite for session 1, a receipt, a sign-in to book the follow-up, and a Slack invite before session 1. 24h cancellation policy: see the <a href="https://crads-ai.com/docs/terms#10-paid-sessions-cancelling-and-refunds">terms of service</a>.</div>
+      <div class="book-policy">Pay once for your seat in both sessions. After payment you get a calendar invite for session 1, a receipt, a sign-in to book the follow-up, and a Slack invite before session 1. With 24 hours&rsquo; notice you can move a booking to a new time, as often as you need. No refunds for cancelling: see the <a href="https://crads-ai.com/docs/terms#10-paid-sessions-cancelling-and-refunds">terms of service</a>.</div>
     </aside>
   </div>
 </section>
@@ -175,6 +177,7 @@
     <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
       <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer>

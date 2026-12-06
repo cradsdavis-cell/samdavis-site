@@ -1,6 +1,6 @@
 // tests/roPages.test.js - the pages that come from a script (essays, guides, the
 // Thursday letter, certificates) are published in two steps since the move to
-// restlessoptimist.co (5 Dec 2026): the page's own script writes it to _src/,
+// restlessoptimism.com (5 Dec 2026): the page's own script writes it to _src/,
 // then scripts/ro/build.py carries the words into the Restless Optimist shell
 // at the served address (_src/README.md). These tests hold the two together.
 'use strict';

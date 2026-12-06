@@ -13,7 +13,7 @@ const { ROOT } = require('./served.js');
 const { resolve } = require('./route.js');
 
 const PORT = Number(process.argv[2]) || 4600;
-const HOSTS = { 'restlessoptimist.localhost': 'restlessoptimist.co', 'crads-ai.localhost': 'crads-ai.com' };
+const HOSTS = { 'restlessoptimist.localhost': 'restlessoptimism.com', 'crads-ai.localhost': 'crads-ai.com' };
 const LOCAL = Object.fromEntries(Object.entries(HOSTS).map(([local, real]) => [real, local]));
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript',
   json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp',

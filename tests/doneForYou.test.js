@@ -92,5 +92,5 @@ test('done for you: the booking page, the offer card, the roadmap page and the n
   // (crads-ai.com); its "Have it set up" footer group sends people across to
   // the business site, Done for you included.
   const { footerHTML } = require('../lib/site');
-  assert.match(footerHTML(), /href="https:\/\/restlessoptimist\.co\/book\/done-for-you">Done for you</);
+  assert.match(footerHTML(), /href="https:\/\/restlessoptimism\.com\/book\/done-for-you">Done for you</);
 });

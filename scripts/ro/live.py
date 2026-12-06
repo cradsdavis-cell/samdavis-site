@@ -2,14 +2,14 @@
 
 The Restless Optimist shells in this folder write a page the way the build folder did:
 links relative to the page ("../../ro.css"), sections with a trailing slash. The site
-serves clean, root-absolute addresses from two domains, restlessoptimist.co (the business)
+serves clean, root-absolute addresses from two domains, restlessoptimism.com (the business)
 and crads-ai.com (the software's docs, How it works and the download). live() makes that
 change and nothing else:
   - every link and file reference becomes root-absolute (/about, /assets/x.jpg);
   - page links are clean: no index.html, no .html, no trailing slash;
   - links to the software's pages point at https://crads-ai.com;
   - every address written out in full as https://crads-ai.com/... (canonical, og:url,
-    og:image, the JSON-LD blocks) moves to https://restlessoptimist.co, except the
+    og:image, the JSON-LD blocks) moves to https://restlessoptimism.com, except the
     software's pages; email addresses are left alone;
   - a page with no canonical link gets one, unless it is marked noindex;
   - every page loads /lib/analytics.js.
@@ -18,7 +18,7 @@ hand-built pages at the port (5 Dec 2026); keep the two in step while that folde
 """
 import posixpath, re
 
-RO = 'https://restlessoptimist.co'
+RO = 'https://restlessoptimism.com'
 CRADS = 'https://crads-ai.com'
 PRODUCT = ('/docs', '/how-it-works', '/download')  # stay on crads-ai.com
 ANALYTICS = '<script defer src="/lib/analytics.js"></script>\n'
@@ -111,6 +111,8 @@ def live(html, page):
     page_dir = posixpath.dirname(page)
     html = ATTR.sub(lambda m: f'{m.group(1)}="{fix(m.group(2), page_dir)}"', html)
     html = FULL.sub(lambda m: fix(m.group(0), page_dir), html)
+    # a link whose own text is crads-ai.com goes to the software site, as it says
+    html = re.sub(r'(<a href=")' + re.escape(RO) + r'/?("[^>]*>crads-ai\.com</a>)', lambda m: m.group(1) + CRADS + m.group(2), html)
     noindex = re.search(r'<meta\s+name="robots"\s+content="[^"]*noindex', html)
     if not noindex and 'rel="canonical"' not in html:
         title = re.search(r'</title>', html)

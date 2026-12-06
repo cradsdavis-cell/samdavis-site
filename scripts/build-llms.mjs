@@ -18,7 +18,7 @@ import { expectedUrls } from './build-sitemap.mjs';
 const require = createRequire(import.meta.url);
 const { ROOT } = require('./served.js');
 // One file, served on both domains, that lists both (scripts/hosts.js): the software's
-// pages on crads-ai.com, then the business's on restlessoptimist.co.
+// pages on crads-ai.com, then the business's on restlessoptimism.com.
 const { RO, CRADS, HOME } = require('./hosts.js');
 const HOST = CRADS;
 const ORIGIN = { crads: CRADS, ro: RO };

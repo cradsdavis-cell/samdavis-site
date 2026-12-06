@@ -1,6 +1,6 @@
 # _src: pages as their own scripts write them
 
-Never served (`_src/` is in `.vercelignore`). Since the move to restlessoptimist.co
+Never served (`_src/` is in `.vercelignore`). Since the move to restlessoptimism.com
 (5 Dec 2026) a page that comes from a script is published in two steps:
 
 1. Its own script writes it here, as it always has, in the pre-rebrand markup:

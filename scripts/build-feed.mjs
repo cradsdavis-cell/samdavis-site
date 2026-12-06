@@ -22,7 +22,7 @@ export const LANE_NS = 'https://crads-ai.com/ns/writing';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WRITING = path.join(ROOT, 'writing');
-// The essays live on restlessoptimist.co since 5 Dec 2026 (scripts/hosts.js). The old
+// The essays live on restlessoptimism.com since 5 Dec 2026 (scripts/hosts.js). The old
 // feed address on crads-ai.com redirects here, so readers keep their subscription.
 const { RO: HOST, CRADS } = createRequire(import.meta.url)('./hosts.js');
 // An essay published before the move keeps the guid it was first announced with,

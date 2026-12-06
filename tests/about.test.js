@@ -41,7 +41,7 @@ test('about page has the canonical head', () => {
   const html = readAbout();
   assert.ok(html.includes('<title>About Dr Sam Davis · Restless Optimist</title>'),
     'expected canonical title');
-  assert.ok(html.includes('<link rel="canonical" href="https://restlessoptimist.co/about">'),
+  assert.ok(html.includes('<link rel="canonical" href="https://restlessoptimism.com/about">'),
     'expected the canonical link on the new domain');
   assert.ok(html.includes('href="/ro.css"'), 'expected shared CSS link');
   assert.ok(html.includes('src="/ro.js"'), 'expected shared JS link');
@@ -67,7 +67,8 @@ test('about page renders the canonical nav with About marked current', () => {
     'expected About link marked current');
   assert.strictEqual((mast[0].match(/aria-current="page"/g) || []).length, 1,
     'only About is marked current');
-  for (const href of ['/', '/projects', '/websites', '/writing', '/about']) {
+  // the bar is the three streams and About since 6 Dec 2026; Websites is reached from the footer
+  for (const href of ['/', '/offer', '/projects', '/writing', '/about']) {
     assert.ok(mast[0].includes(`href="${href}"`), `expected nav link to ${href}`);
   }
 });
@@ -280,7 +281,7 @@ test('builds lists shipped work as rows and concepts as one line', () => {
     assert.ok(!/\b(\d+|five|six|seven|eight|nine|ten) (AI )?(builds|systems)\b|7 in 12 months|in 12 months/i.test(h),
       `${name}: no headline build count`);
   }
-  const at = projects.indexOf('Things our founder has built');
+  const at = projects.indexOf('id="built"'); // headed "Things we've built" since 6 Dec 2026
   assert.ok(at > -1, 'expected the builds list on /projects');
   const built = projects.slice(at, projects.indexOf('</section>', at));
   for (const b of ['Crads-AI', 'Derwen']) {
@@ -289,4 +290,42 @@ test('builds lists shipped work as rows and concepts as one line', () => {
   for (const concept of ['TrailMate', 'The Calm and the Storm', 'Waste2Wattage', 'Sasha', 'Owls Eat Rats', 'Wildlife Monitoring']) {
     assert.ok(!built.includes(concept), `${concept} was specced, never built: not a row`);
   }
+});
+
+// 2026-12-05 (design loop, round 3): a test visitor tapped the link that reads
+// "crads-ai.com" and landed on this site's own home page. The publishing step
+// sends a bare crads-ai.com address to the business home; a link that names the
+// software site in its own text has to go there.
+test('a link that reads crads-ai.com goes to crads-ai.com', () => {
+  const pages = ['about/index.html', 'newsletter/index.html', 'home/index.html', 'offer/index.html'];
+  for (const p of pages) {
+    const html = fs.readFileSync(path.join(ROOT, p), 'utf8');
+    for (const m of html.matchAll(/<a href="([^"]*)"[^>]*>crads-ai\.com<\/a>/g)) {
+      assert.match(m[1], /^https:\/\/crads-ai\.com\/?$/, `${p}: "crads-ai.com" links to ${m[1]}`);
+    }
+  }
+  assert.match(readAbout(), /<a href="https:\/\/crads-ai\.com">crads-ai\.com<\/a>/, 'the About page names the software site and links to it');
+});
+
+// 6 Dec 2026 (Sam: "Crads-AI"): the software's name carries its hyphen on this
+// site, in the rename note too. The Certificates page still says what issued
+// certificates say ("Crads AI"), so it is not checked here.
+test('the software is spelt Crads-AI on the hand-built pages', () => {
+  for (const rel of ['home/index.html', 'offer/index.html', 'about/index.html', 'projects/index.html', 'membership/index.html', 'ro-renamed.js']) {
+    const src = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
+    assert.ok(!/Crads AI\b/.test(src), `${rel}: "Crads-AI", with the hyphen`);
+  }
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'about/index.html'), 'utf8'), /We used to be called Crads-AI\./);
+});
+
+// 6 Dec 2026 (Sam: "B, off Projects"): the home hero is the talk photo with
+// its slide replaced, so the untouched photo is not shown on Projects or as
+// the Writing thumbnail. The essay it belongs to keeps it, as written.
+test('the untouched talk photo is not on Projects or the Writing list', () => {
+  const projects = fs.readFileSync(path.join(__dirname, '..', 'projects/index.html'), 'utf8');
+  const writing = fs.readFileSync(path.join(__dirname, '..', 'writing/index.html'), 'utf8');
+  assert.ok(!/xylo-dare-talk/.test(projects), 'Projects: "Who you\'d work with" is text only');
+  assert.ok(!/what-comes-after-agents-480\.jpg/.test(writing), 'Writing: the row uses the lectern crop');
+  assert.match(writing, /what-comes-after-agents-lectern-480\.jpg/);
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets/writing/what-comes-after-agents-lectern-480.jpg')));
 });

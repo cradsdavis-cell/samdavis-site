@@ -86,7 +86,7 @@ test('same-page fragment targets exist', () => {
 const isHostRedirect = (r) => (r.has || []).some((h) => h.type === 'host');
 
 test('www goes to the bare domain, home page included, on both domains', () => {
-  for (const [www, bare] of [['www.crads-ai.com', CRADS], ['www.restlessoptimist.co', RO]]) {
+  for (const [www, bare] of [['www.crads-ai.com', CRADS], ['www.restlessoptimism.com', RO]]) {
     const has = [{ type: 'host', value: www }];
     const mine = (cfg.redirects || []).filter((r) => (r.has || []).some((h) => h.value === www));
     assert.deepStrictEqual(mine, [
@@ -102,7 +102,7 @@ test('a redirect between the two domains keeps the path, and every prefix rule h
   const sources = new Set(cross.map((r) => `${r.has[0].value} ${r.source}`));
   for (const r of cross) {
     const host = r.has[0].value;
-    assert.ok(['crads-ai.com', 'restlessoptimist.co'].includes(host), `unexpected host ${host}`);
+    assert.ok(['crads-ai.com', 'restlessoptimism.com'].includes(host), `unexpected host ${host}`);
     const other = host === 'crads-ai.com' ? RO : CRADS;
     if (r.source === '/sitemap.xml') continue; // crads-ai.com's own sitemap, same host
     // The two home pages' file names: on either domain they go to the right
@@ -126,7 +126,7 @@ test('a redirect between the two domains keeps the path, and every prefix rule h
 test('redirects land on real pages and never chain', () => {
   for (const r of (cfg.redirects || [])) {
     if (/:/.test(r.source)) continue; // prefix rules: tests/hosts.test.js walks every page through them
-    const hosts = isHostRedirect(r) ? [r.has[0].value] : ['crads-ai.com', 'restlessoptimist.co'];
+    const hosts = isHostRedirect(r) ? [r.has[0].value] : ['crads-ai.com', 'restlessoptimism.com'];
     for (const host of hosts) {
       const end = land(`https://${host}${r.source}`, cfg);
       assert.ok(!end.notFound, `${host}${r.source} -> ${end.url} does not resolve`);

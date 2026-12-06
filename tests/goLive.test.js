@@ -2,7 +2,7 @@
 // Optimist pages go public (the move of 5 Dec 2026). Each is a `todo`: it shows
 // in the test output as not yet done without failing the run, and starts
 // passing on its own once the work lands. Clear every one before
-// restlessoptimist.co is switched on, then delete the `todo` flags.
+// restlessoptimism.com is switched on, then delete the `todo` flags.
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
@@ -25,7 +25,7 @@ test('no served page carries an unfilled placeholder', () => {
 
 // Emails and sign-in links are built from BASE_URL; the booking emails in
 // lib/email.js also name crads-ai.com pages that have moved.
-test('the emails the site sends link the new addresses', { todo: 'point lib/email.js at restlessoptimist.co for the pages that moved' }, () => {
+test('the emails the site sends link the new addresses', { todo: 'point lib/email.js at restlessoptimism.com for the pages that moved' }, () => {
   const src = read('lib/email.js');
   const moved = src.match(/https:\/\/crads-ai\.com\/(book|guides|offer|membership|writing|newsletter)\b[^'"`\s]*/g) || [];
   assert.deepStrictEqual(moved, []);

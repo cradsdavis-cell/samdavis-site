@@ -36,8 +36,8 @@ test('every page asked for on the other domain lands on its own, in one hop', ()
   }
 });
 
-test('"/" is the business on restlessoptimist.co and the software on crads-ai.com', () => {
-  assert.deepStrictEqual(resolve('restlessoptimist.co', '/'), { rewrite: '/' + HOME.ro });
+test('"/" is the business on restlessoptimism.com and the software on crads-ai.com', () => {
+  assert.deepStrictEqual(resolve('restlessoptimism.com', '/'), { rewrite: '/' + HOME.ro });
   assert.deepStrictEqual(resolve('crads-ai.com', '/'), { rewrite: '/' + HOME.crads });
   // a preview deployment, or the vercel.app address, has neither host: it shows the business
   assert.deepStrictEqual(resolve('crads-ai.vercel.app', '/'), { rewrite: '/' + HOME.ro });
@@ -54,7 +54,7 @@ test('"/" is the business on restlessoptimist.co and the software on crads-ai.co
 });
 
 test('www goes to the bare domain on both', () => {
-  assert.strictEqual(land('https://www.restlessoptimist.co/offer').url, RO + '/offer');
+  assert.strictEqual(land('https://www.restlessoptimism.com/offer').url, RO + '/offer');
   assert.strictEqual(land('https://www.crads-ai.com/docs/faq').url, CRADS + '/docs/faq');
 });
 
@@ -80,19 +80,19 @@ test('old crads-ai.com links still arrive: sent emails, PDFs, certificates, part
   }
   // a partner code keeps its slug and is read on the domain that takes the booking
   assert.deepStrictEqual(resolve('crads-ai.com', '/r/somecode'), { redirect: RO + '/r/somecode', permanent: true });
-  assert.deepStrictEqual(resolve('restlessoptimist.co', '/r/somecode'), { rewrite: '/api/r?slug=somecode' });
+  assert.deepStrictEqual(resolve('restlessoptimism.com', '/r/somecode'), { rewrite: '/api/r?slug=somecode' });
 });
 
 test('the account portal and the download page answer where they always did', () => {
   assert.deepStrictEqual(resolve('crads-ai.com', '/account/login'), { file: 'account/login.html' });
-  assert.deepStrictEqual(resolve('restlessoptimist.co', '/account/login'), { file: 'account/login.html' });
-  assert.deepStrictEqual(resolve('restlessoptimist.co', '/account'), { rewrite: '/api/account' });
+  assert.deepStrictEqual(resolve('restlessoptimism.com', '/account/login'), { file: 'account/login.html' });
+  assert.deepStrictEqual(resolve('restlessoptimism.com', '/account'), { rewrite: '/api/account' });
   assert.deepStrictEqual(resolve('crads-ai.com', '/download'), { rewrite: '/api/download' });
   assert.strictEqual(land(RO + '/download').url, CRADS + '/download');
 });
 
 test('each domain has its own sitemap', () => {
-  assert.deepStrictEqual(resolve('restlessoptimist.co', '/sitemap.xml'), { file: 'sitemap.xml' });
+  assert.deepStrictEqual(resolve('restlessoptimism.com', '/sitemap.xml'), { file: 'sitemap.xml' });
   assert.deepStrictEqual(resolve('crads-ai.com', '/sitemap.xml'),
     { redirect: CRADS + '/sitemap-crads-ai.xml', permanent: true });
 });
