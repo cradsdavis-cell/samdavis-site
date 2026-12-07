@@ -300,11 +300,11 @@
     {
       "source": "/",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "/crads-ai/index.html"
+      "destination": "/crads-ai"
     },
     {
       "source": "/",
-      "destination": "/home/index.html"
+      "destination": "/home"
     },
     {
       "source": "/account/login",

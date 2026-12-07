@@ -8,7 +8,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
 const { ROOT, servedHtml, urlOf } = require('../scripts/served.js');
-const { RO, CRADS, HOME, siteOf, originOf } = require('../scripts/hosts.js');
+const { RO, CRADS, HOME, homeUrl, siteOf, originOf } = require('../scripts/hosts.js');
 const { resolve, land } = require('../scripts/route.js');
 
 const host = (origin) => new URL(origin).host;
@@ -20,7 +20,7 @@ test('every page is served on its own domain without a redirect', () => {
   for (const rel of pages) {
     const origin = originOf(siteOf(rel));
     const res = resolve(host(origin), urlOf(rel));
-    const want = rel === HOME.ro || rel === HOME.crads ? { rewrite: '/' + rel } : { file: rel };
+    const want = rel === HOME.ro || rel === HOME.crads ? { rewrite: homeUrl(rel) } : { file: rel };
     assert.deepStrictEqual(res, want, `${origin}${urlOf(rel)}`);
   }
 });
@@ -37,10 +37,10 @@ test('every page asked for on the other domain lands on its own, in one hop', ()
 });
 
 test('"/" is the business on restlessoptimism.com and the software on crads-ai.com', () => {
-  assert.deepStrictEqual(resolve('restlessoptimism.com', '/'), { rewrite: '/' + HOME.ro });
-  assert.deepStrictEqual(resolve('crads-ai.com', '/'), { rewrite: '/' + HOME.crads });
+  assert.deepStrictEqual(resolve('restlessoptimism.com', '/'), { rewrite: homeUrl(HOME.ro) });
+  assert.deepStrictEqual(resolve('crads-ai.com', '/'), { rewrite: homeUrl(HOME.crads) });
   // a preview deployment, or the vercel.app address, has neither host: it shows the business
-  assert.deepStrictEqual(resolve('crads-ai.vercel.app', '/'), { rewrite: '/' + HOME.ro });
+  assert.deepStrictEqual(resolve('crads-ai.vercel.app', '/'), { rewrite: homeUrl(HOME.ro) });
   for (const rel of [HOME.ro, HOME.crads]) assert.ok(fs.existsSync(path.join(ROOT, rel)), `${rel} is missing`);
   // the folders the two home pages sit in are never addresses of their own
   assert.strictEqual(land(RO + '/home').url, RO + '/');

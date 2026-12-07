@@ -24,6 +24,10 @@ const PRODUCT = ['/docs', '/how-it-works', '/download'];
 // root as index.html (Vercel serves a file before it looks at rewrites). Each
 // lives in its own folder and vercel.json rewrites "/" to it by host.
 const HOME = { ro: 'home/index.html', crads: 'crads-ai/index.html' };
+// The address vercel.json rewrites "/" to. With cleanUrls on, Vercel routes a page by
+// its clean address, so the destination is /home, never /home/index.html: the file
+// path as a destination answered 404 in production (7 Dec 2026).
+const homeUrl = (rel) => '/' + rel.replace(/\/index\.html$/, '');
 
 function isProductUrl(url) {
   return PRODUCT.some((p) => url === p || url.startsWith(p + '/'));
@@ -39,4 +43,4 @@ function siteOf(rel) {
 
 const originOf = (site) => (site === 'crads' ? CRADS : RO);
 
-module.exports = { RO, CRADS, PRODUCT, HOME, isProductUrl, siteOf, originOf };
+module.exports = { RO, CRADS, PRODUCT, HOME, homeUrl, isProductUrl, siteOf, originOf };
