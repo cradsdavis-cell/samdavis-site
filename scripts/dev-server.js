@@ -48,7 +48,8 @@ http.createServer((req, res) => {
   if (r.rewrite) {
     const dest = r.rewrite.split('?')[0];
     if (dest.startsWith('/api/')) { res.writeHead(501, { 'Content-Type': 'text/plain' }); return res.end('a function answers this address on the live site'); }
-    return send(res, dest.replace(/^\//, ''));
+    const rel = dest.replace(/^\//, '');
+    return send(res, path.extname(rel) ? rel : rel + '/index.html'); // a clean address names a folder's page
   }
   send(res, '404.html', 404);
 }).listen(PORT, () => console.log(`http://restlessoptimist.localhost:${PORT}  http://crads-ai.localhost:${PORT}`));
