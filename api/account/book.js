@@ -120,8 +120,8 @@ function parseJsonBody(req) {
 function renderBookPage({ balance, sku, nextSession }) {
   if (!balance.bookable || !sku) {
     const msg = balance.hasBlock
-      ? `You've used all the sessions you paid for. After your 30 days of Slack support it's yours, and you're welcome to invite Sam back into the chat whenever you like, at A$300 an hour: <a href="mailto:cradsdavis@gmail.com">email Sam</a>.`
-      : `You don't have a session to book right now. <a href="/offer">See setup and support</a> or <a href="mailto:cradsdavis@gmail.com">email Sam</a>.`;
+      ? `You've used all the sessions you paid for. After your 30 days of Slack support it's yours, and you're welcome to invite Sam back into the chat whenever you like, at A$300 an hour: <a href="mailto:sam@crads-ai.com">email Sam</a>.`
+      : `You don't have a session to book right now. <a href="/offer">See setup and support</a> or <a href="mailto:sam@crads-ai.com">email Sam</a>.`;
     return `
       <h1 class="serif">Book a session</h1>
       <section class="panel"><div class="panel-content">${msg}</div></section>`;
@@ -177,10 +177,10 @@ function renderBookPage({ balance, sku, nextSession }) {
         fetch('/api/cal/availability?sku='+encodeURIComponent(SKU)+'&session='+encodeURIComponent(SESSION)+'&startDate='+encodeURIComponent(start)+'&endDate='+encodeURIComponent(end))
           .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
           .then(function(d){render(norm(d.slots!==undefined?d.slots:d));})
-          .catch(function(e){root.innerHTML='<div class="slot-error">Could not load times: '+e.message+'. Refresh, or email cradsdavis@gmail.com.</div>';});
+          .catch(function(e){root.innerHTML='<div class="slot-error">Could not load times: '+e.message+'. Refresh, or email sam@crads-ai.com.</div>';});
       }
       function render(slots){
-        if(!slots.length){root.innerHTML='<div class="slot-error">No availability in the next 3 weeks. Email cradsdavis@gmail.com and Sam will sort a time.</div>';return;}
+        if(!slots.length){root.innerHTML='<div class="slot-error">No availability in the next 3 weeks. Email sam@crads-ai.com and Sam will sort a time.</div>';return;}
         var byDay={};slots.forEach(function(s){var k=dayKey(s.time);(byDay[k]=byDay[k]||[]).push(s.time);});
         var html=zoneNote();Object.keys(byDay).sort().forEach(function(day){
           html+='<div class="slot-day"><div class="slot-day-label">'+fmtDay(day+'T12:00:00')+'</div><div class="slot-grid">';
@@ -201,7 +201,7 @@ function renderBookPage({ balance, sku, nextSession }) {
           fetch('/api/account/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({slot_iso:iso,time_zone:tz()})})
             .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j};});})
             .then(function(res){if(!res.ok)throw new Error(res.j.error==='too_soon'?'that is too close to your first session; pick a later slot':(res.j.message||res.j.error||'failed'));window.location.href='/account/sessions?booked=1';})
-            .catch(function(err){er.textContent='Could not book: '+err.message+'. Pick another time or email cradsdavis@gmail.com.';er.style.display='block';sb.disabled=false;sb.textContent='Book this session →';});
+            .catch(function(err){er.textContent='Could not book: '+err.message+'. Pick another time or email sam@crads-ai.com.';er.style.display='block';sb.disabled=false;sb.textContent='Book this session →';});
         });
       }
       load();

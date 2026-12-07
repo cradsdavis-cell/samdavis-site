@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
+<link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Dr Sam Davis · Crads-AI</title>
+<meta name="description" content="Dr Sam Davis sets up AI assistants for small-business owners. PhD (University of Sydney), European Space Agency, Alan Turing Institute, three years teaching engineering. Crads-AI is free and open source.">
+<link rel="stylesheet" href="/lib/site.css">
+<script defer src="/lib/site.js"></script>
+<script defer src="/lib/testimonialsRender.js"></script>
+<style>
+  .about-photo {
+    display: block;
+    width: 128px;
+    height: auto;
+    border-radius: var(--r-md);
+    margin-bottom: var(--space-3);
+  }
+  .about-intro .about-cta-inline { margin-top: var(--space-3); }
+  .about-glance .sb-item .where,
+  .about-glance .sb-item .detail { display: block; }
+  .about-glance .sb-item { margin-bottom: 10px; }
+  .about-main .testimonials-strip { margin: var(--space-4) 0; padding: 0; }
+
+  .about-main .testimonials-strip h2 { font-size: var(--fs-3); margin-bottom: var(--space-3); }
+  .about-main .testimonial-card { padding: var(--space-3) var(--space-3) var(--space-2); gap: var(--space-2); }
+  .about-main .testimonial-card::before { font-size: var(--fs-1); }
+  .about-main .testimonial-card blockquote { font-size: var(--fs-small); line-height: 1.5; padding-top: 10px; }
+  .about-main .testimonial-card .attribution { padding-top: var(--space-1); }
+  .about-proof { margin: 0 0 var(--space-4); }
+  .about-proof p,
+  .about-check p,
+  .about-outside p {
+    font-size: var(--fs-small);
+    color: var(--ink-soft);
+    margin: 0 0 var(--space-2);
+    max-width: 62ch;
+  }
+  .about-proof p strong,
+  .about-outside p strong { color: var(--ink-deep); }
+  .about-check { margin: 0 0 var(--space-4); }
+  .about-outside { margin-top: var(--space-3); }
+  .about-framing {
+    margin-top: var(--space-4);
+    font-family: var(--sans);
+    font-size: var(--fs-small);
+    color: var(--ink-faint);
+  }
+</style>
+<!-- SEO: canonical + social cards -->
+<link rel="canonical" href="https://crads-ai.com/about">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crads-AI">
+<meta property="og:url" content="https://crads-ai.com/about">
+<meta property="og:title" content="About Dr Sam Davis · Crads-AI">
+<meta property="og:description" content="Dr Sam Davis sets up AI assistants for small-business owners. PhD (University of Sydney), European Space Agency, Alan Turing Institute, three years teaching engineering. Crads-AI is free and open source.">
+<meta property="og:image" content="https://crads-ai.com/lib/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Dr Sam Davis · Crads-AI">
+<meta name="twitter:description" content="Dr Sam Davis sets up AI assistants for small-business owners. PhD (University of Sydney), European Space Agency, Alan Turing Institute, three years teaching engineering. Crads-AI is free and open source.">
+<meta name="twitter:image" content="https://crads-ai.com/lib/img/og-card.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://crads-ai.com/#sam-davis",
+  "name": "Samuel Caradog Davis",
+  "honorificPrefix": "Dr",
+  "alternateName": ["Sam Davis", "Dr Sam Davis", "Crads"],
+  "url": "https://crads-ai.com",
+  "image": "https://crads-ai.com/lib/img/sam-photo.jpg",
+  "jobTitle": "AI systems builder, data scientist & coach",
+  "homeLocation": { "@type": "Place", "name": "Coogee, Sydney, NSW, Australia" },
+  "alumniOf": [
+    { "@type": "CollegeOrUniversity", "name": "University of Manchester" },
+    { "@type": "CollegeOrUniversity", "name": "University of Sydney" }
+  ],
+  "knowsAbout": ["Applied AI", "Claude Code", "AI agents", "Bayesian statistics", "Environmental data science", "AI coaching"],
+  "sameAs": [
+    "https://www.linkedin.com/in/samuel-davis4",
+    "https://github.com/cradsdavis-cell"
+  ]
+}
+</script>
+</head>
+<body>
+
+<nav class="site-nav-bar" aria-label="Primary">
+  <a href="/" class="brand" aria-label="crads-ai home">
+    <img src="/lib/img/sam-illustration-sm.png" alt="">
+    <span class="wordmark">crads-<span class="accent">ai</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
+    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+  </button>
+  <div class="nav-links" id="site-nav-links">
+    <a href="/how-it-works" class="nav-simple">How it works</a>
+    <div class="nav-group" data-open="false">
+      <a href="/offer" class="nav-trigger">Work with me</a>
+      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work with me pages">▾</button>
+      <div class="nav-menu">
+        <a href="/book/roadmap">The AI roadmap</a>
+        <a href="/offer">Pricing</a>
+        <a href="/book/done-for-you">Done for you</a>
+        <a href="/membership">Membership</a>
+      </div>
+    </div>
+    <div class="nav-group" data-open="false">
+      <a href="/guides" class="nav-trigger">Read</a>
+      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Read pages">▾</button>
+      <div class="nav-menu">
+        <a href="/guides">Guides</a>
+        <a href="/writing">Writing</a>
+        <a href="/newsletter">Restless Optimist</a>
+        <a href="/docs">Docs</a>
+      </div>
+    </div>
+    <a href="/about" class="nav-simple current">About</a>
+    <a href="/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
+  </div>
+</nav>
+
+<main class="about-page wrap">
+  <div class="about-grid">
+
+    <aside class="about-sidebar">
+      <img class="about-photo" src="/lib/img/sam-photo.jpg" alt="Sam Davis on stage, laughing, mic in hand">
+      <h1>Dr Sam Davis</h1>
+      <div class="role">Samuel Caradog Davis · Sydney, from Eryri</div>
+
+      <h2>At a glance</h2>
+      <div class="about-glance">
+        <div class="sb-item"><span class="where">PhD · University of Sydney</span><span class="detail">Environmental data science (Bayesian statistics), awarded 2026</span></div>
+        <div class="sb-item"><span class="where">First Class MPhys · Manchester</span><span class="detail">Maths and Physics, 4th in the year</span></div>
+        <div class="sb-item"><span class="where">European Space Agency</span><span class="detail">Satellite propellant budget, at 22</span></div>
+        <div class="sb-item"><span class="where">Alan Turing Institute</span><span class="detail">Facilitated a ten-person data sprint</span></div>
+        <div class="sb-item"><span class="where">University of Sydney</span><span class="detail">Three years teaching engineering</span></div>
+        <div class="sb-item"><span class="where">Seven paying clients</span><span class="detail">Setting up AI assistants since early 2026</span></div>
+        <div class="sb-item"><span class="where">Crads-AI</span><span class="detail">Built it; <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">open source on GitHub</a></span></div>
+      </div>
+    </aside>
+
+    <div class="about-main">
+      <section class="about-intro">
+        <h2>Hi, I'm Sam.</h2>
+        <p>I set up AI assistants for people who run small businesses and would rather not become technical to get one. The assistant learns how you work: it drafts in your voice, keeps track of your clients and tells you what's slipping before it drops. The people I've set it up for say it has given them hours of their week back.</p>
+        <p>I trained as a scientist first. A first-class degree in maths and physics at Manchester. A summer at the European Space Agency at 22. A PhD in environmental data science (Bayesian statistics) at the University of Sydney. Somewhere along the way I noticed I kept ending up in the same job, which was taking something technical and making it work for the people in the room.</p>
+        <p>I'm Welsh (Caradog is my middle name), I grew up in Eryri, and Sydney has been home since 2022.</p>
+      </section>
+
+      <section class="testimonials-strip" data-testimonials data-heading="What changed for them, in their words" hidden></section>
+
+      <h2>Every job I've had has been the same job</h2>
+      <section class="about-proof">
+        <p><strong>European Space Agency, 2019.</strong> At 22 I was handed the propellant budget for an Earth-observation satellite. I built a probability-based alternative to the worst-case method the team used, and they asked me to write it up as a paper.</p>
+        <p><strong>Alan Turing Institute, 2022.</strong> Five days with ten data scientists and a problem from Cefas, the UK government's fisheries science agency. I facilitated; by Friday we had a working pipeline and presented it to their marine team.</p>
+        <p><strong>University of Sydney, 2023 to 2025.</strong> Three years teaching second-year engineering mechanics. The course coordinator asked me to write the full exam.</p>
+        <p><strong>Small businesses, 2025 to now.</strong> Eight founders through <a href="https://impactcollab.com.au/" target="_blank" rel="noopener">The Impact Collab</a>'s Expert Pod, then seven paying clients from early 2026. Same job again: a powerful tool, made to fit how one person actually runs their week.</p>
+      </section>
+
+      <h2>You can check my work</h2>
+      <section class="about-check">
+        <p>The assistant I set up is called Crads-AI. I built it, I run my own week on it, and in September I made it free and open source, so every line of it is <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">public on GitHub</a>. It runs on your own server, under your own accounts, and what you type goes to Claude, on Anthropic's servers. <a href="/how-it-works">How it works</a>, if you're curious.</p>
+        <p>What I charge for is my time. The first step is a roadmap: a 30-minute call about where your week goes, a written report on what AI could and couldn't take on, and a second call to go through it (A$250). After that, I can <a href="/book/done-for-you">build it for you</a> (A$1,500), or <a href="/offer">set it up with you</a> (guided setup A$700, walkthrough A$350), each with the first month of membership included (Slack answers and a weekly drop-in; A$99 a month after that if you stay).</p>
+        <p class="about-cta-inline"><a class="cta-primary" href="/book/roadmap">Book a roadmap call</a></p>
+        <p class="about-framing">Below is the full record: every role, degree and build, each one collapsed. Open whatever you're curious about.</p>
+      </section>
+
+      <h2>Experience</h2>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-1">
+          <span class="when">2025 – now</span>
+          <span>
+            <span class="where">Building Crads-AI <span class="org">· independent</span></span>
+            <span class="teaser">An open-source AI assistant owned by the person who uses it, and the setups that get people started.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-1">
+          <p>Started with Impact Collab's Expert Pod in late 2025, eight impact-led founders coached through one-week pods, four detailed proposals delivered. Converted to paying engagements in early 2026; seven paying clients so far.</p>
+          <p>Since September 2026 the software is free and open source. What I offer is help setting it up: a walkthrough (an hour, then 30 minutes) or a guided setup (an hour, then two hours), each with the first month of membership included. You leave owning the system and knowing how to solve problems with it.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-2">
+          <span class="when">2025 – 26</span>
+          <span>
+            <span class="where">Data Engineer <span class="org">· SEAF / UWA</span></span>
+            <span class="teaser">Three-tier data warehouse for environmental impact assessments.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-2">
+          <p>Architected an end-to-end data pipeline to lower the barrier to entry for environmental impact assessments. The team's messy multi-source data lake became a three-tier warehouse, raw, processed, analytics-ready, with scientist-facing monitoring interfaces.</p>
+          <p>Delivered using Claude Code as an AI development collaborator. The approach was systems-thinking plus rapid iterative delivery in a team used to constrained, precision-first scientific work. The science team's domain knowledge was facilitated into operational tooling rather than replaced.</p>
+          <p>One public component: an 8-step river mesh-generation pipeline at github.com/cradsdavis-cell/mesh_generator.</p>
+          <p><span class="stack">Python</span> <span class="stack">PostgreSQL</span> <span class="stack">Claude Code</span> <span class="stack">Geospatial</span></p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-3">
+          <span class="when">2023 – 25</span>
+          <span>
+            <span class="where">University Tutor <span class="org">· AMME, USYD</span></span>
+            <span class="teaser">Engineering Mechanics and Dynamics. Authored a full second-year exam.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-3">
+          <p>Three years tutoring second-year engineering students in mechanics and dynamics, small-group teaching, exam-marking, course assistance.</p>
+          <p>Known for an engaging, intuitive style and psychological safety in the room. Asked by the course coordinator to author the full second-year exam.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-4">
+          <span class="when">2022 – 25</span>
+          <span>
+            <span class="where">PhD Researcher <span class="org">· DARE ARC, University of Sydney</span></span>
+            <span class="teaser">BayeSpace: applying Bayesian statistics to environmental and ecological phenomena.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-4">
+          <p>Three-and-a-half years at the DARE ARC Training Centre developing BayeSpace, a Bayesian statistical framework applied across atmospheric dispersion modelling and species distribution modelling.</p>
+          <p>Two novel empirical findings landed in the thesis: oceanic atmospheric dispersion appears more intense than Pasquill–Gifford terrestrial models predict; and a 20% spatiotemporal grid-coverage threshold below which species distribution data becomes unusable.</p>
+          <p>Presented at six conferences. Industry placement at Xylo Systems (biodiversity AI startup).</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-5">
+          <span class="when">2022</span>
+          <span>
+            <span class="where">Facilitator <span class="org">· Alan Turing Institute Data Study Group</span></span>
+            <span class="teaser">Led a 10-person AI sprint to master's-level output in one week.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-5">
+          <p>One-week sprint with the Centre for Environment, Fisheries and Aquaculture Science (Cefas). Facilitated a team of ten data scientists from scratch to a working pipeline by Friday, with deliverables across feature engineering, model selection, and a final presentation to the Cefas marine team.</p>
+          <p>The sprint shape stuck. The same pattern shows up in the AI consulting work and in the Wildly Calm retreats: take a group through something hard, hold the room, and ship by the deadline.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-6">
+          <span class="when">2021 – 22</span>
+          <span>
+            <span class="where">Intern <span class="org">· Satellite Applications Catapult</span></span>
+            <span class="teaser">Antenna array optimisation using a genetic algorithm. Self-taught antenna optics.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-6">
+          <p>Six-month placement applying a genetic algorithm to optimise the geometry of a small satellite antenna array. Built the optimiser and a UI to drive it.</p>
+          <p>Antenna optics was new, taught it to myself in the first month from journal papers and textbooks. The same self-teaching shape repeats across the career: orbital mechanics at ESA, Bayesian methods at DARE, Claude Code and MCPs in 2025–26.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-7">
+          <span class="when">2020 – 21</span>
+          <span>
+            <span class="where">Graduate Software Developer <span class="org">· Apadmi Ltd</span></span>
+            <span class="teaser">First graduate role. Manchester-based mobile development consultancy.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-7">
+          <p>Nine months at a Manchester mobile-software consultancy after the MPhys, production software engineering across multiple languages and frameworks. Foundation for the end-to-end data and AI systems work that followed.</p>
+          <p>Left to take the PhD route at Sydney via the DARE ARC Training Centre.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-8">
+          <span class="when">2019</span>
+          <span>
+            <span class="where">Intern <span class="org">· European Space Agency, ESTEC</span></span>
+            <span class="teaser">FLEX satellite delta-V and propellant budget. Monte-Carlo alternative to the worst-case method. Asked to write a paper.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-8">
+          <p>At 22, a summer intern at ESTEC working on the FLEX Earth Explorer mission. Calculated the delta-V budget and propellant requirements for the satellite's operational lifetime.</p>
+          <p>Built a probabilistic Monte-Carlo alternative to the standard worst-case method. Invited by the team to co-author the approach as a scientific paper. Orbital mechanics was new, taught it to myself from textbooks in the opening weeks.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="exp-9">
+          <span class="when">2015 – 16</span>
+          <span>
+            <span class="where">Gap Student <span class="org">· Harrow International School, Bangkok</span></span>
+            <span class="teaser">A-Level teaching, pastoral care, rock-climbing programme. Charity event organiser.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="exp-9">
+          <p>A year between school and university teaching A-Level physics and maths to Year 12 and 13 students at Harrow International Bangkok. Pastoral duties in a boarding house. Ran a weekly rock-climbing programme.</p>
+          <p>Organised the school's annual charity event (A4D). First serious teaching experience, the draw was the holistic shaping of young people, not the subject delivery.</p>
+        </div>
+      </div>
+
+      <h2>Education</h2>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="edu-1">
+          <span class="when">2022 – 26</span>
+          <span>
+            <span class="where">PhD <span class="org">· University of Sydney · DARE ARC Training Centre</span></span>
+            <span class="teaser">BayeSpace: applying Bayesian statistics to environmental and ecological phenomena.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="edu-1">
+          <p>The thesis developed BayeSpace, a Bayesian statistical framework applied across atmospheric dispersion modelling and species distribution modelling. Two novel empirical findings: oceanic atmospheric dispersion appears more intense than Pasquill–Gifford terrestrial models predict; and a 20% spatiotemporal grid-coverage threshold below which species distribution data becomes unusable.</p>
+          <p>Trained as part of the DARE ARC cohort, the federal training centre for data science in environment-and-water research. Six conferences including the Alan Turing Institute Data Study Group. Industry placement at Xylo Systems (biodiversity AI startup).</p>
+          <p>Research ran 2022 to 2025; the degree was awarded in 2026.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="edu-2">
+          <span class="when">2016 – 20</span>
+          <span>
+            <span class="where">MPhys Mathematics and Physics <span class="org">· University of Manchester</span></span>
+            <span class="teaser">First Class · 4th in cohort end of third year.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="edu-2">
+          <p>Joint degree in Mathematics and Physics, awarded First Class. Placed 4th in the physics cohort at the end of third year (cohort of ~250–300 at A*A*A entry).</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="edu-3">
+          <span class="when">2013 – 15</span>
+          <span>
+            <span class="where">A-Levels <span class="org">· Coleg Meirion Dwyfor</span></span>
+            <span class="teaser">Welsh-medium sixth-form college, Dolgellau, Gwynedd.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="edu-3">
+          <p>Two years at the Welsh-medium sixth-form college in Dolgellau, north Wales. A* in Mathematics, A* in Further Mathematics, B in Physics; AS-Levels in Geography, Chemistry and the Welsh Baccalaureate.</p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="edu-4">
+          <span class="when">2008 – 13</span>
+          <span>
+            <span class="where">Ysgol y Moelwyn</span>
+            <span class="teaser">Welsh-medium state comprehensive, Blaenau Ffestiniog.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="edu-4">
+          <p>A Welsh-medium state comprehensive in Blaenau Ffestiniog, in the heart of Eryri (Snowdonia) in Gwynedd. Five years of secondary schooling through GCSE.</p>
+          <p>Non-elite-to-elite contrast that recurs across the career: state Welsh-medium → Harrow Bangkok at 18 → Manchester MPhys → PhD at Sydney.</p>
+        </div>
+      </div>
+
+
+      <h2>Things I've built</h2>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="build-1">
+          <span class="when">2026</span>
+          <span>
+            <span class="where">Crads-AI</span>
+            <span class="teaser">Open-source AI assistant. Public on GitHub since September 2026.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="build-1">
+          <p>The assistant I set up for clients and run my own week on. It lives on the owner's own server or computer, under their own accounts, and connects to 60-plus services, Gmail, Google Calendar and Slack among them.</p>
+          <p>Free to download, and every line is public at <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">github.com/cradsdavis-cell/crads-ai</a>.</p>
+          <p><span class="stack">Claude</span> <span class="stack">Open source</span> <span class="stack">Desktop app</span></p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="build-2">
+          <span class="when">2025 to 2026</span>
+          <span>
+            <span class="where">My own assistant</span>
+            <span class="teaser">The working prototype for Crads-AI. It runs my week.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="build-2">
+          <p>A private wiki of everything I know and decide, wired into my email, calendar, tasks, messages and meeting notes. Every morning it tells me what's slipping. It drafts in my voice and keeps track of every client.</p>
+          <p>It runs my client work, my job applications and my planning. Everything I set up for clients was tried on my own week first.</p>
+          <p><span class="stack">Claude Code</span> <span class="stack">Obsidian</span></p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="build-3">
+          <span class="when">2025</span>
+          <span>
+            <span class="where">Carbon Tracker</span>
+            <span class="teaser">Carbon-accounting prototype for Greener Edge, with eleven AI agents working together.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="build-3">
+          <p>A carbon-accounting prototype for the UK consultancy Greener Edge. Eleven specialised agents handle scope-by-scope intake, factor lookup against Climatiq, methodology selection, audit logging and the customer-facing report.</p>
+          <p>The most sophisticated of the 2025 builds. Never productised; Greener Edge re-engaged in 2026, and it wasn't taken forward.</p>
+          <p><span class="stack">PostgreSQL</span> <span class="stack">Climatiq API</span> <span class="stack">RAG</span> <span class="stack">Multi-agent</span></p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="build-4">
+          <span class="when">2025</span>
+          <span>
+            <span class="where">Derwen</span>
+            <span class="teaser">AI research assistant for biodiversity questions. Live at derwenai.replit.app.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="build-4">
+          <p>A conversational research assistant for biodiversity questions, pulling structured occurrence data from GBIF and synthesising it against Perplexity-sourced literature. Built in n8n.</p>
+          <p><span class="stack">n8n</span> <span class="stack">GBIF</span> <span class="stack">Perplexity</span> <span class="stack">OpenAI</span></p>
+        </div>
+      </div>
+
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="build-5">
+          <span class="when">2025 to 2026</span>
+          <span>
+            <span class="where">River mesh generator</span>
+            <span class="teaser">An 8-step pipeline for river modelling, built at SEAF. Public on GitHub.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="build-5">
+          <p>One public piece of the SEAF data work, at <a href="https://github.com/cradsdavis-cell/mesh_generator" target="_blank" rel="noopener">github.com/cradsdavis-cell/mesh_generator</a>.</p>
+          <p><span class="stack">Python</span> <span class="stack">Geospatial</span></p>
+        </div>
+      </div>
+
+      <p class="about-framing">Earlier ideas I specced but didn't build: TrailMate (an AI finder for second-hand outdoor gear), The Calm and the Storm (a Wildly Calm companion app) and Waste2Wattage (a pyrolysis energy concept). Sasha was my first attempt at my own assistant, on GPT and Notion, replaced by the current one.</p>
+
+      <h2>Outside work</h2>
+      <div class="about-row" data-expanded="false">
+        <button class="about-row-header" type="button" aria-expanded="false" aria-controls="sp-1">
+          <span class="when">2025 – now</span>
+          <span>
+            <span class="where">Co-founder <span class="org">· Wildly Calm</span><span class="side-practice-label">Side practice</span></span>
+            <span class="teaser">Men's retreats combining outdoor adventure with stillness and open conversation. Sydney.</span>
+          </span>
+          <span class="caret" aria-hidden="true">▸</span>
+        </button>
+        <div class="about-row-body" id="sp-1">
+          <p>Co-founded with Lockie Ranson and Kieran Maguire in 2025. Retreats since then include Camp Bunya, Malabar Leaning Circle, Croajingalong and the Snowies, plus ongoing community events. The retreats, past and next, are at <a href="https://wildlycalm.org">wildlycalm.org</a>.</p>
+          <p>The format proven at Croajingalong: take a group through something hard, build a safe container inside the discomfort, expand and learn within it, integrate on the way back. Branding led by Rosie.</p>
+        </div>
+      </div>
+      <section class="about-outside">
+        <p>I've climbed since I was six, and in 2021 I was part of the British Alpine Club team that made the first ascent of Pik Perseverance (4,788m) in Kyrgyzstan. I also write about where AI is heading, at <a href="/writing">crads-ai.com/writing</a>.</p>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- One call to action, full-width below the two-column grid -->
+  <section class="lead-capture-section">
+    <div class="lead-capture-card">
+      <h3>Want to see what AI could take off your week?</h3>
+      <p>A 30-minute roadmap call, then a written report on what AI could and couldn't do for you, then a second call to go through it. Yours to keep, whatever you decide.</p>
+      <a class="cta-primary" href="/book/roadmap">Book a roadmap call</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-contact">
+    <span class="wordmark">crads-<span class="accent">ai</span></span>
+    <div><a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></div>
+    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
+    <div>+61 0493 302 154</div>
+    <div>Samuel Davis trading as Crads AI · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
+    <div class="location">Coogee, Sydney.</div>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">Work with me</h2>
+    <ul>
+      <li><a href="/book/roadmap">Book a roadmap</a></li>
+      <li><a href="/offer">Pricing</a></li>
+      <li><a href="/book/done-for-you">Done for you</a></li>
+      <li><a href="/membership">Membership</a></li>
+      <li><a href="/how-it-works">How it works</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">Read</h2>
+    <ul>
+      <li><a href="/guides">Guides</a></li>
+      <li><a href="/writing">Writing</a></li>
+      <li><a href="/newsletter">Restless Optimist</a></li>
+      <li><a href="/about">About</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">The software</h2>
+    <ul>
+      <li><a href="/download">Download</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/docs/faq">FAQ</a></li>
+      <li><a href="/docs/terms">Terms</a></li>
+      <li><a href="/docs/privacy-policy">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

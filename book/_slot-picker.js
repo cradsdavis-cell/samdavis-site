@@ -1,3 +1,4 @@
+// Carried over from the live samdavis-site book/_slot-picker.js (origin/main, 4 Dec); only the email, the form note about the letter and the pattern that finds the code note changed.
 // book/_slot-picker.js — vanilla JS slot picker for /book/<sku> pages
 // Window globals expected: SKU_SLUG (string), IS_PAID (boolean); optional EMPTY_SLOTS_HTML (string)
 (function () {
@@ -77,7 +78,7 @@
     pill.setAttribute('aria-label', `${listed}, A$${q.pay_aud} with your code`);
     pill.classList.add('price-coded');
     const note = panel.querySelector('.book-panel-head + .field-note');
-    if (note) note.textContent = note.textContent.replace(/Got a code\?.*$/, 'Your code is already in the booking form.');
+    if (note) note.textContent = note.textContent.replace(/Got a code[^?]*\?.*$/, 'Your code is already in the booking form.');
     // A$0 with the code: Checkout takes no card (payment_method_collection if_required;
     // every A$0 roadmap checkout since Sep 2026 completed with no payment), and Stripe
     // sends no receipt for nothing paid (Sam, 23 Nov 2026).
@@ -137,7 +138,7 @@
       await refReady;
       renderSlots(data.slots);
     } catch (err) {
-      root.innerHTML = `<div class="slot-error">Couldn't load slots: ${err.message}. Refresh or email cradsdavis@gmail.com.</div>`;
+      root.innerHTML = `<div class="slot-error">Couldn't load slots: ${err.message}. Refresh or email sam@crads-ai.com.</div>`;
     }
   }
 
@@ -180,7 +181,7 @@
     if (slots.length === 0) {
       // A page may set its own empty-state line (the group walkthrough opens
       // only on cohort dates, so "no availability" reads wrong there).
-      root.innerHTML = window.EMPTY_SLOTS_HTML || '<div class="slot-error">No availability in the next 3 weeks. Email cradsdavis@gmail.com to arrange.</div>';
+      root.innerHTML = window.EMPTY_SLOTS_HTML || '<div class="slot-error">No availability in the next 3 weeks. Email sam@crads-ai.com to arrange.</div>';
       return;
     }
     const byDay = {};
@@ -240,11 +241,11 @@
         <div class="field"><label for="bk-email">Email</label><input id="bk-email" type="email" name="email" autocomplete="email" required></div>
         <input type="hidden" name="slot_iso" id="slot-iso">
         ${isPaid ? `<div class="field"><label for="bk-code">Discount code (optional)</label><input id="bk-code" type="text" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" value="${prefillCode()}">${refDiscount ? `<p class="field-note">Codes don't combine: a code here replaces your A$${refDiscount.aud} referral discount.</p>` : ''}</div>` : ''}
-        ${isPaid ? `<div class="field field-check"><label for="bk-terms"><input id="bk-terms" type="checkbox" name="agreed_terms" value="yes" required><span>I agree to the <a href="/docs/terms" target="_blank" rel="noopener">terms of service</a>.</span></label></div>` : ''}
+        ${isPaid ? `<div class="field field-check"><label for="bk-terms"><input id="bk-terms" type="checkbox" name="agreed_terms" value="yes" required><span>I agree to the <a href="https://crads-ai.com/docs/terms" target="_blank" rel="noopener">terms of service</a>.</span></label></div>` : ''}
         <button class="book-cta" type="submit" id="submit-btn">
           ${isPaid ? 'Book + Pay →' : 'Book →'}
         </button>
-        <p class="field-note list-note">Booking adds you to <a href="/newsletter" target="_blank" rel="noopener">Restless Optimist</a>, my weekly letter. Every issue has a one-click unsubscribe.</p>
+        <p class="field-note list-note">Booking adds you to <a href="/newsletter" target="_blank" rel="noopener">the Thursday letter</a>, our weekly email. Every issue has a one-click unsubscribe.</p>
         <p id="submit-error" class="slot-error" style="display:none; margin-top:1rem;"></p>
       </form>`;
   }
@@ -312,7 +313,7 @@
         ? "The person who sent you joins this call, and they aren't free then. Pick another time."
         : err.message === 'invalid_code'
         ? "That discount code isn't valid, or it has been used up. Check it, or clear the box to book at the full price."
-        : `Couldn't proceed: ${err.message}. Try a different slot or email cradsdavis@gmail.com.`;
+        : `Couldn't proceed: ${err.message}. Try a different slot or email sam@crads-ai.com.`;
       errBox.style.display = 'block';
       submitBtn.disabled = false; submitBtn.textContent = isPaid ? 'Book + Pay →' : 'Book →';
     }

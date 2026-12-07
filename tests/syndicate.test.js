@@ -25,7 +25,7 @@ test('every essay syndicates to clean, self-contained HTML', async () => {
     const url = `${HOST}/writing/${slug}`;
     const html = syndicationHtml(src, { slug, url });
     assert.ok(html.startsWith(`<p><em>${laneNote(src, slug)}</em></p>`), `${slug}: the lane's note must lead`);
-    assert.ok(html.includes(`<a href="${url}">crads-ai.com</a>`), `${slug}: first-published line`);
+    assert.ok(html.includes(`<a href="${url}">restlessoptimism.com</a>`), `${slug}: first-published line`);
     for (const bad of ['<svg', '<div', '<details', '<section', 'class=', 'style=', 'loading=']) {
       assert.ok(!html.includes(bad), `${slug}: ${bad} left in`);
     }

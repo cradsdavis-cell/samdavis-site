@@ -88,6 +88,9 @@ test('done for you: the booking page, the offer card, the roadmap page and the n
   for (const rel of ['offer/index.html', 'book/roadmap.html']) {
     assert.match(fs.readFileSync(path.join(ROOT, rel), 'utf8'), /href="\/book\/done-for-you"/, `${rel} links the page`);
   }
-  const { navHTML } = require('../lib/site');
-  assert.match(navHTML('/'), /href="\/book\/done-for-you">Done for you</);
+  // 5 Dec 2026: lib/site.js now draws the software's nav and footer
+  // (crads-ai.com); its "Have it set up" footer group sends people across to
+  // the business site, Done for you included.
+  const { footerHTML } = require('../lib/site');
+  assert.match(footerHTML(), /href="https:\/\/restlessoptimism\.com\/book\/done-for-you">Done for you</);
 });

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI projects on a fixed quote · Restless Optimism</title>
+<link rel="canonical" href="https://restlessoptimism.com/projects">
+<meta name="description" content="Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/ro.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+.phead .send{font:15.5px/1.6 var(--sans);letter-spacing:0;color:var(--soft);margin:18px 0 0;max-width:34em}
+/* ------------------------------------------------ how a project runs */
+.runs{padding-bottom:clamp(80px,12vh,128px)}
+/* Websites left the bar on 6 Dec 2026; this is its way in from the project stream (Sam: "Yes, add it") */
+.runs .aside{margin:30px 0 0;padding-top:20px;border-top:1px solid var(--line);font:15.5px/1.55 var(--sans);color:var(--soft)}
+.runs .aside .go{margin-left:6px;white-space:nowrap}
+/* ---------------------------------------------- work for others: a ledger */
+.work{padding:clamp(80px,12vh,128px) 0;background:var(--paper)}
+/* a way past the six entries for a reader who has seen enough (Sam, 6 Dec 2026: "a little button to enable skipping through all of the project cards") */
+@media (min-width:901px){ .work .shead{align-items:center} }
+.skip{flex:none;display:inline-flex;align-items:center;gap:8px;font:500 13px var(--sans);color:var(--ink);text-decoration:none;background:var(--bone);border:1px solid var(--line);border-radius:999px;padding:9px 16px;white-space:nowrap}
+.skip:hover{border-color:var(--amb);color:var(--amb-ink)}
+.skip span{color:var(--amb-ink)}
+#built{scroll-margin-top:24px}
+@media (max-width:900px){ .skip{padding:12px 18px;margin-top:6px} }
+.ledger{list-style:none;margin:0;padding:0}
+.ledger li{display:grid;grid-template-columns:64px minmax(0,.85fr) minmax(0,1.35fr);gap:16px 40px;padding:34px 0;border-bottom:1px solid var(--line)}
+.ledger .n{font:600 11.5px/2.4 var(--sans);letter-spacing:.16em;color:var(--amb-ink)}
+.ledger h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:0 0 8px}
+.ledger .meta{display:block;font:13.5px/1.5 var(--sans);color:var(--soft)}
+.ledger p{margin:0;font-size:17.5px;line-height:1.62;color:var(--ink)}
+
+/* ------------------------------------------------------ things I've built */
+.built{padding-top:clamp(80px,12vh,128px)}
+.cards{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.cards li{background:var(--paper);padding:26px 24px 24px;display:flex;flex-direction:column;gap:12px;border-top:2px solid var(--ink)}
+.cards h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.2;margin:0}
+.cards .yr{font:13px var(--sans);color:var(--soft)}
+.cards p{margin:0;font-size:16.5px;line-height:1.55;color:var(--soft);flex:1}
+.cards .go{align-self:flex-start;margin-top:6px}
+
+/* ------------------------------------------------- your data, and who */
+.who{padding-top:clamp(80px,12vh,128px)}
+.whogrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:20px clamp(32px,5vw,80px);align-items:start;border-top:1px solid var(--line);padding-top:36px}
+.whogrid figure{margin:0;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--paper)}
+.whogrid figure img{width:100%;height:100%;object-fit:cover;display:block}
+.who h2{font-size:clamp(30px,2.9vw,42px);line-height:1.06;margin:0}
+.whogrid p{font-size:18.5px;line-height:1.6;color:var(--soft);margin:0 0 26px;max-width:34em}
+.data{margin-top:clamp(56px,8vh,84px);display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;border-top:1px solid var(--line);padding-top:26px}
+.data h2{font:600 12px/1.6 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amb-ink);margin:0}
+.data p{margin:0;font-size:18px;line-height:1.6;color:var(--ink);max-width:40em}
+
+@media (max-width:1100px){ .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:900px){
+  .ledger li{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .ledger .n{line-height:1.3}
+  .cards{grid-template-columns:1fr}
+  .whogrid{grid-template-columns:1fr}
+  .data{grid-template-columns:1fr;gap:10px}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimism">
+<meta property="og:url" content="https://restlessoptimism.com/projects">
+<meta property="og:title" content="AI projects on a fixed quote">
+<meta property="og:description" content="Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.">
+<meta property="og:image" content="https://restlessoptimism.com/assets/og-restless-optimism.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimism, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/lib/analytics.js"></script>
+<script defer src="/ro-renamed.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://restlessoptimism.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Projects",
+      "item": "https://restlessoptimism.com/projects"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://restlessoptimism.com/projects#service",
+  "name": "Projects",
+  "url": "https://restlessoptimism.com/projects",
+  "description": "Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.",
+  "provider": {
+    "@id": "https://restlessoptimism.com/#sam-davis"
+  }
+}
+</script>
+</head>
+<body>
+<span data-sc-progress></span>
+<main>
+
+<section class="wrap" id="top" data-sc-act="flow" data-folio="Projects" aria-labelledby="pj-h">
+  <header class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimism<span>by Dr Sam Davis</span></a>
+    <nav aria-label="Site"><a class="s" href="/offer"><span class="for">If you run a business</span><span class="to">The AI roadmap</span></a><a class="s" href="/projects" aria-current="page"><span class="for">If you have a project</span><span class="to">Projects</span></a><a class="s" href="/writing"><span class="for">If you are curious</span><span class="to">Writing</span></a><a class="about" href="/about">About</a></nav>
+  </header>
+  <div class="phead">
+    <p class="eyebrow">Projects</p>
+    <h1 class="h-serif" id="pj-h">Bring us the messy problem with a deadline.</h1>
+    <p class="lede">We&rsquo;ll build the first working piece inside the tools you&rsquo;re allowed to use, and leave your team able to run it. Every project gets a fixed quote before any work starts.</p>
+    <a class="btn" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us what you&rsquo;re working on <span aria-hidden="true">&rarr;</span></a>
+    <p class="send">Send three things: what&rsquo;s stuck, the date it has to work by, and the tools your IT allows.</p>
+  </div>
+</section>
+
+<section class="runs wrap" id="how" data-sc-act="flow" data-folio="How a project runs" aria-labelledby="how-h">
+  <div class="shead"><h2 class="h-serif" id="how-h">How a project runs</h2></div>
+  <ol class="steps">
+    <li><strong>A 30-minute call.</strong><span>You tell us what&rsquo;s stuck and what has to be true by when. We tell you whether AI is the right tool for it. Sometimes it isn&rsquo;t.</span></li>
+    <li><strong>A fixed quote, in writing.</strong><span>What we&rsquo;ll build, what you&rsquo;ll have at the end, how long it takes and what it costs. For scale: the smallest thing we build for you is Done for you, at A$1,500. Projects are bigger than that.</span></li>
+    <li><strong>Something small that works, early.</strong><span>A first piece your stakeholders can see running, built alongside whoever will look after it. How early depends on the job, and the quote gives the date. The Turing work below took one week.</span></li>
+    <li><strong>Handover.</strong><span>It lives in your accounts, and someone on your team knows how to run it.</span></li>
+  </ol>
+  <p class="aside">If the job is your website, that one already has a fixed price: an updated version of your site for &pound;300. <a class="go" href="/websites">See Websites <span aria-hidden="true">&rarr;</span></a></p>
+</section>
+
+<section class="work" id="work" data-sc-act="flow" data-folio="Problems we&rsquo;ve solved" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="shead"><h2 class="h-serif" id="work-h">Problems we&rsquo;ve solved</h2><a class="skip" href="#built">Skip these six <span aria-hidden="true">&darr;</span></a></div>
+    <ol class="ledger">
+      <li><span class="n">01</span><div><h3>Alan Turing Institute, for Cefas</h3><span class="meta">Data Study Group, December 2022</span></div>
+        <p>Cefas, a UK government science agency, needed to count two species of sea pen across years of seabed video shot in changing light. We facilitated the 10-person team, split into five sub-teams: lighting, lasers, detection, species and tracking. In one week the detector scored about 90% across every year of footage, and the classifier told the two species apart more than 94% of the time.</p></li>
+      <li><span class="n">02</span><div><h3>SEAF (Shared Environmental Analytics Facility), University of Western Australia</h3><span class="meta">Data Engineer, December 2025 to March 2026</span></div>
+        <p>The data behind SEAF&rsquo;s environmental impact assessments sat in a messy, multi-source data lake that many of the scientists couldn&rsquo;t get at. We designed and built a pipeline to turn it into a three-tier warehouse (raw, processed, analytics-ready) with monitoring views the scientists could read, working from the science team&rsquo;s own knowledge. We built it with Claude Code as a development partner. The engagement ended before the pipeline went into operational use.</p></li>
+      <li><span class="n">03</span><div><h3>Greener Edge</h3><span class="meta">Carbon consultancy, North Wales, April to May 2025</span></div>
+        <p>Greener Edge&rsquo;s analysts worked out client carbon footprints by hand. We designed an 11-agent carbon-accounting system for small businesses (read the inputs, sort Scope 1, 2 and 3, find emission factors through Climatiq, calculate with the uncertainty attached, keep an audit trail) and built a prototype with them. It never became a product.</p></li>
+      <li><span class="n">04</span><div><h3>Xylo Systems</h3><span class="meta">Biodiversity AI start-up, Sydney (since closed), PhD placement</span></div>
+        <p>Xylo was turning academic Bayesian methods into tools for conservation work. On placement with their 7-person team, we modelled where species occur using Gaussian process regression.</p></li>
+      <li><span class="n">05</span><div><h3>Satellite Applications Catapult</h3><span class="meta">Data science intern, July 2021 to January 2022</span></div>
+        <p>Finding the best layout for an antenna array meant searching about 6.6&nbsp;&times;&nbsp;10<sup>20</sup> configurations. Brute force would have taken about ten times the age of the universe. We taught ourselves antenna optics, built a simulation sandbox and a genetic-algorithm optimiser, and put a user interface on it.</p></li>
+      <li><span class="n">06</span><div><h3>European Space Agency</h3><span class="meta">Research intern, FLEX satellite, July to September 2019</span></div>
+        <p>The job was the propellant budget for FLEX, an Earth Explorer satellite designed to map plant fluorescence from orbit. The standard method stacks worst cases. We taught ourselves the orbital mechanics and built a Monte Carlo model that put a confidence level on the answer: enough propellant for the 3.5-year mission at 99.7% confidence. ESA&rsquo;s researchers asked for the approach to be written up as a paper.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="built wrap" id="built" data-sc-act="flow" data-folio="Things we&rsquo;ve built" aria-labelledby="built-h">
+  <div class="shead"><h2 class="h-serif" id="built-h">Things we&rsquo;ve built</h2></div>
+  <ul class="cards">
+    <li><h3>Crads-AI</h3><span class="yr">2026</span><p>A free, open-source assistant that runs on Claude, in the owner&rsquo;s own accounts.</p><a class="go" href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a></li>
+    <li><h3>BayeSpace</h3><span class="yr">2022 to 2025</span><p>The Bayesian framework from our founder&rsquo;s PhD, for spatial environmental models.</p><a class="go" href="https://github.com/cradsdavis-cell/BayeSpace" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a></li>
+    <li><h3>A phone voice agent</h3><span class="yr">2026</span><p>A phone line into our own assistant: speech in, Claude with tools in the middle, speech back out.</p></li>
+    <li><h3>Derwen</h3><span class="yr">2025</span><p>A biodiversity assistant that answers with sources and looks species up in GBIF.</p></li>
+  </ul>
+</section>
+
+<section class="who wrap" id="who" data-sc-act="flow" data-folio="Who you&rsquo;d work with" aria-labelledby="who-h">
+  <div class="whogrid">
+    <h2 class="h-serif" id="who-h">Who you&rsquo;d work with</h2>
+    <div>
+      <p>Our founder, Dr Sam Davis, has spent the last five years on data science and AI work, from a PhD in environmental data science at the University of Sydney to AI systems for a carbon consultancy and small businesses. The work above is a sample. We&rsquo;re based in Ffestiniog, Wales, and take on work in the UK and Australia, across both time zones. Our founder does the work himself.</p>
+      <a class="go" href="mailto:sam@crads-ai.com?subject=A%20project">Tell us what you&rsquo;re working on <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+  <div class="data">
+    <h2>Your data</h2>
+    <p>Your documents stay in the tools and accounts you&rsquo;re allowed to use. You own what we build, and it&rsquo;s documented. So far that has meant Claude, Google Workspace and Python. We haven&rsquo;t built inside Microsoft 365 yet. If that&rsquo;s all your IT allows, say so first and we&rsquo;ll tell you whether we&rsquo;re the right people.</p>
+  </div>
+  <footer class="foot">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects" aria-current="page">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
+      <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer>
+</section>
+</main>
+
+<nav class="folio" aria-label="Contents">
+  <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Projects</span></button>
+  <ol id="contents" hidden>
+    <li><a href="#top">Projects</a></li>
+    <li><a href="#how">How a project runs</a></li>
+    <li><a href="#work">Problems we&rsquo;ve solved</a></li>
+    <li><a href="#built">Things we&rsquo;ve built</a></li>
+    <li><a href="#who">Who you&rsquo;d work with</a></li>
+  </ol>
+</nav>
+
+<script src="/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="/ro.js"></script>
+</body>
+</html>

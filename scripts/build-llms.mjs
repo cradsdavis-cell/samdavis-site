@@ -17,7 +17,11 @@ import { expectedUrls } from './build-sitemap.mjs';
 
 const require = createRequire(import.meta.url);
 const { ROOT } = require('./served.js');
-const HOST = 'https://crads-ai.com';
+// One file, served on both domains, that lists both (scripts/hosts.js): the software's
+// pages on crads-ai.com, then the business's on restlessoptimism.com.
+const { RO, CRADS, HOME } = require('./hosts.js');
+const HOST = CRADS;
+const ORIGIN = { crads: CRADS, ro: RO };
 
 const SUMMARY = `# Crads-AI
 
@@ -39,13 +43,14 @@ const SUMMARY = `# Crads-AI
 - Desktop app (Windows and macOS): ${HOST}/download
 `;
 
+// [section, site, which of that site's URLs]
 const SECTIONS = [
-  ['Start here', (u) => ['/', '/how-it-works', '/download', '/docs', '/docs/faq', '/docs/what-a-mineral-is', '/docs/self-hosted-claude', '/docs/what-an-ai-ea-is'].includes(u)],
-  ['Docs', (u) => u.startsWith('/docs/')],
-  ['Guides', (u) => u === '/guides' || u.startsWith('/guides/')],
-  ['Setup and support', (u) => u === '/offer' || u === '/membership' || u.startsWith('/book') || u === '/certificates'],
-  ['About', (u) => u === '/about'],
-  ['Writing', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],
+  ['Start here', 'crads', (u) => ['/', '/how-it-works', '/download', '/docs', '/docs/faq', '/docs/what-a-mineral-is', '/docs/self-hosted-claude', '/docs/what-an-ai-ea-is'].includes(u)],
+  ['Docs', 'crads', (u) => u.startsWith('/docs/')],
+  ['Setup and support', 'ro', (u) => u === '/offer' || u === '/membership' || u.startsWith('/book') || u === '/certificates'],
+  ['Guides', 'ro', (u) => u === '/guides' || u.startsWith('/guides/')],
+  ['About', 'ro', (u) => ['/', '/about', '/projects', '/websites'].includes(u)],
+  ['Writing', 'ro', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],
 ];
 
 const MANUAL = {
@@ -55,38 +60,38 @@ const MANUAL = {
 const decode = (s) => s.replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<')
   .replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
-function meta(url) {
-  if (MANUAL[url]) return MANUAL[url];
-  const rel = url === '/' ? 'index.html'
+function meta(url, site) {
+  if (site === 'crads' && MANUAL[url]) return MANUAL[url];
+  const rel = url === '/' ? HOME[site]
     : [url.slice(1) + '/index.html', url.slice(1) + '.html'].find((r) => fs.existsSync(path.join(ROOT, r)));
   const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   const og = src.match(/<meta property="og:title" content="([^"]*)"/);
   const title = og ? og[1] : src.match(/<title>([^<]*)<\/title>/)[1];
   const desc = (src.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
-  return [decode(title).replace(/ · (Crads-AI|Sam Davis).*$/, ''), decode(desc)];
+  return [decode(title).replace(/&middot;/g, '·').replace(/ · (Crads-AI|Sam Davis|Restless Optimism, by Dr Sam Davis).*$/, ''), decode(desc)];
 }
 
 export function render() {
-  const urls = expectedUrls();
+  const urls = { crads: expectedUrls('crads'), ro: expectedUrls('ro') };
   const placed = new Set();
   const out = [SUMMARY];
-  for (const [name, match] of SECTIONS) {
-    const mine = urls.filter((u) => !placed.has(u) && match(u));
+  for (const [name, site, match] of SECTIONS) {
+    const mine = urls[site].filter((u) => !placed.has(site + u) && match(u));
     if (!mine.length) continue;
     out.push(`## ${name}\n`);
     for (const u of mine) {
-      placed.add(u);
-      const [title, desc] = meta(u);
-      out.push(`- [${title}](${HOST}${u})${desc ? `: ${desc}` : ''}`);
+      placed.add(site + u);
+      const [title, desc] = meta(u, site);
+      out.push(`- [${title}](${ORIGIN[site]}${u === '/' ? '' : u})${desc ? `: ${desc}` : ''}`);
     }
     out.push('');
   }
-  const rest = urls.filter((u) => !placed.has(u));
+  const rest = Object.keys(urls).flatMap((site) => urls[site].filter((u) => !placed.has(site + u)).map((u) => ORIGIN[site] + u));
   if (rest.length) throw new Error(`llms.txt has no section for: ${rest.join(', ')}`);
   return out.join('\n');
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), render());
-  console.log(`llms.txt: ${expectedUrls().length} pages`);
+  console.log(`llms.txt: ${expectedUrls('crads').length + expectedUrls('ro').length} pages`);
 }

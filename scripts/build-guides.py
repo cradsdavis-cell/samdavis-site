@@ -174,7 +174,7 @@ def guide_page(g):
   <header class="essay-head">
     <p class="eyebrow"><a href="/guides">Guides</a> · {g['minutes']} min read</p>
     <h1>{html.escape(smart(g['h1']), quote=False)}</h1>
-    <p class="essay-byline"><img src="/lib/img/sam-photo.jpg" alt="" width="36" height="36"> Sam Davis · Sydney · October 2026</p>
+    <p class="essay-byline"><img src="/lib/img/sam-photo.jpg" alt="" width="36" height="36"> Sam Davis · October 2026</p>
     <p class="essay-process">{PROCESS_NOTE}</p>
   </header>
   <article class="essay-body">
@@ -208,8 +208,13 @@ def index_page(guides):
 
 guides = [read_guide(SRC_DIR / n) for n in ORDER]
 for g in guides:
-    out = ROOT / "guides" / g["slug"] / "index.html"
+    out = ROOT / "_src" / "guides" / g["slug"] / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(guide_page(g))
-(ROOT / "guides" / "index.html").write_text(index_page(guides))
+(ROOT / "_src" / "guides" / "index.html").write_text(index_page(guides))
 print("guides:", ", ".join(g["slug"] for g in guides))
+
+# The pages above are the guides as this script writes them, kept in _src/ (never
+# served). scripts/ro/build.py carries them into the Restless Optimism shell at guides/.
+import subprocess
+subprocess.run([sys.executable, str(ROOT / "scripts" / "ro" / "build.py")], check=True)

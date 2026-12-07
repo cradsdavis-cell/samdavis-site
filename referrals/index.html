@@ -1,124 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
-<link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Referrals · Crads-AI</title>
-<meta name="description" content="If you send someone my way and they buy a Guided Setup, they get A$100 off, and I pay you A$100 once their first session has happened.">
-<link rel="stylesheet" href="/lib/site.css">
-<script defer src="/lib/site.js"></script>
-<link rel="stylesheet" href="/writing/essay.css">
-<style>.essay-body li{font-size:var(--fs-body);line-height:1.65} .ref-note{margin-top:2rem}</style>
+<title>Referrals · Restless Optimism, by Dr Sam Davis</title>
+<meta name="description" content="If you send someone our way and they buy a guided setup, they get A$100 off, and we pay you A$100 once their first session has happened.">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ro.css">
+<style>
+/* the referrals page: a page head, then the terms as one readable column */
+.rhead{padding-bottom:clamp(24px,4vh,40px)}
+.rhead h1{margin-top:0}
+.prose{max-width:40em;border-top:2px solid var(--ink);padding-top:8px}
+/* on a wide screen the head and the terms sit as one centred column, as the essays do */
+@media (min-width:1001px){ .rhead,.prose{max-width:680px;margin-left:auto;margin-right:auto} }
+.prose h2:first-child{margin-top:30px}
+.prose h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:clamp(24px,2vw,28px);line-height:1.15;letter-spacing:-.012em;margin:44px 0 14px}
+.prose p,.prose li{font-size:18.5px;line-height:1.62}
+.prose p{margin:0 0 16px}
+.prose ul{list-style:none;margin:0 0 16px;padding:0}
+.prose li{position:relative;padding:6px 0 6px 26px}
+.prose li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--amb)}
+.prose a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.prose a:hover{color:var(--amb-ink)}
+.ref-note{margin-top:36px!important;font:15px/1.5 var(--sans)!important;color:var(--soft)}
+</style>
+<script defer src="/lib/analytics.js"></script>
+<script defer src="/ro-renamed.js"></script>
 </head>
-<body class="essay-page">
-
-<nav class="site-nav-bar" aria-label="Primary">
-  <a href="/" class="brand" aria-label="crads-ai home">
-    <img src="/lib/img/sam-illustration-sm.png" alt="">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-  </a>
-  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
-    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
-  </button>
-  <div class="nav-links" id="site-nav-links">
-    <a href="/how-it-works" class="nav-simple">How it works</a>
-    <div class="nav-group" data-open="false">
-      <a href="/offer" class="nav-trigger">Work with me</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Work with me pages">▾</button>
-      <div class="nav-menu">
-        <a href="/book/roadmap">The AI roadmap</a>
-        <a href="/offer">Pricing</a>
-        <a href="/book/done-for-you">Done for you</a>
-        <a href="/membership">Membership</a>
-      </div>
-    </div>
-    <div class="nav-group" data-open="false">
-      <a href="/guides" class="nav-trigger">Read</a>
-      <button class="nav-caret" type="button" aria-expanded="false" aria-label="Show Read pages">▾</button>
-      <div class="nav-menu">
-        <a href="/guides">Guides</a>
-        <a href="/writing">Writing</a>
-        <a href="/newsletter">Restless Optimist</a>
-        <a href="/docs">Docs</a>
-      </div>
-    </div>
-    <a href="/about" class="nav-simple">About</a>
-    <a href="/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
-  </div>
-</nav>
-<main class="essay essay-product">
-  <header class="essay-head">
-    <h1>Referrals</h1>
-    <p class="essay-dek">If you send someone my way and they buy a Guided Setup, they get A$100 off, and I pay you A$100 once their first session has happened.</p>
+<body>
+<main>
+<section class="wrap" id="top" aria-labelledby="rf-h">
+  <header class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimism<span>by Dr Sam Davis</span></a>
+    <nav aria-label="Site"><a class="s" href="/offer"><span class="for">If you run a business</span><span class="to">The AI roadmap</span></a><a class="s" href="/projects"><span class="for">If you have a project</span><span class="to">Projects</span></a><a class="s" href="/writing"><span class="for">If you are curious</span><span class="to">Writing</span></a><a class="about" href="/about">About</a></nav>
   </header>
-  <article class="essay-body">
-    <h2>Your link remembers you for 90 days</h2>
-    <p>You get your own link, like <strong>crads-ai.com/r/your-name</strong>. When someone opens it, their browser remembers that you sent them, for 90 days.</p>
-    <p>Most people book the free AI roadmap call first and decide on a Guided Setup afterwards. That still counts: if they buy within the 90 days, the referral is yours. If two people send the same person, the first link they opened counts.</p>
+    <header class="phead rhead">
+      <h1 class="h-serif" id="rf-h">Referrals</h1>
+      <p class="lede">If you send someone our way and they buy a guided setup, they get A$100 off, and we pay you A$100 once their first session has happened.</p>
+    </header>
+    <article class="prose">
+      <h2>Your link remembers you for 90 days</h2>
+      <p>You get your own link, like <strong>restlessoptimism.com/r/your-name</strong>. When someone opens it, their browser remembers that you sent them, for 90 days.</p>
+      <p>Most people book the AI roadmap first and decide on a guided setup afterwards. That still counts: if they buy within the 90 days, the referral is yours. If two people send the same person, the first link they opened counts.</p>
 
-    <h2>A$100 for you, A$100 off for them</h2>
-    <ul>
-      <li>A$100 for you when someone you sent buys a Guided Setup.</li>
-      <li>A$100 off for them: the Guided Setup is A$600 instead of A$700 when they book through your link. The booking page shows it and it comes off at checkout. There's no code to pass on, only the link.</li>
-      <li>Their discount doesn't combine with other discount codes. If they use a different code, you're still paid.</li>
-      <li>The free roadmap call pays nothing on its own. It's usually the step before a Guided Setup, which is why the 90 days carry through it.</li>
-    </ul>
+      <h2>A$100 for you, A$100 off for them</h2>
+      <ul>
+        <li>A$100 for you when someone you sent buys a guided setup.</li>
+        <li>A$100 off for them: the guided setup is A$600 instead of A$700 when they book through your link. The booking page shows it and it comes off at checkout. There&rsquo;s no code to pass on, only the link.</li>
+        <li>Their discount doesn&rsquo;t combine with other discount codes. If they use a different code, you&rsquo;re still paid.</li>
+        <li>The roadmap pays nothing on its own. It&rsquo;s usually the step before a guided setup, which is why the 90 days carry through it.</li>
+      </ul>
 
-    <h2>Paid after their first session, once a month</h2>
-    <p>The A$100 is owed once their first session has happened. I pay what's owed once a month, by bank transfer. Before the first payment I'll ask for your bank details, and your ABN if you have one.</p>
+      <h2>Paid after their first session, once a month</h2>
+      <p>The A$100 is owed once their first session has happened. We pay what&rsquo;s owed once a month, by bank transfer. Before the first payment we&rsquo;ll ask for your bank details, and your ABN if you have one.</p>
 
-    <h2>If they didn't use your link</h2>
-    <p>The checkout asks "Who sent you?". If they put your name there, or mention you when they book, I'll match it up by hand and you're still paid. Their A$100 off only comes through the link, so send the link rather than just my name.</p>
+      <h2>If they didn&rsquo;t use your link</h2>
+      <p>The checkout asks &ldquo;Who sent you?&rdquo;. If they put your name there, or mention you when they book, we&rsquo;ll match it up by hand and you&rsquo;re still paid. Their A$100 off only comes through the link, so send the link rather than just our name.</p>
 
-    <h2>Please say it's paid</h2>
-    <p>When you recommend Crads-AI, please mention that you get a referral fee. One line is enough, for example: "Book through my link and you get A$100 off a Guided Setup, and I get A$100 too." People should know when a recommendation is paid.</p>
+      <h2>Please say it&rsquo;s paid</h2>
+      <p>When you recommend us, please mention that you get a referral fee. One line is enough, for example: &ldquo;Book through my link and you get A$100 off a guided setup, and I get A$100 too.&rdquo; People should know when a recommendation is paid.</p>
 
-    <p class="ref-note">Questions about a referral: <a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></p>
-  </article>
+      <p class="ref-note">Questions about a referral: <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
+    </article>
+</section>
+<div class="wrap">
+  <footer class="foot">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
+      <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer>
+</div>
 </main>
-
-<footer class="site-footer wrap">
-  <div class="footer-contact">
-    <span class="wordmark">crads-<span class="accent">ai</span></span>
-    <div><a href="mailto:cradsdavis@gmail.com">cradsdavis@gmail.com</a></div>
-    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
-    <div>+61 0493 302 154</div>
-    <div>Samuel Davis trading as Crads AI · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
-    <div class="location">Coogee, Sydney.</div>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Work with me</h2>
-    <ul>
-      <li><a href="/book/roadmap">Book a roadmap</a></li>
-      <li><a href="/offer">Pricing</a></li>
-      <li><a href="/book/done-for-you">Done for you</a></li>
-      <li><a href="/membership">Membership</a></li>
-      <li><a href="/how-it-works">How it works</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">Read</h2>
-    <ul>
-      <li><a href="/guides">Guides</a></li>
-      <li><a href="/writing">Writing</a></li>
-      <li><a href="/newsletter">Restless Optimist</a></li>
-      <li><a href="/about">About</a></li>
-    </ul>
-  </div>
-  <div class="footer-col">
-    <h2 class="footer-head">The software</h2>
-    <ul>
-      <li><a href="/download">Download</a></li>
-      <li><a href="/docs">Docs</a></li>
-      <li><a href="/docs/faq">FAQ</a></li>
-      <li><a href="/docs/terms">Terms</a></li>
-      <li><a href="/docs/privacy-policy">Privacy</a></li>
-    </ul>
-  </div>
-</footer>
 
 </body>
 </html>

@@ -34,9 +34,21 @@ test('the feed has one item per essay, newest first, with absolute links', async
   const { feedItems } = await gen();
   const items = feedItems();
   assert.strictEqual(items.length, writingPages().length - 1);
-  for (const it of items) assert.ok(it.link.startsWith('https://crads-ai.com/writing/'), it.link);
+  for (const it of items) assert.ok(it.link.startsWith('https://restlessoptimism.com/writing/'), it.link);
   const dates = items.map((i) => i.date);
   assert.deepStrictEqual(dates, [...dates].sort().reverse());
+});
+
+test('an essay published before the move keeps its crads-ai.com guid, so readers do not see it twice', async () => {
+  // 5 Dec 2026: the essays moved to restlessoptimism.com. A feed reader knows an item by its
+  // guid; changing eight guids at once would re-announce the whole back catalogue.
+  const { feedItems, guidOf, MOVED, render } = await gen();
+  const xml = render();
+  for (const it of feedItems()) {
+    const want = it.date < MOVED ? `https://crads-ai.com/writing/${it.slug}` : it.link;
+    assert.strictEqual(guidOf(it), want, it.slug);
+    assert.ok(xml.includes(`<guid isPermaLink="true">${want}</guid>`), it.slug);
+  }
 });
 
 test('every writing page advertises the feed', () => {

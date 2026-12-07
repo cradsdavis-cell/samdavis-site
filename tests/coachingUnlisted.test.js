@@ -69,7 +69,17 @@ test('the URLs clients already hold still resolve: rewrites and static pages sur
   }
   const redirected = new Set(cfg.redirects.map((r) => r.source));
   // 2026-11-12: /book ("All booking options") retired; a held link lands on /offer.
-  assert.ok(cfg.redirects.some((r) => r.source === '/book' && r.destination === '/offer'), '/book redirects to /offer');
+  // 2026-12-05: /offer lives on restlessoptimism.com, so the redirect names it
+  // in full and a link held on either domain lands there in one hop.
+  assert.ok(cfg.redirects.some((r) => r.source === '/book' && r.destination === 'https://restlessoptimism.com/offer'), '/book redirects to /offer');
+  const { land } = require('../scripts/route.js');
+  for (const host of ['crads-ai.com', 'restlessoptimism.com']) {
+    for (const url of ['/book/single-session', '/book/working-session', '/book/coaching-block', '/book/continuation-retainer', '/book']) {
+      const end = land(`https://${host}${url}`);
+      assert.ok(end.file, `${host}${url} lands on a page`);
+      assert.strictEqual(end.hops, 1, `${host}${url} lands in one hop`);
+    }
+  }
   for (const url of ['/book/single-session', '/book/working-session', '/book/coaching-block', '/book/continuation-retainer']) {
     assert.ok(redirected.has(url), `${url} neither exists nor redirects: a client's link would 404`);
   }

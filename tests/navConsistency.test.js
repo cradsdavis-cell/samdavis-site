@@ -1,5 +1,10 @@
-// tests/navConsistency.test.js - every served page carries exactly one nav and
-// it is the nav lib/site.js renders (NAV_ITEMS is the only list). The static
+// tests/navConsistency.test.js - every served page of the software's site
+// (crads-ai.com: its home page, How it works and the docs) carries exactly one
+// nav and it is the nav lib/site.js renders (NAV_ITEMS is the only list).
+// 5 Dec 2026: the business pages moved to restlessoptimism.com with their own
+// masthead and footer, written into each page; the last test here holds those
+// to one footer menu. So NAV_ITEMS is now the software's nav: how it works, the
+// docs, the download, the code, and one button across to a roadmap. The static
 // copy is the no-JS fallback; site.js swaps it at runtime, and because both
 // come from navHTML() the swap is invisible. Regenerate with `npm run nav`.
 //
@@ -31,55 +36,44 @@ function pages() {
 const allNavHrefs = () => NAV_ITEMS.flatMap((i) => [i.href, ...(i.children || []).map((c) => c.href)]);
 const FOOTER_RE = /<footer class="site-footer[^"]*"[^>]*>[\s\S]*?<\/footer>/g;
 
-test('NAV_ITEMS leads with the roadmap and keeps the software one click away', () => {
+const RO = 'https://restlessoptimism.com';
+
+test('NAV_ITEMS is the software nav, with one button across to a roadmap', () => {
   const hrefs = allNavHrefs();
-  // 2026-11-19: /download left the bar with "The software" menu (it is in the footer); Docs is under Read.
-  for (const h of ['/how-it-works', '/guides', '/writing', '/about', '/docs', '/book/roadmap']) assert.ok(hrefs.includes(h), `nav lacks ${h}`);
+  for (const h of ['/how-it-works', '/docs', '/download', 'https://github.com/cradsdavis-cell/crads-ai']) assert.ok(hrefs.includes(h), `nav lacks ${h}`);
   const cta = NAV_ITEMS.filter((i) => /\bnav-cta\b/.test(i.cls || ''));
-  assert.deepStrictEqual(cta.map((i) => i.href), ['/book/roadmap'], 'the one filled button books a roadmap');
+  assert.deepStrictEqual(cta.map((i) => i.href), [`${RO}/book/roadmap`], 'the one filled button books a roadmap, on the business site');
   assert.ok(!hrefs.includes('/account/login'), 'Sign in is not in the nav');
   assert.ok(!hrefs.includes('/coaching') && !hrefs.includes('/system'), 'coaching-era hubs are not in the nav');
+  // Everything that moved is linked at its new address, never through a redirect.
+  for (const h of hrefs) assert.ok(!/^\/(offer|book|membership|writing|guides|newsletter|about)\b/.test(h), `${h} moved to restlessoptimism.com`);
 });
 
-test('the paid offer, the booking options, the letter and the docs are in the menus (2026-11-03)', () => {
-  const hrefs = allNavHrefs();
-  for (const h of ['/offer', '/newsletter', '/docs']) assert.ok(hrefs.includes(h), `nav lacks ${h}`);
-  // 2026-11-19: "The software" menu folded; Download and FAQ live in the footer.
-  assert.ok(!NAV_ITEMS.some((i) => i.label === 'The software'), '"The software" is out of the bar (19 Nov 2026)');
+test('the footer keeps the software links here and sends the paid offer across', () => {
   const footerHrefs = FOOTER_GROUPS.flatMap((g) => g.links.map((l) => l.href));
-  for (const h of ['/download', '/docs/faq']) assert.ok(footerHrefs.includes(h), `footer lacks ${h}`);
-  assert.ok(!hrefs.includes('/book'), '"All booking options" is retired (12 Nov 2026): /offer lists every offer');
-  assert.ok(!FOOTER_GROUPS.flatMap((g) => g.links.map((l) => l.href)).includes('/book'), 'and it is out of the footer');
+  for (const h of ['/download', '/docs', '/docs/faq', '/how-it-works']) assert.ok(footerHrefs.includes(h), `footer lacks ${h}`);
+  for (const h of [`${RO}/book/roadmap`, `${RO}/offer`, `${RO}/membership`, RO]) assert.ok(footerHrefs.includes(h), `footer lacks ${h}`);
+  assert.ok(!footerHrefs.some((h) => /\/book$/.test(h)), '"All booking options" is retired (12 Nov 2026): /offer lists every offer');
+  assert.match(footerHTML(), /<div class="location">Ffestiniog, Wales\.<\/div>/, 'Ffestiniog since 3 Dec 2026');
 });
 
 test('unlisted pages stay out of the nav and footer', () => {
   const footerHrefs = FOOTER_GROUPS.flatMap((g) => g.links.map((l) => l.href));
   for (const h of ['/book/group-walkthrough', '/referrals']) {
-    assert.ok(!allNavHrefs().includes(h), `${h} is unlisted but in the nav`);
-    assert.ok(!footerHrefs.includes(h), `${h} is unlisted but in the footer`);
+    assert.ok(!allNavHrefs().some((x) => x.endsWith(h)), `${h} is unlisted but in the nav`);
+    assert.ok(!footerHrefs.some((x) => x.endsWith(h)), `${h} is unlisted but in the footer`);
   }
 });
 
 test('navHTML marks the right item current', () => {
-  const trigger = (label) => new RegExp(`class="nav-trigger current">${label}<`);
-  const menuItem = (href) => new RegExp(`href="${href.replace(/\//g, '\\/')}" class="current"`);
-  assert.match(navHTML('/about'), /href="\/about" class="[^"]*\bcurrent\b/);
-  assert.match(navHTML('/docs/faq'), trigger('Read'), 'the docs sit under Read (19 Nov 2026)');
-  assert.match(navHTML('/docs/faq'), menuItem('/docs'), 'every docs page marks Docs current');
-  assert.match(navHTML('/docs'), menuItem('/docs'));
-  assert.match(navHTML('/docs/first-hour'), menuItem('/docs'));
-  assert.match(navHTML('/guides/ai-social-media-posts'), trigger('Read'));
-  assert.match(navHTML('/guides/ai-social-media-posts'), menuItem('/guides'));
-  assert.match(navHTML('/writing/which-love'), menuItem('/writing'));
-  assert.match(navHTML('/offer'), trigger('Work with me'));
-  assert.match(navHTML('/book/discovery'), menuItem('/offer'), 'the booking pages belong to Pricing');
-  assert.match(navHTML('/book/walkthrough'), menuItem('/offer'));
-  assert.match(navHTML('/book/done-for-you'), menuItem('/book/done-for-you'), 'an exact match beats the /book/ prefix');
-  assert.match(navHTML('/book/roadmap'), menuItem('/book/roadmap'));
-  assert.match(navHTML('/book/roadmap'), /href="\/book\/roadmap" class="[^"]*nav-cta current"/);
-  assert.doesNotMatch(navHTML('/booking-failed'), /\bcurrent\b/, '/booking-failed is not a /book page');
+  const current = (href) => new RegExp(`href="${href.replace(/\//g, '\\/')}" class="[^"]*\\bcurrent\\b`);
+  assert.match(navHTML('/how-it-works'), current('/how-it-works'));
+  assert.match(navHTML('/docs'), current('/docs'));
+  assert.match(navHTML('/docs/faq'), current('/docs'), 'every docs page marks Docs current');
+  assert.match(navHTML('/docs/first-hour'), current('/docs'));
+  assert.match(navHTML('/download'), current('/download'));
   assert.doesNotMatch(navHTML('/'), /\bcurrent\b/);
-  assert.strictEqual((navHTML('/book/discovery').match(/class="current"/g) || []).length, 1, 'one current item per menu');
+  assert.strictEqual((navHTML('/docs/faq').match(/\bcurrent\b/g) || []).length, 1, 'one current item');
   assert.strictEqual(normalisePath('/offer/index.html'), '/offer');
   assert.strictEqual(normalisePath('/thanks.html'), '/thanks');
 });
@@ -105,7 +99,7 @@ test('every footer-bearing site page carries footerHTML() and the nav pages load
     }
     if (/class="nav-toggle"/.test(src)) assert.ok(src.includes('src="/lib/site.js"'), `${rel}: has the menu button but not the script that opens it`);
   }
-  assert.ok(seen >= 20, `expected the site pages to carry a footer, saw ${seen}`);
+  assert.ok(seen >= 2, `expected the software home page and How it works to carry the footer, saw ${seen}`);
 });
 
 test('every nav-bearing page carries exactly one nav, byte-identical to navHTML()', () => {
@@ -119,7 +113,7 @@ test('every nav-bearing page carries exactly one nav, byte-identical to navHTML(
     if (rel.startsWith('docs/') && !DOCS_BYTE_IDENTICAL) continue;
     assert.strictEqual(navs[0], navHTML(urlOf(rel)), `${rel}: static nav differs from navHTML(); run npm run nav`);
   }
-  assert.ok(seen >= 10, `expected the marketing pages to carry a nav, saw ${seen}`);
+  assert.ok(seen >= 60, `expected the software pages (home, How it works, the docs) to carry a nav, saw ${seen}`);
 });
 
 test('no page links the account portal from its nav or footer', () => {
@@ -129,5 +123,23 @@ test('no page links the account portal from its nav or footer', () => {
     for (const block of [...(src.match(NAV_RE) || []), ...(src.match(/<footer[\s\S]*?<\/footer>/g) || [])]) {
       assert.ok(!block.includes('/account/login'), `${rel}: Sign in link still present`);
     }
+  }
+});
+
+// The business pages (restlessoptimism.com) carry their own footer, written
+// into each page. One menu on every one of them, so no page drifts.
+test('every restlessoptimism.com page carries the one footer menu', () => {
+  const { siteOf } = require('../scripts/hosts.js');
+  const strip = (f) => f.replace(/ aria-current="page"/g, '').replace(/\s+/g, ' ');
+  const ro = servedHtml().filter((rel) => siteOf(rel) === 'ro' && !/^(account|lib)\//.test(rel));
+  assert.ok(ro.length >= 40, `expected the business pages, found ${ro.length}`);
+  let first = null;
+  for (const rel of ro) {
+    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const feet = src.match(/<footer class="foot"[\s\S]*?<\/footer>/g) || [];
+    assert.strictEqual(feet.length, 1, `${rel}: ${feet.length} footers`);
+    assert.strictEqual((src.match(NAV_RE) || []).length, 0, `${rel}: carries the software nav`);
+    if (first === null) first = strip(feet[0]);
+    assert.strictEqual(strip(feet[0]), first, `${rel}: its footer differs from the others`);
   }
 });

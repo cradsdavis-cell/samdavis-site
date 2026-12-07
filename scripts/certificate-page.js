@@ -18,7 +18,13 @@ const C = require('../lib/certificates.js');
 const { navHTML, footerHTML } = require('../lib/site.js');
 
 const ROOT = path.join(__dirname, '..');
-const DIR = path.join(ROOT, 'certificates');
+// Since 5 Dec 2026 this script's pages go to _src/certificates/ (never served);
+// scripts/ro/build.py carries each into the Restless Optimism shell at
+// certificates/, and writeCertificate() and writeIndex() run it and hand back
+// the served file.
+const DIR = path.join(ROOT, '_src', 'certificates');
+const SERVED = path.join(ROOT, 'certificates');
+const { buildRo } = require('./ro/run.js');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 const esc = (s) => String(s)
@@ -254,14 +260,16 @@ function writeCertificate(cert) {
   fs.mkdirSync(DIR, { recursive: true });
   const file = path.join(DIR, `${cert.id}.html`);
   fs.writeFileSync(file, certificatePage({ ...cert, name: cert.name.trim() }));
-  return file;
+  buildRo({ quiet: true });
+  return path.join(SERVED, `${cert.id}.html`);
 }
 
 function writeIndex() {
   fs.mkdirSync(DIR, { recursive: true });
   const file = path.join(DIR, 'index.html');
   fs.writeFileSync(file, indexPage());
-  return file;
+  buildRo({ quiet: true });
+  return path.join(SERVED, 'index.html');
 }
 
 if (require.main === module) {

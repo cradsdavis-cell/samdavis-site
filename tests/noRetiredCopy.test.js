@@ -50,19 +50,33 @@ const V5_PRICES = new Set(['A$250', 'A$350', 'A$700', 'A$1,500', 'A$300', 'A$99'
 // Running costs, not prices (Sam, 23 Nov 2026): the server in A$ beside "about €6",
 // Claude Pro in Australia, and the two together.
 const RUNNING_COSTS = new Set(['A$11', 'A$34', 'A$45']);
+// 5 Dec 2026 (Restless Optimism redesign): the home page moved to
+// home/index.html (the root index.html is archived), and the new pages write
+// the euro sign as &euro;, so the page is decoded before the server line is
+// looked for.
+const HOME = 'home/index.html';
 test('the v5 prices are the only prices on the offer and book pages', () => {
-  for (const rel of ['offer/index.html', 'index.html']) {
-    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8');
-    const prices = new Set([...src.matchAll(/A\$[\d,]+/g)].map((m) => m[0]));
+  for (const rel of ['offer/index.html', HOME]) {
+    const src = fs.readFileSync(path.join(ROOT, rel), 'utf8').replace(/&euro;/g, '€').replace(/&nbsp;/g, ' ');
+    // A comma counts only inside the number, so "A$700, then" reads as A$700.
+    const prices = new Set([...src.matchAll(/A\$\d+(?:,\d{3})*(?!\d)/g)].map((m) => m[0]));
     for (const p of prices) assert.ok(V5_PRICES.has(p) || RUNNING_COSTS.has(p), `${rel}: unexpected price ${p}`);
-    if (rel === 'index.html') {
-      // 19 Nov 2026 (Sam): the homepage shows the roadmap, Done for you and guided setup only.
-      assert.ok(prices.has('A$250') && prices.has('A$1,500') && prices.has('A$700'), `${rel}: the roadmap, Done for you and guided setup expected`);
+    if (rel === HOME) {
+      // 19 Nov 2026 (Sam): the homepage showed the roadmap, Done for you and guided setup.
+      // 4 Dec 2026 (Sam approved the Restless Optimism home copy, "Yes, opening A"):
+      // it shows the first step and the one after it, A$250 and A$700, and sends
+      // the rest to Prices ("What those cost").
+      // 5 Dec 2026 (design loop round 3, Sam: "Yes, apply it"): the first door's second line,
+      // "Then a Guided Setup · A$700", became "After the report: stop there, set it up with us,
+      // or have us build it." So the home page now shows the roadmap's price alone, and the
+      // setups' prices are one click away on Prices.
+      assert.deepStrictEqual([...prices].sort(), ['A$250'], `${rel}: the roadmap's price, nothing else`);
+      assert.match(src, /href="\/offer">What those cost/, `${rel}: links the full prices`);
     } else {
       assert.ok(prices.has('A$250') && prices.has('A$700') && prices.has('A$350') && prices.has('A$99'), `${rel}: the roadmap, the two v5 prices and membership expected`);
+      assert.ok(prices.has('A$300'), `${rel}: the hourly rate expected`);
+      assert.match(src, /from about €6 a month/, `${rel}: the server line says from about €6 a month`);
     }
-    if (rel !== 'index.html') assert.ok(prices.has('A$300'), `${rel}: the hourly rate expected`);
-    assert.match(src, /from about €6 a month/, `${rel}: the server line says from about €6 a month`);
     assert.ok(!/€35/.test(src), `${rel}: the retired €35 server price is gone`);
   }
 });

@@ -119,7 +119,13 @@ test('who-else: GET is refused; bad JSON is a 400', async () => {
 test('/thanks carries the "Who else" block, hidden until a guided setup is confirmed', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'thanks.html'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, '..', 'thanks.js'), 'utf8');
-  assert.match(html, /<div id="who-else" class="book-policy" hidden>/);
+  // 5 Dec 2026 (Restless Optimism redesign): the block's class changed from
+  // book-policy to note. What matters is that it ships hidden; the class is
+  // the designer's to rename.
+  const open = html.match(/<div id="who-else"[^>]*>/);
+  assert.ok(open, 'the who-else block is on the page');
+  assert.match(open[0], /\shidden(\s|>|=)/, 'and it ships hidden');
+  assert.ok(!/style="[^"]*display\s*:/.test(open[0]), 'with no inline display that would override hidden');
   assert.match(html, /Who else could do this with you\?/);
   assert.match(js, /params\.get\('sku'\) !== 'guided-setup'/);
   assert.match(js, /\/api\/who-else/);

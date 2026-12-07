@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" sizes="64x64" href="/lib/img/favicon.png">
+<link rel="icon" type="image/x-icon" href="/lib/img/favicon.ico">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crads-AI: a free, open-source AI assistant on a server you own</title>
+<meta name="description" content="A free, open-source AI assistant that runs on a server you own. It learns your voice, your people and your week, then does the admin.">
+<link rel="canonical" href="https://crads-ai.com">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Crads-AI">
+<meta property="og:url" content="https://crads-ai.com">
+<meta property="og:title" content="Crads-AI: a free, open-source AI assistant on a server you own">
+<meta property="og:description" content="A free, open-source AI assistant that runs on a server you own. It learns your voice, your people and your week, then does the admin.">
+<meta property="og:image" content="https://crads-ai.com/lib/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/lib/site.css">
+<script defer src="/lib/site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://crads-ai.com/#crads-ai",
+  "name": "Crads-AI",
+  "url": "https://crads-ai.com",
+  "downloadUrl": "https://crads-ai.com/download",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS",
+  "license": "https://www.gnu.org/licenses/agpl-3.0.html",
+  "codeRepository": "https://github.com/cradsdavis-cell/crads-ai",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "AUD" },
+  "description": "A free, open-source AI assistant that runs on a server you own. It learns your voice, your people and your week, then does the admin.",
+  "author": { "@type": "Person", "name": "Sam Davis", "url": "https://restlessoptimism.com/about" }
+}
+</script>
+<style>
+  /* The product home page (5 Dec 2026). Words carried over from the old home page's
+     software block and How it works; the look is lib/site.css. */
+  .product-head .lead { max-width: var(--read-col); color: var(--ink-soft); }
+  .product-head .ctas, .product-setup .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); }
+  .fourc-lines { list-style: none; padding: 0; margin: var(--space-3) 0; display: grid; gap: var(--space-2); max-width: var(--read-col); }
+  .fourc-lines li { display: grid; grid-template-columns: 9.5em 1fr; gap: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+  .fourc-lines strong { font-family: var(--serif); color: var(--ink-deep); }
+  @media (max-width: 520px) { .fourc-lines li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+
+<nav class="site-nav-bar" aria-label="Primary">
+  <a href="/" class="brand" aria-label="crads-ai home">
+    <img src="/lib/img/crads-stone.svg" alt="" width="35" height="36">
+    <span class="wordmark">crads-<span class="accent">ai</span></span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav-links" aria-label="Open menu">
+    <span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span><span class="nav-toggle-bar"></span>
+  </button>
+  <div class="nav-links" id="site-nav-links">
+    <a href="/how-it-works" class="nav-simple">How it works</a>
+    <a href="/docs" class="nav-simple">Docs</a>
+    <a href="/download" class="nav-simple">Download</a>
+    <a href="https://github.com/cradsdavis-cell/crads-ai" class="nav-simple">GitHub</a>
+    <a href="https://restlessoptimism.com/book/roadmap" class="nav-simple nav-cta">Book a roadmap</a>
+  </div>
+</nav>
+
+<main>
+  <section class="page-head wrap product-head">
+    <div>
+      <p class="eyebrow">Free and open source</p>
+      <h1>An assistant <em>that knows you.</em></h1>
+      <p class="lead">Crads-AI is a free, open-source AI assistant that runs on a server you own. It learns your voice, your people and your week, then does the admin.</p>
+      <div class="ctas">
+        <a class="cta-primary" href="/download">Download the software</a>
+        <a class="cta-secondary" href="/docs/first-hour">Follow the first hour →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- The same film the docs and How it works open with -->
+  <section class="section section-tight wrap film-section">
+    <figure class="film" data-film>
+      <div class="film-frame">
+        <video controls playsinline preload="none" poster="/lib/video/posters/an-assistant-that-knows-you-title.jpg" aria-label="An assistant that knows you: why I built it, what it is, the four Cs, and how you get one. Three and a half minutes, captions, no voice."><source src="/lib/video/an-assistant-that-knows-you.mp4" type="video/mp4"></video>
+        <button class="film-play" type="button" aria-label="Play the film"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg></button>
+      </div>
+      <figcaption>An assistant that knows you: why I built it, what it is, the four Cs, and how you get one. Three and a half minutes, captions, no voice.</figcaption>
+    </figure>
+  </section>
+
+  <section class="section section-tight wrap" id="how">
+    <div class="read-col">
+      <p class="eyebrow">How it works</p>
+      <h2>It remembers you <em>because it writes things down.</em></h2>
+      <p>Everything it learns goes into a folder of plain files, which it reads every time it starts. The folder has four layers, and the <a href="/docs">docs</a> walk every part.</p>
+    </div>
+    <ul class="fourc-lines">
+      <li><strong>Context</strong><span>What it knows about you.</span></li>
+      <li><strong>Connections</strong><span>What it can reach.</span></li>
+      <li><strong>Capabilities</strong><span>Blueprints for your workflows.</span></li>
+      <li><strong>Cadence</strong><span>The heartbeat.</span></li>
+    </ul>
+    <a class="cta-secondary" href="/how-it-works#the-four-layers">How the four layers work →</a>
+  </section>
+
+  <section class="section section-tight wrap" id="where-it-lives">
+    <div class="read-col">
+      <h2>Where it lives</h2>
+      <p>Three places, all yours, or one folder on your laptop. Nothing sits with Crads-AI, because there is nothing central to sit with. What you type goes to Claude, on Anthropic's servers, under your own Claude account.</p>
+      <a class="cta-secondary" href="/how-it-works#where-it-lives">The three places →</a>
+    </div>
+  </section>
+
+  <section class="section section-tight wrap product-setup" id="set-up">
+    <div class="read-col">
+      <p class="eyebrow">Rather have it set up for you?</p>
+      <h2>Restless Optimism builds it for you, or with you.</h2>
+      <p>Crads-AI is made by Dr Sam Davis, the founder of Restless Optimism. An AI roadmap finds where AI would help in your business; a setup builds it on a small server in your own account.</p>
+      <div class="ctas">
+        <a class="cta-primary" href="https://restlessoptimism.com/book/roadmap">Book an AI roadmap</a>
+        <a class="cta-secondary" href="https://restlessoptimism.com/offer">What each one includes →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-contact">
+    <span class="wordmark">crads-<span class="accent">ai</span></span>
+    <div><a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></div>
+    <div><a href="https://linkedin.com/in/samuel-davis4" target="_blank" rel="noopener">linkedin.com/in/samuel-davis4</a></div>
+    <div>Crads AI is made by Samuel Davis, a sole trader · ABN&nbsp;26&nbsp;929&nbsp;349&nbsp;775</div>
+    <div class="location">Ffestiniog, Wales.</div>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">The software</h2>
+    <ul>
+      <li><a href="/download">Download</a></li>
+      <li><a href="/how-it-works">How it works</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/docs/faq">FAQ</a></li>
+      <li><a href="https://github.com/cradsdavis-cell/crads-ai">GitHub</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">Have it set up</h2>
+    <ul>
+      <li><a href="https://restlessoptimism.com/book/roadmap">Book a roadmap</a></li>
+      <li><a href="https://restlessoptimism.com/offer">Pricing</a></li>
+      <li><a href="https://restlessoptimism.com/book/done-for-you">Done for you</a></li>
+      <li><a href="https://restlessoptimism.com/membership">Membership</a></li>
+      <li><a href="https://restlessoptimism.com">Restless Optimism</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h2 class="footer-head">The small print</h2>
+    <ul>
+      <li><a href="/docs/terms">Terms</a></li>
+      <li><a href="/docs/privacy-policy">Privacy</a></li>
+      <li><a href="/docs/acceptable-use">Acceptable use</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
