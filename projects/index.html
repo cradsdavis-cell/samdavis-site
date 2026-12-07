@@ -43,6 +43,8 @@
 .cards .yr{font:13px var(--sans);color:var(--soft)}
 .cards p{margin:0;font-size:16.5px;line-height:1.55;color:var(--soft);flex:1}
 .cards .go{align-self:flex-start;margin-top:6px}
+.cards .links{display:flex;flex-wrap:wrap;gap:10px 22px;align-self:flex-start;margin-top:6px}
+.cards .links .go{margin-top:0}
 
 /* ------------------------------------------------- your data, and who */
 .who{padding-top:clamp(80px,12vh,128px)}
@@ -162,7 +164,7 @@
 <section class="built wrap" id="built" data-sc-act="flow" data-folio="Things we&rsquo;ve built" aria-labelledby="built-h">
   <div class="shead"><h2 class="h-serif" id="built-h">Things we&rsquo;ve built</h2></div>
   <ul class="cards">
-    <li><h3>Crads-AI</h3><span class="yr">2026</span><p>A free, open-source assistant that runs on Claude, in the owner&rsquo;s own accounts.</p><a class="go" href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a></li>
+    <li><h3>Crads-AI</h3><span class="yr">2026</span><p>A free, open-source assistant that runs on Claude, in the owner&rsquo;s own accounts.</p><span class="links"><a class="go" href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a><a class="go" href="https://crads-ai.com">crads-ai.com <span aria-hidden="true">&rarr;</span></a></span></li>
     <li><h3>BayeSpace</h3><span class="yr">2022 to 2025</span><p>The Bayesian framework from our founder&rsquo;s PhD, for spatial environmental models.</p><a class="go" href="https://github.com/cradsdavis-cell/BayeSpace" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&rarr;</span></a></li>
     <li><h3>A phone voice agent</h3><span class="yr">2026</span><p>A phone line into our own assistant: speech in, Claude with tools in the middle, speech back out.</p></li>
     <li><h3>Derwen</h3><span class="yr">2025</span><p>A biodiversity assistant that answers with sources and looks species up in GBIF.</p></li>
@@ -186,6 +188,7 @@
     <div class="small">
       <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
+      <p>We also make Crads-AI, a free, open-source AI assistant that runs on a server you own. It has its own site: <a href="https://crads-ai.com">crads-ai.com</a></p>
       <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer>
