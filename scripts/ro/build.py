@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Write the Restless Optimism pages that come from a script: every essay, the guides, the
-Thursday letter and its issues, the completion certificates.
+Thursday letter and its issues, the completion certificates. It also adds, to the shared
+404.html, the tag that shows the software site's own "Page not found" on crads-ai.com
+(notfound.py).
 
     npm run ro            python3 scripts/ro/build.py           write what changed
     npm run ro:check      python3 scripts/ro/build.py --check   write nothing; exit 1 if a page is stale
@@ -19,7 +21,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import out  # noqa: E402
 
-for part in ('reading.py', 'certs.py'):
+for part in ('reading.py', 'certs.py', 'notfound.py'):
     runpy.run_path(str(HERE / part))
 
 if out.CHECK:
