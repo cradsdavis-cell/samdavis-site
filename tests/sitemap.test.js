@@ -58,9 +58,10 @@ test('the product pages are in the crads-ai.com sitemap', () => {
 
 test('the business pages are in the restlessoptimism.com sitemap', () => {
   const have = new Set(locs('ro'));
-  for (const u of ['/', '/offer', '/book/roadmap', '/projects', '/websites', '/about', '/writing', '/guides', '/newsletter', '/membership']) {
+  for (const u of ['/', '/offer', '/book/roadmap', '/projects', '/websites', '/about', '/writing', '/guides', '/newsletter']) {
     assert.ok(have.has(`${RO}${u}`), `expected ${u} in sitemap.xml`);
   }
+  assert.ok(!have.has(`${RO}/membership`), 'the membership is off the site (8 Dec 2026)');
 });
 
 test('robots.txt names both sitemaps, each on its own domain', () => {

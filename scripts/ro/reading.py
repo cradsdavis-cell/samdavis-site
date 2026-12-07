@@ -179,7 +179,7 @@ SHELL = """<!doctype html>
 {after}
 <section class="wrap" aria-label="Small print">
   <footer class="foot">
-    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing"{cur}>Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing"{cur}>Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a></nav>
     <div class="small">
       <p><img src="{up}assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Email <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a></p>

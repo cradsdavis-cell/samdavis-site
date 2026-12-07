@@ -159,9 +159,8 @@
     },
     {
       "source": "/membership",
-      "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimism.com/membership?from=crads-ai",
-      "permanent": true
+      "destination": "https://restlessoptimism.com/offer",
+      "permanent": false
     },
     {
       "source": "/writing",
@@ -219,9 +218,8 @@
     },
     {
       "source": "/membership/:path*",
-      "has": [{ "type": "host", "value": "crads-ai.com" }],
-      "destination": "https://restlessoptimism.com/membership/:path*",
-      "permanent": true
+      "destination": "https://restlessoptimism.com/offer",
+      "permanent": false
     },
     {
       "source": "/book/:path*",

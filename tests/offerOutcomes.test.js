@@ -11,7 +11,8 @@
 // roadmap a <section>, the three setups <li class="opt">), and its outcome
 // line is <p class="short">. The table leg of the check went with the table;
 // the card and the booking page still have to agree. Bespoke is the
-// "Something bigger" block and membership the "After the first month" section.
+// "Something bigger" block and support (30 days, since the membership left
+// the site on 8 Dec 2026) the "After the first month" section.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
@@ -47,7 +48,7 @@ const offer = read('offer/index.html');
 // are also found by the markup they have today.
 const OPENERS = {
   bespoke: /<div class="bigger"[^>]*>/,
-  membership: /<section\b[^>]*\bid="month"[^>]*>/,
+  support: /<section\b[^>]*\bid="month"[^>]*>/,
 };
 function blockStart(sku) {
   const byId = new RegExp(`<(?:section|li|div|article)\\b[^>]*\\bid="${sku}"[^>]*>`).exec(offer);
@@ -112,7 +113,7 @@ test('the one-pager PDF is still shipped at its address', () => {
 // holds from both: the ruled order (19 Nov: Done for you straight after the
 // roadmap), and each setup showing its outcome, its price and its button.
 test('/offer: the offers in the ruled order, each setup with its outcome, price and button', () => {
-  const skus = ['roadmap', 'done-for-you', 'guided-setup', 'walkthrough', 'bespoke', 'membership'];
+  const skus = ['roadmap', 'done-for-you', 'guided-setup', 'walkthrough', 'bespoke', 'support'];
   const starts = skus.map(blockStart);
   assert.ok(starts.every((i) => i > -1), `an offer is missing: ${skus.filter((_, i) => starts[i] < 0)}`);
   assert.deepStrictEqual([...starts].sort((a, b) => a - b), starts, 'the offers in the ruled order');
