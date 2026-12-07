@@ -52,7 +52,8 @@ test('NAV_ITEMS is the software nav, with one button across to a roadmap', () =>
 test('the footer keeps the software links here and sends the paid offer across', () => {
   const footerHrefs = FOOTER_GROUPS.flatMap((g) => g.links.map((l) => l.href));
   for (const h of ['/download', '/docs', '/docs/faq', '/how-it-works']) assert.ok(footerHrefs.includes(h), `footer lacks ${h}`);
-  for (const h of [`${RO}/book/roadmap`, `${RO}/offer`, `${RO}/membership`, RO]) assert.ok(footerHrefs.includes(h), `footer lacks ${h}`);
+  for (const h of [`${RO}/book/roadmap`, `${RO}/offer`, RO]) assert.ok(footerHrefs.includes(h), `footer lacks ${h}`);
+  assert.ok(!footerHrefs.some((h) => /\/membership\b/.test(h)), 'the membership is off the site (8 Dec 2026)');
   assert.ok(!footerHrefs.some((h) => /\/book$/.test(h)), '"All booking options" is retired (12 Nov 2026): /offer lists every offer');
   assert.match(footerHTML(), /<div class="location">Ffestiniog, Wales\.<\/div>/, 'Ffestiniog since 3 Dec 2026');
 });

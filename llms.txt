@@ -95,7 +95,6 @@
 - [Book an AI roadmap, A$250](https://restlessoptimism.com/book/roadmap): An AI roadmap: a 30-minute call on every pain point in your business, a written report on where AI could help, and a second call to go through it. A$250.
 - [Book a walkthrough, A$350](https://restlessoptimism.com/book/walkthrough): Walkthrough: an hour setting up Crads-AI and learning to use it, the interview as homework, then 30 minutes on what it learned. A$350.
 - [Completion certificates](https://restlessoptimism.com/certificates): What a Crads AI completion certificate means, how it's awarded, and how to check one.
-- [Membership, A$99 a month](https://restlessoptimism.com/membership): Answers when you're stuck, and an hour a week together: Slack answers within a working day and a weekly hour on video, for A$99 a month. Cancel any time.
 - [Prices: AI roadmap, setups, done for you](https://restlessoptimism.com/offer): Start with an AI roadmap, then stop there, set it up with us, or have us build it. Every option is a fixed price, paid once, in Australian dollars.
 
 ## Guides

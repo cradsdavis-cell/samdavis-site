@@ -47,7 +47,7 @@ const SUMMARY = `# Crads-AI
 const SECTIONS = [
   ['Start here', 'crads', (u) => ['/', '/how-it-works', '/download', '/docs', '/docs/faq', '/docs/what-a-mineral-is', '/docs/self-hosted-claude', '/docs/what-an-ai-ea-is'].includes(u)],
   ['Docs', 'crads', (u) => u.startsWith('/docs/')],
-  ['Setup and support', 'ro', (u) => u === '/offer' || u === '/membership' || u.startsWith('/book') || u === '/certificates'],
+  ['Setup and support', 'ro', (u) => u === '/offer' || u.startsWith('/book') || u === '/certificates'],
   ['Guides', 'ro', (u) => u === '/guides' || u.startsWith('/guides/')],
   ['About', 'ro', (u) => ['/', '/about', '/projects', '/websites'].includes(u)],
   ['Writing', 'ro', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],

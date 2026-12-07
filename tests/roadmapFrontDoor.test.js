@@ -101,18 +101,30 @@ test('one phrase per fact: 3 business days, Book a roadmap, guided setup', () =>
   assert.match(referrals, /they buy a guided setup, they get A\$100 off/);
 });
 
-// 5 Dec 2026 (Sam: "The Thursday hour"): the members' weekly call has one name
-// on every page. The setup booking pages said "the weekly group drop-in call",
-// and Membership's library and welcome page said "the drop-in".
-test("the members' call is the Thursday hour on every page", () => {
-  const pages = ['offer/index.html', 'membership/index.html', 'membership/welcome.html',
-    'book/walkthrough.html', 'book/group-walkthrough.html', 'book/guided-setup.html', 'book/done-for-you.html'];
+// 8 Dec 2026 (Sam: "Take it off now"): the membership is off the site and the
+// Thursday hour ends after 17 Dec. A setup comes with 30 days of Slack support,
+// and /membership goes to Prices (not permanently, in case it comes back). The
+// page and its checkout are in archive/2026-12-08-membership-retired/. Docs pages
+// are generated in the app repo; site.js swaps their footer at runtime.
+test('the membership is off the site: a setup comes with 30 days of support', () => {
+  const pages = ['offer/index.html', 'book/walkthrough.html', 'book/group-walkthrough.html',
+    'book/guided-setup.html', 'book/done-for-you.html'];
   for (const rel of pages) {
     const page = read(rel);
-    assert.ok(!/drop-in/i.test(page), `${rel}: no "drop-in"`);
-    assert.match(page, /Thursday hour/, rel);
+    assert.ok(!/membership|Thursday hour|drop-in|A\$99/i.test(page), `${rel}: no membership`);
+    assert.match(page, /30 days of support/, rel);
   }
-  assert.match(read('book/guided-setup.html'), /and the Thursday hour \(a weekly group call on video\)\./);
+  const { servedHtml } = require('../scripts/served.js');
+  for (const rel of servedHtml()) {
+    if (rel.startsWith('docs/')) continue;
+    assert.ok(!/href="[^"]*\/membership\b/.test(read(rel)), `${rel}: no link to /membership`);
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'membership')), 'the membership page is archived');
+  const cfg = JSON.parse(read('vercel.json'));
+  for (const source of ['/membership', '/membership/:path*']) {
+    const r = cfg.redirects.find((x) => x.source === source);
+    assert.ok(r && !r.has && r.destination === `${SITE}/offer` && r.permanent === false, `${source} goes to Prices, on both domains`);
+  }
 });
 
 // 5 Dec 2026 (Sam: "No, drop the channel"): the guided setup page promises a
@@ -166,19 +178,16 @@ test('the letter box on essays and guides says what Home\'s third door says', ()
 });
 
 // Sam, 6 Dec 2026 ("Yes, all three"), after Brian Lamy's note that the headings were generic labels.
-test('Websites and Membership head their sections with what the section says', () => {
+test('Websites heads its sections with what the section says', () => {
   const web = read('websites/index.html');
   assert.match(web, /<h2[^>]*id="how-h"[^>]*>You see the new page before you decide\.<\/h2>/);
-  const mem = read('membership/index.html');
-  assert.match(mem, /<h2[^>]*id="gets-h"[^>]*>Help any day, and an hour every Thursday\.<\/h2>/);
-  assert.match(mem, /<h2[^>]*id="for-h"[^>]*>For anyone using an AI assistant at work, whoever set it up\.<\/h2>/);
 });
 
 // Sam, 6 Dec 2026: "Make it clear that there are 3 streams and that whoever you are, you'll know
 // immediately which stream is for you." Design A, with his third label ("If you are curious").
 test('every Restless Optimism page carries the three-stream bar', () => {
   const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'websites/index.html', 'writing/index.html',
-    'about/index.html', 'membership/index.html', 'book/roadmap.html', 'referrals/index.html', '404.html', 'thanks.html',
+    'about/index.html', 'book/roadmap.html', 'referrals/index.html', '404.html', 'thanks.html',
     'writing/nice-or-kind/index.html', 'guides/index.html', 'newsletter/2/index.html', 'certificates/index.html'];
   const streams = [['/offer', 'If you run a business', 'The AI roadmap'], ['/projects', 'If you have a project', 'Projects'],
     ['/writing', 'If you are curious', 'Writing']];
@@ -196,7 +205,6 @@ test('every Restless Optimism page carries the three-stream bar', () => {
   }
   const mark = (rel) => (read(rel).match(/<nav aria-label="Site">[\s\S]*?<\/nav>/)[0].match(/href="([^"]+)" aria-current="page"/) || [])[1];
   assert.strictEqual(mark('offer/index.html'), '/offer');
-  assert.strictEqual(mark('membership/index.html'), '/offer');
   assert.strictEqual(mark('projects/index.html'), '/projects');
   assert.strictEqual(mark('websites/index.html'), '/projects', 'Websites sits in the project stream');
   assert.strictEqual(mark('guides/index.html'), '/writing');
@@ -250,7 +258,7 @@ test('Projects points to the Websites offer from its body', () => {
 // number on every page; the rebrand dropped both without a ruling. The email comes back, the phone doesn't.
 test('every Restless Optimism footer gives the email address, and no phone number', () => {
   const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'websites/index.html', 'writing/index.html',
-    'about/index.html', 'membership/index.html', 'membership/welcome.html', 'book/roadmap.html', 'book/group-walkthrough.html',
+    'about/index.html', 'book/roadmap.html', 'book/group-walkthrough.html',
     'referrals/index.html', '404.html', 'thanks.html', 'booking-failed.html', 'writing/nice-or-kind/index.html',
     'guides/index.html', 'guides/ai-social-media-posts/index.html', 'newsletter/2/index.html', 'certificates/index.html',
     'certificates/CA-XW884A.html'];

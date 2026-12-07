@@ -113,7 +113,7 @@ test('about page renders the canonical site-footer', () => {
   const foot = html.match(/<footer class="foot"[^>]*>[\s\S]*?<\/footer>/);
   assert.ok(foot, 'expected canonical site-footer');
   assert.match(foot[0], /<nav\b[^>]*>/, 'expected the footer nav');
-  for (const href of ['/', '/projects', '/websites', '/writing', '/about', '/offer', '/membership']) {
+  for (const href of ['/', '/projects', '/websites', '/writing', '/about', '/offer']) {
     assert.ok(foot[0].includes(`href="${href}"`), `expected footer link to ${href}`);
   }
   // no "trading as" until a business name is registered (Sam, 5 Dec 2026)
@@ -311,7 +311,7 @@ test('a link that reads crads-ai.com goes to crads-ai.com', () => {
 // site, in the rename note too. The Certificates page still says what issued
 // certificates say ("Crads AI"), so it is not checked here.
 test('the software is spelt Crads-AI on the hand-built pages', () => {
-  for (const rel of ['home/index.html', 'offer/index.html', 'about/index.html', 'projects/index.html', 'membership/index.html', 'ro-renamed.js']) {
+  for (const rel of ['home/index.html', 'offer/index.html', 'about/index.html', 'projects/index.html', 'ro-renamed.js']) {
     const src = fs.readFileSync(path.join(__dirname, '..', rel), 'utf8');
     assert.ok(!/Crads AI\b/.test(src), `${rel}: "Crads-AI", with the hyphen`);
   }

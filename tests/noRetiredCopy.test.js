@@ -46,7 +46,9 @@ test('no page carries a retired-offers block', () => {
 // then A$99 a month. The one-off hourly rate is on /offer: A$233 until
 // 12 Nov 2026, then a round A$300 (Sam). A$300 was a retired session price
 // before that, so it left the RETIRED list the same day.
-const V5_PRICES = new Set(['A$250', 'A$350', 'A$700', 'A$1,500', 'A$300', 'A$99']);
+// 8 Dec 2026 (Sam: "Take it off now"): the membership is off the site, so
+// A$99 left the set; a setup comes with 30 days of support instead.
+const V5_PRICES = new Set(['A$250', 'A$350', 'A$700', 'A$1,500', 'A$300']);
 // Running costs, not prices (Sam, 23 Nov 2026): the server in A$ beside "about €6",
 // Claude Pro in Australia, and the two together.
 const RUNNING_COSTS = new Set(['A$11', 'A$34', 'A$45']);
@@ -73,7 +75,7 @@ test('the v5 prices are the only prices on the offer and book pages', () => {
       assert.deepStrictEqual([...prices].sort(), ['A$250'], `${rel}: the roadmap's price, nothing else`);
       assert.match(src, /href="\/offer">What those cost/, `${rel}: links the full prices`);
     } else {
-      assert.ok(prices.has('A$250') && prices.has('A$700') && prices.has('A$350') && prices.has('A$99'), `${rel}: the roadmap, the two v5 prices and membership expected`);
+      assert.ok(prices.has('A$250') && prices.has('A$700') && prices.has('A$350'), `${rel}: the roadmap and the two v5 prices expected`);
       assert.ok(prices.has('A$300'), `${rel}: the hourly rate expected`);
       assert.match(src, /from about €6 a month/, `${rel}: the server line says from about €6 a month`);
     }

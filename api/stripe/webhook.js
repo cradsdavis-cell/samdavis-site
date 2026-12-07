@@ -151,7 +151,8 @@ module.exports = async (req, res) => {
     res.status(200).json({ received: true, no_op: true, source: 'payment_link' });
     return;
   }
-  // The same for /membership's own checkout (api/membership.js): a
+  // The same for /membership's own checkout (api/membership.js, archived
+  // 8 Dec 2026 with the membership): a
   // subscription, no slot. The receipt comes from Stripe and the welcome from
   // Sam; the cockpit reads the subscription from Stripe.
   if (session.metadata && session.metadata.kind === 'membership') {
