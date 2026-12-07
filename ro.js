@@ -26,7 +26,7 @@
 
 (function(){
   var MSG={sent:'Nearly there. Check your inbox for a link to confirm.',invalid:'That email doesn’t look right. Give it another go?',
-    slow:'Too many tries. Give it 15 minutes and try again.',error:'Something went wrong on our end. Email sam@crads-ai.com and we’ll add you by hand.'};
+    slow:'Too many tries. Give it 15 minutes and try again.',error:'Something went wrong on our end. Email sam@restlessoptimism.com and we’ll add you by hand.'};
   [].forEach.call(document.querySelectorAll('.letterform'),function(form){
     var st=form.querySelector('.fstatus'), bt=form.querySelector('button');
     form.addEventListener('submit',function(e){

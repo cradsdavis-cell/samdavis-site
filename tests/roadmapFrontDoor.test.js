@@ -257,7 +257,7 @@ test('every Restless Optimism footer gives the email address, and no phone numbe
   for (const rel of pages) {
     const html = read(rel);
     const foot = html.slice(html.lastIndexOf('<footer'));
-    assert.match(foot, /<p>Email <a href="mailto:sam@crads-ai\.com">sam@crads-ai\.com<\/a><\/p>/, `${rel}: footer email`);
+    assert.match(foot, /<p>Email <a href="mailto:sam@restlessoptimism\.com">sam@restlessoptimism\.com<\/a><\/p>/, `${rel}: footer email`);
     assert.doesNotMatch(html, /0493|tel:/, `${rel}: no phone number`);
   }
 });
