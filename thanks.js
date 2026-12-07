@@ -68,7 +68,7 @@
       } catch (err) {
         errBox.textContent = err.message === 'invalid_email'
           ? "That email doesn't look right. Check it, or leave it blank."
-          : 'That didn\'t send. Email their name to sam@crads-ai.com instead.';
+          : 'That didn\'t send. Email their name to sam@restlessoptimism.com instead.';
         errBox.hidden = false;
         btn.disabled = false; btn.textContent = 'Send';
       }
@@ -102,14 +102,14 @@
       if (consecutiveErrors >= 3) {
         header.textContent = 'Network error.';
         header.classList.remove('polling');
-        subhead.innerHTML = 'Can\'t reach the booking server. Refresh the page; if it persists, email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a> with your receipt.';
+        subhead.innerHTML = 'Can\'t reach the booking server. Refresh the page; if it persists, email <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a> with your receipt.';
         return;
       }
     }
     if (attempts >= maxAttempts) {
       header.textContent = 'Still processing.';
       header.classList.remove('polling');
-      subhead.innerHTML = 'Booking is taking longer than expected. Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a> with your receipt and we\'ll sort it manually.';
+      subhead.innerHTML = 'Booking is taking longer than expected. Email <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a> with your receipt and we\'ll sort it manually.';
       return;
     }
     setTimeout(poll, 2000);

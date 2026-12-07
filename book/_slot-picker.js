@@ -138,7 +138,7 @@
       await refReady;
       renderSlots(data.slots);
     } catch (err) {
-      root.innerHTML = `<div class="slot-error">Couldn't load slots: ${err.message}. Refresh or email sam@crads-ai.com.</div>`;
+      root.innerHTML = `<div class="slot-error">Couldn't load slots: ${err.message}. Refresh or email sam@restlessoptimism.com.</div>`;
     }
   }
 
@@ -181,7 +181,7 @@
     if (slots.length === 0) {
       // A page may set its own empty-state line (the group walkthrough opens
       // only on cohort dates, so "no availability" reads wrong there).
-      root.innerHTML = window.EMPTY_SLOTS_HTML || '<div class="slot-error">No availability in the next 3 weeks. Email sam@crads-ai.com to arrange.</div>';
+      root.innerHTML = window.EMPTY_SLOTS_HTML || '<div class="slot-error">No availability in the next 3 weeks. Email sam@restlessoptimism.com to arrange.</div>';
       return;
     }
     const byDay = {};
@@ -313,7 +313,7 @@
         ? "The person who sent you joins this call, and they aren't free then. Pick another time."
         : err.message === 'invalid_code'
         ? "That discount code isn't valid, or it has been used up. Check it, or clear the box to book at the full price."
-        : `Couldn't proceed: ${err.message}. Try a different slot or email sam@crads-ai.com.`;
+        : `Couldn't proceed: ${err.message}. Try a different slot or email sam@restlessoptimism.com.`;
       errBox.style.display = 'block';
       submitBtn.disabled = false; submitBtn.textContent = isPaid ? 'Book + Pay →' : 'Book →';
     }

@@ -26,7 +26,7 @@ test('every Restless Optimism page says what Crads-AI is and links to it, in the
     const foot = html.slice(html.lastIndexOf('<footer class="foot"'));
     assert.strictEqual(foot.split(ABOUT_CRADS).length, 2, `${rel}: the Crads-AI line, once, in the footer`);
     // under the email line, above the legal line
-    assert.ok(foot.indexOf('mailto:sam@crads-ai.com') < foot.indexOf(ABOUT_CRADS), `${rel}: after the email`);
+    assert.ok(foot.indexOf('mailto:sam@restlessoptimism.com') < foot.indexOf(ABOUT_CRADS), `${rel}: after the email`);
     assert.ok(foot.indexOf(ABOUT_CRADS) < foot.indexOf('Restless Optimism is run by'), `${rel}: before the legal line`);
   }
 });

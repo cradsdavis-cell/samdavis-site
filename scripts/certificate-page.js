@@ -183,7 +183,7 @@ const CHECK_SCRIPT = `
     msg.textContent = 'Checking\\u2026';
     fetch('/certificates/' + id, { method: 'HEAD' }).then(function (r) {
       if (r.ok) { window.location.href = '/certificates/' + id; return; }
-      msg.textContent = 'No certificate with the ID ' + id + '. Check the letters, or email sam@crads-ai.com.';
+      msg.textContent = 'No certificate with the ID ' + id + '. Check the letters, or email sam@restlessoptimism.com.';
     }).catch(function () { window.location.href = '/certificates/' + id; });
   });
 })();

@@ -121,7 +121,7 @@ SHELL = """<!doctype html>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a><a href="/membership">Membership</a></nav>
     <div class="small">
       <p><img src="../assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
-      <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
+      <p>Email <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a></p>
       <p>We also make Crads-AI, a free, open-source AI assistant that runs on a server you own. It has its own site: <a href="https://crads-ai.com">crads-ai.com</a></p>
       <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
@@ -187,7 +187,7 @@ for cid in names:
 live = show('certificates/index.html')
 title, desc, body = parts(live)
 script = re.search(r'</main>\s*\n(<script>\n\(function \(\) \{\n  var form = document.getElementById\(\'cert-check\'\);.*?</script>)\n', live, re.S).group(1)
-assert script.count("'/certificates/' + id") == 3 and 'sam@crads-ai.com' in script
+assert script.count("'/certificates/' + id") == 3 and script.count('sam@restlessoptimism.com') == 1
 body = voice(body, 2, 'index')
 for a, b in INDEX_WORDS:
     assert body.count(a) == 1, a
