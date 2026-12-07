@@ -1,5 +1,5 @@
 // scripts/build-newsletter-index.mjs - writes newsletter/index.html, the home of
-// Restless Optimist (Sam's weekly letter, "The Crads-AI letter" until 3 Nov 2026):
+// Restless Optimism (Sam's weekly letter, "The Crads-AI letter" until 3 Nov 2026):
 // the name and the sign-up, the newest issue in full, then every issue.
 //   npm run newsletter   (then npm run sitemap && npm run llms)
 // Issues are the web copies at _src/newsletter/<N>/index.html, written by the
@@ -17,7 +17,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Since 5 Dec 2026 the issue pages this reads, and the index it writes, live in
 // _src/newsletter/ (never served): they are the letter as the second brain's
 // web.mjs and this script write it. scripts/ro/build.py then carries each one
-// into the Restless Optimist shell at /newsletter, and this script runs it.
+// into the Restless Optimism shell at /newsletter, and this script runs it.
 const DIR = path.join(ROOT, '_src', 'newsletter');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -40,8 +40,8 @@ export function readIssues() {
 
 export function renderIndex(issues) {
   const [latest] = issues;
-  const title = 'Restless Optimist · Sam Davis’s weekly letter';
-  const desc = 'Restless Optimist, Sam Davis’s weekly letter: one essay and three bits of AI news worth your time, every Thursday. Read the latest issue and the archive, or sign up.';
+  const title = 'Restless Optimism · Sam Davis’s weekly letter';
+  const desc = 'Restless Optimism, Sam Davis’s weekly letter: one essay and three bits of AI news worth your time, every Thursday. Read the latest issue and the archive, or sign up.';
   const archive = issues.map((i) => [
     '        <li>',
     `          <a href="/newsletter/${i.number}">`,
@@ -80,7 +80,7 @@ ${navHTML('/newsletter')}
 <main class="letter-home">
   <header class="letter-hero wrap">
     <p class="eyebrow">The weekly letter</p>
-    <h1>Restless Optimist</h1>
+    <h1>Restless Optimism</h1>
     <p class="letter-tagline">Exploring the edges of AI, business and adventure.</p>
     <p class="letter-what">Every Thursday: one essay and three bits of AI news worth your time, short enough to read over a coffee.</p>
     <div class="letter-signup"></div>

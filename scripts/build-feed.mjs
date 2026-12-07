@@ -50,7 +50,7 @@ export function feedItems() {
     const src = fs.readFileSync(file, 'utf8');
     items.push({
       slug,
-      title: pick(src, /<title>([^<]+)<\/title>/, 'title', rel).replace(/\s*(?:·|&middot;)\s*(?:Sam Davis|Restless Optimist, by Dr Sam Davis)$/, ''),
+      title: pick(src, /<title>([^<]+)<\/title>/, 'title', rel).replace(/\s*(?:·|&middot;)\s*(?:Sam Davis|Restless Optimism, by Dr Sam Davis)$/, ''),
       description: pick(src, /<meta name="description" content="([^"]*)"/, 'meta description', rel),
       link: pick(src, /<link rel="canonical" href="([^"]+)"/, 'canonical', rel),
       date: pick(src, /"datePublished":"(\d{4}-\d{2}-\d{2})"/, 'datePublished', rel),

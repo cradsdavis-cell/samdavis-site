@@ -119,7 +119,7 @@ test('who-else: GET is refused; bad JSON is a 400', async () => {
 test('/thanks carries the "Who else" block, hidden until a guided setup is confirmed', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'thanks.html'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, '..', 'thanks.js'), 'utf8');
-  // 5 Dec 2026 (Restless Optimist redesign): the block's class changed from
+  // 5 Dec 2026 (Restless Optimism redesign): the block's class changed from
   // book-policy to note. What matters is that it ships hidden; the class is
   // the designer's to rename.
   const open = html.match(/<div id="who-else"[^>]*>/);

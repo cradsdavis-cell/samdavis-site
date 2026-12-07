@@ -1,6 +1,6 @@
 // tests/index.test.js - the two home pages.
 //
-// 5 Dec 2026: Restless Optimist is the brand of everything Sam does, and
+// 5 Dec 2026: Restless Optimism is the brand of everything Sam does, and
 // Crads-AI is the software only. So there are two home pages in this repo:
 //   home/index.html      served at restlessoptimism.com/  (the business)
 //   crads-ai/index.html  served at crads-ai.com/         (the software)
@@ -41,8 +41,8 @@ test('there is no root index.html: each domain has its own home page', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'crads-ai', 'index.html')));
 });
 
-test('the head names Restless Optimist and its own address', () => {
-  assert.ok(head.includes('<title>Restless Optimist: putting AI to work, by Dr Sam Davis</title>'), 'title (Sam, 3 Dec 2026: the brand and the byline; 5 Dec: and what we do, between them)');
+test('the head names Restless Optimism and its own address', () => {
+  assert.ok(head.includes('<title>Restless Optimism: putting AI to work, by Dr Sam Davis</title>'), 'title (Sam, 3 Dec 2026: the brand and the byline; 5 Dec: and what we do, between them)');
   assert.ok(head.includes('<link rel="canonical" href="https://restlessoptimism.com">'));
   const desc = head.match(/<meta name="description" content="([^"]*)">/)[1];
   assert.match(desc, /^We work out where AI can help in your business, and build it with you\./, 'the headline sentence, as on the page (Sam, 6 Dec 2026)');
@@ -102,7 +102,7 @@ test('in their words: five named clients, no anonymous quote', () => {
 // Include their logos". 30 Nov: The Impact Collab, with their own
 // light-background logo (Abbey's yes). 3 Dec: Climate Action Crew (Cesar's OK),
 // their mark beside the name in house type, unlinked because they have no site.
-// The Restless Optimist page adds Wildly Calm, which Sam co-founded. Partner
+// The Restless Optimism page adds Wildly Calm, which Sam co-founded. Partner
 // booking codes are private, so none appears on the page.
 test('partners: under the quotes, linked to their own sites, no codes', () => {
   const voices = section('voices');
@@ -169,7 +169,7 @@ test('the home page counts its views and loads nothing from the old design', () 
 test('structured data: the site, the roadmap service and Sam', () => {
   const blocks = ldBlocks(html);
   const site = blocks.find((b) => b['@type'] === 'WebSite');
-  assert.ok(site && site.name === 'Restless Optimist' && site.url === 'https://restlessoptimism.com');
+  assert.ok(site && site.name === 'Restless Optimism' && site.url === 'https://restlessoptimism.com');
   const svc = blocks.find((b) => b['@type'] === 'Service');
   assert.ok(svc, 'Service block');
   assert.strictEqual(svc.offers.price, '250');

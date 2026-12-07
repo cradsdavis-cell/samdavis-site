@@ -1,6 +1,6 @@
 """A page written for a folder, turned into the form this site serves.
 
-The Restless Optimist shells in this folder write a page the way the build folder did:
+The Restless Optimism shells in this folder write a page the way the build folder did:
 links relative to the page ("../../ro.css"), sections with a trailing slash. The site
 serves clean, root-absolute addresses from two domains, restlessoptimism.com (the business)
 and crads-ai.com (the software's docs, How it works and the download). live() makes that
@@ -76,7 +76,7 @@ ATTR = re.compile(r'\b(href|src|poster|data-src|action)="([^"]*)"')
 FULL = re.compile(r'https?://(?:www\.)?crads-ai\.com(?:/[^"\'\s<>)\\]*)?')
 
 
-OG_IMAGE = RO + '/assets/og-restless-optimist.jpg'
+OG_IMAGE = RO + '/assets/og-restless-optimism.jpg'
 
 
 def share(html):
@@ -89,15 +89,15 @@ def share(html):
     add = []
     if 'property="og:title"' not in head:
         title = re.search(r'<title>(.*?)</title>', head, re.S).group(1).strip()
-        short = re.sub(r'\s*·\s*Restless Optimist(?:, by Dr Sam Davis)?$', '', title).replace('"', '&quot;')
+        short = re.sub(r'\s*·\s*Restless Optimism(?:, by Dr Sam Davis)?$', '', title).replace('"', '&quot;')
         desc = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', head)
         url = re.search(r'<link rel="canonical" href="([^"]*)"', head).group(1)
-        add += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Restless Optimist">',
+        add += ['<meta property="og:type" content="website">', '<meta property="og:site_name" content="Restless Optimism">',
                 f'<meta property="og:url" content="{url}">', f'<meta property="og:title" content="{short}">']
         if desc:
             add.append(f'<meta property="og:description" content="{desc.group(1)}">')
         add += [f'<meta property="og:image" content="{OG_IMAGE}">', '<meta property="og:image:width" content="1200">',
-                '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">']
+                '<meta property="og:image:height" content="630">', '<meta property="og:image:alt" content="Restless Optimism, by Dr Sam Davis">']
     if 'name="twitter:card"' not in head:
         add.append('<meta name="twitter:card" content="summary_large_image">')
     if not add:

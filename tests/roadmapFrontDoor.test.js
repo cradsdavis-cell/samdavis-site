@@ -27,7 +27,7 @@ test('/roadmap redirects to the booking page (Vercel carries ?code= and utm tags
 
 test('/book/roadmap describes the roadmap as it runs, and stays paid with a code field', () => {
   const html = read('book/roadmap.html');
-  // 5 Dec 2026 (Restless Optimist redesign): the h1 gained an id, and "what
+  // 5 Dec 2026 (Restless Optimism redesign): the h1 gained an id, and "what
   // I'd start with" became "what we'd start with". Nothing else here moved.
   assert.match(html, /<h1\b[^>]*>AI roadmap<\/h1>/);
   // As it runs, in three steps (layout v5, 3 Nov 2026): call, report, call.
@@ -73,7 +73,7 @@ test('/book is retired: it redirects to /offer, the one page that lists every of
 test('/offer: roadmap, Done for you, guided setup, walkthrough, by the hour; nothing about retired offers', () => {
   const html = read('offer/index.html');
   // 19 Nov 2026 (Sam): Done for you straight after the roadmap.
-  // 5 Dec 2026 (Restless Optimist redesign): the offers are blocks carrying
+  // 5 Dec 2026 (Restless Optimism redesign): the offers are blocks carrying
   // id="<sku>" (they were data-sku cards), and the hourly rate is plain text.
   const order = [' id="roadmap"', ' id="done-for-you"', ' id="guided-setup"', ' id="walkthrough"', 'A$300 an hour']
     .map((s) => html.indexOf(s));
@@ -176,7 +176,7 @@ test('Websites and Membership head their sections with what the section says', (
 
 // Sam, 6 Dec 2026: "Make it clear that there are 3 streams and that whoever you are, you'll know
 // immediately which stream is for you." Design A, with his third label ("If you are curious").
-test('every Restless Optimist page carries the three-stream bar', () => {
+test('every Restless Optimism page carries the three-stream bar', () => {
   const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'websites/index.html', 'writing/index.html',
     'about/index.html', 'membership/index.html', 'book/roadmap.html', 'referrals/index.html', '404.html', 'thanks.html',
     'writing/nice-or-kind/index.html', 'guides/index.html', 'newsletter/2/index.html', 'certificates/index.html'];
@@ -248,7 +248,7 @@ test('Projects points to the Websites offer from its body', () => {
 
 // Sam, 6 Dec 2026 ("Yes, email only"): the old crads-ai.com footer gave an email and a phone
 // number on every page; the rebrand dropped both without a ruling. The email comes back, the phone doesn't.
-test('every Restless Optimist footer gives the email address, and no phone number', () => {
+test('every Restless Optimism footer gives the email address, and no phone number', () => {
   const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'websites/index.html', 'writing/index.html',
     'about/index.html', 'membership/index.html', 'membership/welcome.html', 'book/roadmap.html', 'book/group-walkthrough.html',
     'referrals/index.html', '404.html', 'thanks.html', 'booking-failed.html', 'writing/nice-or-kind/index.html',

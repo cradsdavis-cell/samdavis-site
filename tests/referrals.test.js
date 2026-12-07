@@ -380,7 +380,7 @@ test('/referrals is unlisted, out of the sitemap, and says what Sam ruled', asyn
   assert.ok(!html.includes('—'), 'no em dashes');
   const { NAV_ITEMS } = require('../lib/site.js');
   assert.ok(!NAV_ITEMS.some((i) => i.href === '/referrals'), 'not in the nav');
-  // 5 Dec 2026 (Restless Optimist redesign): the nav is written into each
+  // 5 Dec 2026 (Restless Optimism redesign): the nav is written into each
   // page now (masthead and footer), so the page's own navs are checked too.
   for (const nav of html.match(/<nav\b[\s\S]*?<\/nav>/g) || []) {
     assert.ok(!/href="\/referrals"/.test(nav), 'not in the page nav either');

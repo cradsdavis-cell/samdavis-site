@@ -1,4 +1,4 @@
-/* Restless Optimist: the shared look for the inner pages (Projects, Websites,
+/* Restless Optimism: the shared look for the inner pages (Projects, Websites,
    Writing, About, Offer and Membership). Same tokens, masthead, small print and folio as the
    home page, which still carries its own copy of these inline. On the port into
    samdavis-site, the home page should take this file too. */
@@ -165,3 +165,5 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 }
 @media (max-width:400px){ .word{font-size:22px} .word img{height:31px;vertical-align:-8px;margin-right:9px} .word span{margin-left:10px;font-size:10px} }
 @media (max-width:370px){ .word{font-size:20px} .word img{height:28px;vertical-align:-7px;margin-right:8px} .word span{margin-left:8px;font-size:9.5px} }
+/* "Restless Optimism" is a letter wider than the name before it (7 Dec 2026): one more step so the byline stays on a 320px screen */
+@media (max-width:339px){ .word{font-size:19px} .word img{margin-right:7px} .word span{margin-left:7px;font-size:9px;letter-spacing:.1em} }

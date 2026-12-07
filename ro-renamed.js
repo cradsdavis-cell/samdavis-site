@@ -1,7 +1,7 @@
 // ro-renamed.js: one line under the header for a visitor whom an old crads-ai.com
 // address sent here. vercel.json adds ?from=crads-ai to those redirects; this takes
 // the marker back out of the address and shows the line once per browser. Loaded on
-// every Restless Optimist page (make-live.py and scripts/ro/live.py add the tag).
+// every Restless Optimism page (make-live.py and scripts/ro/live.py add the tag).
 // Wording approved by Sam, 5 Dec 2026; the name spelt "Crads-AI" as on the rest of the site (Sam, 6 Dec).
 (function () {
   'use strict';
@@ -30,7 +30,7 @@
     bar.className = 'ro-renamed';
     bar.setAttribute('role', 'status');
     bar.innerHTML = '<style>' + CSS + '</style>'
-      + '<p>Crads-AI’s services are now Restless Optimist. Same business, same prices. '
+      + '<p>Crads-AI’s services are now Restless Optimism. Same business, same prices. '
       + 'The software and its manual are still at <a href="https://crads-ai.com">crads-ai.com</a>.</p>'
       + '<button type="button" aria-label="Close this notice">×</button>';
     bar.querySelector('button').addEventListener('click', function () { bar.parentNode.removeChild(bar); });

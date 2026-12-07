@@ -1,5 +1,5 @@
 // tests/goLive.test.js - what still has to be true before the Restless
-// Optimist pages go public (the move of 5 Dec 2026). Each is a `todo`: it shows
+// Optimism pages go public (the move of 5 Dec 2026). Each is a `todo`: it shows
 // in the test output as not yet done without failing the run, and starts
 // passing on its own once the work lands. Clear every one before
 // restlessoptimism.com is switched on, then delete the `todo` flags.

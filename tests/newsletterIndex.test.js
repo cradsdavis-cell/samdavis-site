@@ -1,11 +1,11 @@
 // tests/newsletterIndex.test.js - /newsletter is the home of the Thursday
-// letter, Restless Optimist (Sam, 3 Nov 2026): the name, a sign-up, the newest
+// letter, Restless Optimism (Sam, 3 Nov 2026): the name, a sign-up, the newest
 // issue in full, then every issue.
 //
 // 5 Dec 2026: the letter is published in two steps (_src/README.md). The issue
 // pages as the second brain writes them, and the index this repo's
 // scripts/build-newsletter-index.mjs writes from them, live in _src/newsletter/;
-// scripts/ro/build.py puts each in the Restless Optimist shell at /newsletter
+// scripts/ro/build.py puts each in the Restless Optimism shell at /newsletter
 // (the live archive's wording, the home page's sign-up form, each email shown
 // as it went out). This file checks both ends.
 'use strict';
@@ -35,7 +35,7 @@ test('every issue page is stamped with its subject and date, and has its served 
 test('/newsletter: name, sign-up, the booking notice, latest issue in full, every issue listed', () => {
   const issues = issueNumbers();
   const html = read('newsletter/index.html');
-  assert.match(html, /<h1>Restless Optimist<\/h1>/);
+  assert.match(html, /<h1>Restless Optimism<\/h1>/);
   assert.match(html, /<form class="letterform" novalidate>/, 'the sign-up form');
   assert.match(html, /every booking adds you, and every issue has a one-click unsubscribe/);
   assert.match(html, new RegExp(`Latest issue <span>No\\. ${issues[0]} `), 'the newest issue leads');
@@ -49,7 +49,7 @@ test('every issue page is titled by its number, and no public copy carries a sub
   for (const n of issues) {
     const page = read(`newsletter/${n}/index.html`);
     assert.ok(!/[?&]code=/.test(page), `No. ${n} publishes a booking code`);
-    assert.match(page, new RegExp(`<title>No\\. ${n}: [^<]+ &middot; Restless Optimist, by Dr Sam Davis</title>`));
+    assert.match(page, new RegExp(`<title>No\\. ${n}: [^<]+ &middot; Restless Optimism, by Dr Sam Davis</title>`));
     assert.match(page, /As it went out by email\./);
   }
 });

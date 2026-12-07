@@ -1,4 +1,4 @@
-"""The completion-certificate pages in the Restless Optimist shell: certificates/index.html
+"""The completion-certificate pages in the Restless Optimism shell: certificates/index.html
 (what the certificate means, and a box to check an ID) and one page per certificate.
 
 Run by scripts/ro/build.py (npm run ro). The words are the pages scripts/certificate-page.js
@@ -11,7 +11,7 @@ already holds (their PDF and their LinkedIn entry say the same): "Issued by Crad
 "signed by Sam Davis, PhD", the CA- IDs, the dates, the LinkedIn link and the CV line.
 Each certificate page keeps its noindex: it carries a person's name.
 
-Future certificates name Restless Optimist as the issuer (Sam, 4 Dec 2026: "Change future
+Future certificates name Restless Optimism as the issuer (Sam, 4 Dec 2026: "Change future
 ones"); the index page says so in the wording Sam approved the same day ("Yes, use it").
 The "Who issues it" note names no date (Sam, 5 Dec 2026: "Certificates issued while we were called Crads AI say Crads AI"), so nothing waits on go-live.
 
@@ -24,7 +24,7 @@ SIGNED = 'signed by Sam Davis, PhD'
 WITH = (' with Sam Davis, PhD', ' with our founder, Sam Davis, PhD')
 WHO = ('      <h3>Who issues it</h3>\n'
        '      <p>Certificates issued while we were called Crads AI say Crads AI. '
-       'Later ones say Restless Optimist. It is the same business, and both stay valid.</p>\n')
+       'Later ones say Restless Optimism. It is the same business, and both stay valid.</p>\n')
 INDEX_WORDS = [
     ('Every Crads AI completion certificate has an ID like', 'Every completion certificate we issue has an ID like'),
     ("      <h3>What it isn't</h3>\n", WHO + "      <h3>What it isn't</h3>\n"),
@@ -97,7 +97,7 @@ SHELL = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{robots}<title>{title} · Restless Optimist, by Dr Sam Davis</title>
+{robots}<title>{title} · Restless Optimism, by Dr Sam Davis</title>
 <meta name="description" content="{desc}">
 <link rel="icon" href="../assets/leaf-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,7 +109,7 @@ SHELL = """<!doctype html>
 <main>
 <section class="wrap" id="top" aria-labelledby="ct-h">
   <header class="mast">
-    <a class="word" href="/"><img src="../assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimist<span>by Dr Sam Davis</span></a>
+    <a class="word" href="/"><img src="../assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimism<span>by Dr Sam Davis</span></a>
     <nav aria-label="Site"><a class="s" href="/offer"><span class="for">If you run a business</span><span class="to">The AI roadmap</span></a><a class="s" href="/projects"><span class="for">If you have a project</span><span class="to">Projects</span></a><a class="s" href="/writing"><span class="for">If you are curious</span><span class="to">Writing</span></a><a class="about" href="/about">About</a></nav>
   </header>
   <div class="cert-page">
@@ -122,7 +122,7 @@ SHELL = """<!doctype html>
     <div class="small">
       <p><img src="../assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
       <p>Email <a href="mailto:sam@crads-ai.com">sam@crads-ai.com</a></p>
-      <p>Restless Optimist is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+      <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
     </div>
   </footer>
 </div>

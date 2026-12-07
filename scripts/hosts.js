@@ -1,6 +1,6 @@
 // scripts/hosts.js - the one definition of "which domain answers which page".
 //
-// One deployment serves two domains (5 Dec 2026, Sam: Restless Optimist is the
+// One deployment serves two domains (5 Dec 2026, Sam: Restless Optimism is the
 // brand of everything; Crads AI is the software only):
 //   restlessoptimism.com  the business: home, services and booking, prices,
 //                        membership, writing, guides, the letter, projects,

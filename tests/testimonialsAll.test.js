@@ -21,7 +21,7 @@ test('no strip picks a subset of the quotes', () => {
   }
 });
 
-// 5 Dec 2026: the business home page is home/index.html (Restless Optimist),
+// 5 Dec 2026: the business home page is home/index.html (Restless Optimism),
 // and "In their words" there is a static list with each client's face. It
 // still names every client in the published set, and every sentence shown is
 // that client's own, word for word (an excerpt may be shorter, never reworded).

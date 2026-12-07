@@ -90,7 +90,7 @@ test('validate rejects bad input before anything is written', () => {
 
 // 5 Dec 2026: certificates are published in two steps (_src/README.md).
 // scripts/certificate-page.js writes its pages to _src/certificates/, and
-// scripts/ro/build.py puts each in the Restless Optimist shell at
+// scripts/ro/build.py puts each in the Restless Optimism shell at
 // /certificates (index wording approved by Sam on 4 Dec, "Yes, use it").
 const SRC_DIR = path.join(__dirname, '..', '_src', 'certificates');
 test('the index page explains every program and is current', () => {

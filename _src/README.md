@@ -13,7 +13,7 @@ Never served (`_src/` is in `.vercelignore`). Since the move to restlessoptimism
    | `newsletter/index.html` | `npm run newsletter` |
    | `certificates/CA-XXXXXX.html`, `certificates/index.html` | `scripts/certificate-page.js` |
 
-2. `npm run ro` (`scripts/ro/build.py`) carries the words into the Restless Optimist shell
+2. `npm run ro` (`scripts/ro/build.py`) carries the words into the Restless Optimism shell
    at the served address (`writing/<slug>/`, `guides/`, `newsletter/`, `certificates/`), and
    copies an essay's images from `writing/<slug>/` to `assets/essays/<slug>/`.
 
@@ -22,7 +22,7 @@ not what step 2 would write (`tests/roPages.test.js`), so never edit a served co
 these pages by hand: change the page here, or its script, then `npm run ro`.
 
 The nav and footer inside these files are leftovers of the old markup and are thrown
-away by step 2; the served pages carry the Restless Optimist masthead and footer.
+away by step 2; the served pages carry the Restless Optimism masthead and footer.
 
 A new essay also needs its line on the Writing page (`writing/index.html`, hand-built)
 before step 2 will run. After any publish: `npm run sitemap && npm run feed && npm run llms && npm test`.

@@ -22,7 +22,7 @@
 // server only. The computer stays in one place on the site: the last item of
 // the how-it-works "Where it lives" list, in the software detail.
 //
-// 2026-12-05 (Restless Optimist): on /offer the "Where it lives" note is now
+// 2026-12-05 (Restless Optimism): on /offer the "Where it lives" note is now
 // the "What else you pay for" section (id="costs"), and the home page lives at
 // home/index.html, so that is the home page scanned below. The Prices copy Sam
 // approved on 4 Dec 2026 (second-brain

@@ -1,7 +1,7 @@
 // tests/roPages.test.js - the pages that come from a script (essays, guides, the
 // Thursday letter, certificates) are published in two steps since the move to
 // restlessoptimism.com (5 Dec 2026): the page's own script writes it to _src/,
-// then scripts/ro/build.py carries the words into the Restless Optimist shell
+// then scripts/ro/build.py carries the words into the Restless Optimism shell
 // at the served address (_src/README.md). These tests hold the two together.
 'use strict';
 const test = require('node:test');
@@ -28,7 +28,7 @@ test('every served script-made page is what `npm run ro` writes from _src/', () 
   } catch (e) {
     assert.fail(`${e.stdout || ''}${e.stderr || ''}`.trim() || String(e));
   }
-  assert.match(out, /every generated Restless Optimist page is current/);
+  assert.match(out, /every generated Restless Optimism page is current/);
 });
 
 test('_src/ is never served, and every page in it has its served copy', () => {

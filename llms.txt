@@ -100,26 +100,26 @@
 
 ## Guides
 
-- [Guides: using AI in a small business · Restless Optimist](https://restlessoptimism.com/guides): Practical ways to use AI on the problems small-business owners keep bringing to our roadmap calls, starting with what plain Claude can already do.
-- [Write proposals and quotes faster with AI · Restless Optimist](https://restlessoptimism.com/guides/ai-proposals-and-quotes): Every bespoke proposal starting from a blank page? How to get Claude to draft proposals and quotes from your own past work, and keep the bespoke feel.
-- [Social media posts with AI, in your own voice · Restless Optimist](https://restlessoptimism.com/guides/ai-social-media-posts): Posting by hand every week? How to use Claude to turn the work you've already done into posts for each platform, in your voice, with you editing every one.
-- [Why Claude forgets your business (and the fix) · Restless Optimist](https://restlessoptimism.com/guides/claude-remember-your-business): Every Claude or ChatGPT chat starting from zero? Why AI forgets your business, how to give it lasting context today, and how a team's AI use can add up.
+- [Guides: using AI in a small business · Restless Optimism](https://restlessoptimism.com/guides): Practical ways to use AI on the problems small-business owners keep bringing to our roadmap calls, starting with what plain Claude can already do.
+- [Write proposals and quotes faster with AI · Restless Optimism](https://restlessoptimism.com/guides/ai-proposals-and-quotes): Every bespoke proposal starting from a blank page? How to get Claude to draft proposals and quotes from your own past work, and keep the bespoke feel.
+- [Social media posts with AI, in your own voice · Restless Optimism](https://restlessoptimism.com/guides/ai-social-media-posts): Posting by hand every week? How to use Claude to turn the work you've already done into posts for each platform, in your voice, with you editing every one.
+- [Why Claude forgets your business (and the fix) · Restless Optimism](https://restlessoptimism.com/guides/claude-remember-your-business): Every Claude or ChatGPT chat starting from zero? Why AI forgets your business, how to give it lasting context today, and how a team's AI use can add up.
 
 ## About
 
-- [Restless Optimist: putting AI to work, by Dr Sam Davis](https://restlessoptimism.com): We work out where AI can help in your business, and build it with you. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.
+- [Restless Optimism: putting AI to work, by Dr Sam Davis](https://restlessoptimism.com): We work out where AI can help in your business, and build it with you. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.
 - [About Dr Sam Davis](https://restlessoptimism.com/about): Dr Sam Davis trained as a scientist (Manchester, the European Space Agency, a PhD at Sydney) and now works out where AI can help in a business, and builds it with the people who run it.
 - [AI projects on a fixed quote](https://restlessoptimism.com/projects): Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.
 - [A refreshed website for £300](https://restlessoptimism.com/websites): An updated version of your website, on the platform you already use. You see it before you pay anything, and it costs £300, once.
 
 ## Writing
 
-- [Restless Optimist · the weekly letter from our founder, Dr Sam Davis](https://restlessoptimism.com/newsletter): The Thursday letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time. Read the latest issue, or sign up.
-- [Restless Optimist, No. 1](https://restlessoptimism.com/newsletter/1): The first Crads-AI letter: where AI goes after agents, plus five bits of AI news worth knowing.
-- [Restless Optimist, No. 2](https://restlessoptimism.com/newsletter/2): On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.
-- [Restless Optimist, No. 3](https://restlessoptimism.com/newsletter/3): What it would take to trust a mind smarter than us, plus three bits of AI news worth your time.
-- [Restless Optimist, No. 4](https://restlessoptimism.com/newsletter/4): Where the line sits between a crazy idea and a crazy person, and what it means for AI. Plus three bits of AI news worth your time.
-- [Restless Optimist, No. 5](https://restlessoptimism.com/newsletter/5): AI researchers put the odds of AI ending humanity near one in ten. Plus three bits of AI news worth your time.
+- [Restless Optimism · the weekly letter from our founder, Dr Sam Davis](https://restlessoptimism.com/newsletter): The Thursday letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time. Read the latest issue, or sign up.
+- [Restless Optimism, No. 1](https://restlessoptimism.com/newsletter/1): The first Crads-AI letter: where AI goes after agents, plus five bits of AI news worth knowing.
+- [Restless Optimism, No. 2](https://restlessoptimism.com/newsletter/2): On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.
+- [Restless Optimism, No. 3](https://restlessoptimism.com/newsletter/3): What it would take to trust a mind smarter than us, plus three bits of AI news worth your time.
+- [Restless Optimism, No. 4](https://restlessoptimism.com/newsletter/4): Where the line sits between a crazy idea and a crazy person, and what it means for AI. Plus three bits of AI news worth your time.
+- [Restless Optimism, No. 5](https://restlessoptimism.com/newsletter/5): AI researchers put the odds of AI ending humanity near one in ten. Plus three bits of AI news worth your time.
 - [Essays on AI by Dr Sam Davis](https://restlessoptimism.com/writing): Essays on AI by our founder, Dr Sam Davis, and a free letter every Thursday: one essay and three bits of AI news worth your time.
 - [Crazy Idea or Crazy Person?](https://restlessoptimism.com/writing/crazy-idea-or-crazy-person): On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.
 - [Is Ten Percent a Lot?](https://restlessoptimism.com/writing/is-ten-percent-a-lot): AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?

@@ -1,9 +1,9 @@
-"""Where the Restless Optimist page scripts read from and write to.
+"""Where the Restless Optimism page scripts read from and write to.
 
   _src/<path>   the page as its own script writes it (scripts/build-essay-*.py,
                 scripts/build-guides.py, scripts/build-newsletter-index.mjs, the letter's
                 web copy from the second brain, scripts/certificate-page.js). Never served.
-  <path>        the page the site serves: the same words in the Restless Optimist shell.
+  <path>        the page the site serves: the same words in the Restless Optimism shell.
 
 With --check nothing is written: every page is built in memory and compared with the file
 on disk, and the stale ones are listed (tests/roPages.test.js runs this).

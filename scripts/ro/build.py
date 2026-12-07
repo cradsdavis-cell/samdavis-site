@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Restless Optimist pages that come from a script: every essay, the guides, the
+"""Write the Restless Optimism pages that come from a script: every essay, the guides, the
 Thursday letter and its issues, the completion certificates.
 
     npm run ro            python3 scripts/ro/build.py           write what changed
@@ -9,7 +9,7 @@ How a page gets published now (since the move to restlessoptimism.com, 5 Dec 202
   1. its own script writes the page into _src/ as it always has (scripts/build-essay-*.py,
      scripts/build-guides.py, scripts/build-newsletter-index.mjs, the letter's web copy from
      the second brain, scripts/certificate-page.js). _src/ is never served;
-  2. this script carries the words into the Restless Optimist shell at the served address.
+  2. this script carries the words into the Restless Optimism shell at the served address.
 Those scripts run this one when they finish, so step 2 needs no thought. The hand-built
 pages (home, prices, about, the booking pages and so on) are not touched: edit those directly.
 """
@@ -26,6 +26,6 @@ if out.CHECK:
     if out.stale:
         print('stale (run `npm run ro`):', *out.stale, sep='\n  ')
         sys.exit(1)
-    print('every generated Restless Optimist page is current')
+    print('every generated Restless Optimism page is current')
 else:
     print(f'wrote {len(out.written)} file(s)' + (':' if out.written else ', nothing had changed'), *out.written, sep='\n  ')

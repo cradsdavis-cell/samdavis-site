@@ -68,7 +68,7 @@ function meta(url, site) {
   const og = src.match(/<meta property="og:title" content="([^"]*)"/);
   const title = og ? og[1] : src.match(/<title>([^<]*)<\/title>/)[1];
   const desc = (src.match(/<meta name="description" content="([^"]*)"/) || [, ''])[1];
-  return [decode(title).replace(/&middot;/g, '·').replace(/ · (Crads-AI|Sam Davis|Restless Optimist, by Dr Sam Davis).*$/, ''), decode(desc)];
+  return [decode(title).replace(/&middot;/g, '·').replace(/ · (Crads-AI|Sam Davis|Restless Optimism, by Dr Sam Davis).*$/, ''), decode(desc)];
 }
 
 export function render() {

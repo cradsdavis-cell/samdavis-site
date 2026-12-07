@@ -203,7 +203,7 @@ OUT.write_text(PAGE)
 print(f"wrote {OUT} ({words} words, {minutes} min)")
 
 # The page above is the essay as this script writes it, kept in _src/ (never served).
-# scripts/ro/build.py carries it into the Restless Optimist shell at writing/<slug>/.
+# scripts/ro/build.py carries it into the Restless Optimism shell at writing/<slug>/.
 # A new essay also needs a line on the Writing page (writing/index.html) first.
 import subprocess
 subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "ro" / "build.py")], check=True)

@@ -215,6 +215,6 @@ for g in guides:
 print("guides:", ", ".join(g["slug"] for g in guides))
 
 # The pages above are the guides as this script writes them, kept in _src/ (never
-# served). scripts/ro/build.py carries them into the Restless Optimist shell at guides/.
+# served). scripts/ro/build.py carries them into the Restless Optimism shell at guides/.
 import subprocess
 subprocess.run([sys.executable, str(ROOT / "scripts" / "ro" / "build.py")], check=True)

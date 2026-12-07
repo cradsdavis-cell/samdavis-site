@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-// 2026-12-05: the About page was redrawn for the Restless Optimist rebrand
+// 2026-12-05: the About page was redrawn for the Restless Optimism rebrand
 // (new markup, /ro.css and /ro.js, masthead and footer written into the page,
 // copy in "we / our founder"). Each test below keeps the intent it had on the
 // old page; where the old structure is gone (accordion rows, sidebar, footer
@@ -39,7 +39,7 @@ function section(html, id) {
 // shared files are /ro.css and /ro.js, and the canonical is the new domain.
 test('about page has the canonical head', () => {
   const html = readAbout();
-  assert.ok(html.includes('<title>About Dr Sam Davis · Restless Optimist</title>'),
+  assert.ok(html.includes('<title>About Dr Sam Davis · Restless Optimism</title>'),
     'expected canonical title');
   assert.ok(html.includes('<link rel="canonical" href="https://restlessoptimism.com/about">'),
     'expected the canonical link on the new domain');
@@ -99,7 +99,7 @@ test('about page has the four main section headings + intro heading', () => {
     'Four jobs, and what came of each',
     'You can check our work',
     'Three rules we work by',
-    'Why Restless Optimist',
+    'Why Restless Optimism',
     'Three strands, one habit',
   ];
   for (const h of expected) assert.ok(h2s.includes(h), `expected section heading: ${h}`);
@@ -117,7 +117,7 @@ test('about page renders the canonical site-footer', () => {
     assert.ok(foot[0].includes(`href="${href}"`), `expected footer link to ${href}`);
   }
   // no "trading as" until a business name is registered (Sam, 5 Dec 2026)
-  assert.match(foot[0], /Restless Optimist is run by Samuel Davis, a sole trader · ABN 26 929 349 775/,
+  assert.match(foot[0], /Restless Optimism is run by Samuel Davis, a sole trader · ABN 26 929 349 775/,
     'expected the legal name line and ABN');
 });
 

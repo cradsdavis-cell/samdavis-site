@@ -50,7 +50,7 @@ const V5_PRICES = new Set(['A$250', 'A$350', 'A$700', 'A$1,500', 'A$300', 'A$99'
 // Running costs, not prices (Sam, 23 Nov 2026): the server in A$ beside "about €6",
 // Claude Pro in Australia, and the two together.
 const RUNNING_COSTS = new Set(['A$11', 'A$34', 'A$45']);
-// 5 Dec 2026 (Restless Optimist redesign): the home page moved to
+// 5 Dec 2026 (Restless Optimism redesign): the home page moved to
 // home/index.html (the root index.html is archived), and the new pages write
 // the euro sign as &euro;, so the page is decoded before the server line is
 // looked for.
@@ -63,7 +63,7 @@ test('the v5 prices are the only prices on the offer and book pages', () => {
     for (const p of prices) assert.ok(V5_PRICES.has(p) || RUNNING_COSTS.has(p), `${rel}: unexpected price ${p}`);
     if (rel === HOME) {
       // 19 Nov 2026 (Sam): the homepage showed the roadmap, Done for you and guided setup.
-      // 4 Dec 2026 (Sam approved the Restless Optimist home copy, "Yes, opening A"):
+      // 4 Dec 2026 (Sam approved the Restless Optimism home copy, "Yes, opening A"):
       // it shows the first step and the one after it, A$250 and A$700, and sends
       // the rest to Prices ("What those cost").
       // 5 Dec 2026 (design loop round 3, Sam: "Yes, apply it"): the first door's second line,

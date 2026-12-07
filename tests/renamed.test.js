@@ -37,7 +37,7 @@ test('an arrival from an old address sees the line once, and the marker leaves t
   const first = visit('https://restlessoptimism.com/offer?from=crads-ai');
   assert.strictEqual(first.shown, 1);
   assert.strictEqual(first.address, '/offer');
-  assert.match(first.html, /Crads-AI’s services are now Restless Optimist\. Same business, same prices\./);
+  assert.match(first.html, /Crads-AI’s services are now Restless Optimism\. Same business, same prices\./);
   assert.match(first.html, /still at <a href="https:\/\/crads-ai\.com">crads-ai\.com<\/a>\./);
   const again = visit('https://restlessoptimism.com/about?from=crads-ai', first.store);
   assert.strictEqual(again.shown, 0, 'shown once per browser');

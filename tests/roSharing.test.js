@@ -1,4 +1,4 @@
-// Share cards and structured data on the Restless Optimist reading pages (7 Dec 2026):
+// Share cards and structured data on the Restless Optimism reading pages (7 Dec 2026):
 // the guides, the letter and its issues show the wordmark card, not the software's; every
 // reference between structured-data entries resolves; each letter issue is an Article.
 const { test } = require('node:test');
@@ -8,7 +8,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const RO = 'https://restlessoptimism.com';
-const CARD = RO + '/assets/og-restless-optimist.jpg';
+const CARD = RO + '/assets/og-restless-optimism.jpg';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const head = (p) => read(p).split('</head>')[0];
 const blocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -18,12 +18,12 @@ const guides = fs.readdirSync(path.join(ROOT, 'guides'), { withFileTypes: true }
 const issues = fs.readdirSync(path.join(ROOT, 'newsletter'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `newsletter/${d.name}/index.html`);
 
 test('the wordmark card exists and is the share picture of every guide and letter page', () => {
-  assert.ok(fs.existsSync(path.join(ROOT, 'assets/og-restless-optimist.jpg')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/og-restless-optimism.jpg')));
   assert.ok(guides.length >= 3 && issues.length >= 5);
   for (const p of ['guides/index.html', 'newsletter/index.html', ...guides, ...issues]) {
     const h = head(p);
     assert.match(h, new RegExp(`<meta property="og:image" content="${CARD}">`), p);
-    assert.match(h, /<meta property="og:image:alt" content="Restless Optimist, by Dr Sam Davis">/, p);
+    assert.match(h, /<meta property="og:image:alt" content="Restless Optimism, by Dr Sam Davis">/, p);
     assert.doesNotMatch(h, /lib\/img\/og-card\.png|what-comes-after-agents\/og\.jpg/, `${p}: an old share picture is left`);
   }
 });
@@ -33,7 +33,7 @@ test('the home page names the business, and every structured-data reference on t
   const org = home.find((e) => e['@type'] === 'Organization');
   assert.ok(org, 'an Organization entry');
   assert.equal(org['@id'], RO + '/#organization');
-  assert.equal(org.name, 'Restless Optimist');
+  assert.equal(org.name, 'Restless Optimism');
   assert.deepEqual(org.founder, { '@id': RO + '/#sam-davis' });
   assert.ok(fs.existsSync(path.join(ROOT, org.logo.replace(RO + '/', ''))), 'the logo file is served');
   const defined = new Set(home.map((e) => e['@id']).filter(Boolean));
@@ -118,7 +118,7 @@ test('a guide’s search title is its own share title, 70 characters or fewer, a
     const h1 = text(page.match(/<h1>([^<]*)<\/h1>/)[1]);
     const own = text(read('_src/' + p).match(/<title>([^<]*) · Crads-AI<\/title>/)[1]);
     assert.equal(title, share, `${p}: the search title and the share title say the same`);
-    assert.equal(title, `${own} · Restless Optimist`, `${p}: the guide's own title`);
+    assert.equal(title, `${own} · Restless Optimism`, `${p}: the guide's own title`);
     assert.ok(title.length <= 70, `${p}: the title is ${title.length} characters`);
     assert.ok(h1.length > 0 && !title.startsWith(h1), `${p}: the heading is the page's, not the title`);
   }

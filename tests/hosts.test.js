@@ -1,6 +1,6 @@
 // tests/hosts.test.js - one deployment, two domains (scripts/hosts.js). The
 // redirects in vercel.json must send every page to the domain it lives on, in
-// one hop, and never trap a page in a loop. Sam, 5 Dec 2026: Restless Optimist
+// one hop, and never trap a page in a loop. Sam, 5 Dec 2026: Restless Optimism
 // is the brand of everything; crads-ai.com keeps the software's manual.
 'use strict';
 const test = require('node:test');

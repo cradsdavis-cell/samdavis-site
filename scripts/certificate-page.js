@@ -19,7 +19,7 @@ const { navHTML, footerHTML } = require('../lib/site.js');
 
 const ROOT = path.join(__dirname, '..');
 // Since 5 Dec 2026 this script's pages go to _src/certificates/ (never served);
-// scripts/ro/build.py carries each into the Restless Optimist shell at
+// scripts/ro/build.py carries each into the Restless Optimism shell at
 // certificates/, and writeCertificate() and writeIndex() run it and hand back
 // the served file.
 const DIR = path.join(ROOT, '_src', 'certificates');

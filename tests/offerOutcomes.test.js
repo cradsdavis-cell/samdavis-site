@@ -6,7 +6,7 @@
 // in the /offer comparison table and as the booking page's lede. (The /book
 // index that also carried them was retired 12 Nov 2026.) Change the one-pager first, then every place this test names.
 //
-// 5 Dec 2026 (Restless Optimist redesign): /offer has no data-sku cards and no
+// 5 Dec 2026 (Restless Optimism redesign): /offer has no data-sku cards and no
 // comparison table any more. Each offer is a block carrying id="<sku>" (the
 // roadmap a <section>, the three setups <li class="opt">), and its outcome
 // line is <p class="short">. The table leg of the check went with the table;
@@ -20,7 +20,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 
-// 4 Dec 2026 (Sam approved the Restless Optimist Prices copy, "Yes, build
+// 4 Dec 2026 (Sam approved the Restless Optimism Prices copy, "Yes, build
 // them"; second-brain drafts/restless-optimist-offer-membership-2026-12-04.md):
 // on /offer the roadmap block has its price and what you get but no outcome
 // line, and Bespoke became "Something bigger", described in one paragraph. So
@@ -107,7 +107,7 @@ test('the one-pager PDF is still shipped at its address', () => {
 });
 
 // 12 Nov 2026 (Sam): every offer was a closed, expandable card. 4 Dec 2026
-// (Sam approved the Restless Optimist Prices page): the detail is in the open,
+// (Sam approved the Restless Optimism Prices page): the detail is in the open,
 // "You end with" and "How it runs" under each setup, with no folds. What still
 // holds from both: the ruled order (19 Nov: Done for you straight after the
 // roadmap), and each setup showing its outcome, its price and its button.

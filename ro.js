@@ -1,4 +1,4 @@
-/* Restless Optimist: the shared behaviour for the inner pages.
+/* Restless Optimism: the shared behaviour for the inner pages.
    The folio names the section you are in (tap it for the contents), and the
    Thursday letter sign-up posts to the same endpoint, with the same messages,
    as the live site. */
