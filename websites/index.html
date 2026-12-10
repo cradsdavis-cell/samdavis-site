@@ -17,6 +17,21 @@
 .phead h1{max-width:17em}
 .phead .note{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 0}
 
+/* --------------------------------------------- a site we rebuilt, live now */
+.ex{padding-bottom:clamp(80px,12vh,128px)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(32px,5vh,48px)}
+.shots{margin:0}
+/* the phone sits on the laptop's lower left, over the contact sheet, so Wildly Calm's own headline stays in view */
+.pair{position:relative;display:block;padding:0 0 15% 9%;text-decoration:none}
+.pair img{display:block;height:auto}
+.pair .lap{width:100%;border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(23,61,42,.45)}
+.pair .ph{position:absolute;left:0;bottom:0;width:24%;border:5px solid var(--ink);border-radius:18px;box-shadow:0 18px 36px -16px rgba(23,61,42,.55)}
+.pair:focus-visible{outline-offset:6px}
+.shots figcaption{font:13px/1.5 var(--sans);color:var(--soft);margin:14px 0 0}
+.exgrid .body{border-top:1px solid var(--line);padding-top:22px}
+.exgrid .body p{font-size:18.5px;line-height:1.62;margin:0 0 18px;max-width:34em}
+.exgrid .body .go{margin-top:6px}
+
 /* ----------------------------------------------------------- how it works */
 .runs{padding-bottom:clamp(80px,12vh,128px)}
 
@@ -37,6 +52,9 @@
 .again{margin-top:8px}
 
 @media (max-width:900px){
+  .exgrid{grid-template-columns:1fr;gap:32px}
+  .pair{padding:0 0 24% 12%}
+  .pair .ph{width:30%;border-width:4px;border-radius:14px}
   .pgrid{grid-template-columns:1fr;gap:28px}
   .terms div{grid-template-columns:1fr;gap:6px}
 }
@@ -116,6 +134,24 @@
   </div>
 </section>
 
+<section class="ex wrap" id="example" data-sc-act="flow" data-folio="A site we rebuilt" aria-labelledby="ex-h">
+  <div class="shead"><h2 class="h-serif" id="ex-h">A site we rebuilt, live now</h2></div>
+  <div class="exgrid">
+    <figure class="shots">
+      <a class="pair" href="https://wildlycalm.org">
+        <img class="lap" src="/assets/websites/wildly-calm-laptop.jpg" alt="The Wildly Calm home page on a laptop: a contact sheet of retreat photos beside the logo and the line &ldquo;Nurture the man. Strengthen the boy.&rdquo;" width="1440" height="900" loading="lazy">
+        <img class="ph" src="/assets/websites/wildly-calm-phone.jpg" alt="Wildly Calm on a phone: the four steps of a weekend as four photos on a strip of film." width="390" height="844" loading="lazy">
+      </a>
+      <figcaption>wildlycalm.org on a laptop and a phone, 11 December 2026.</figcaption>
+    </figure>
+    <div class="body">
+      <p>Wildly Calm runs weekend retreats for men in Australia: a long hike or a cold river first, then the talk round the fire. We rebuilt its home page from its own photos, 537 frames from five weekends, and kept the logo and colours it already had. It went live on 8 December.</p>
+      <p>It isn&rsquo;t a paying client. Our founder co-founded Wildly Calm, so it&rsquo;s ours to show you. The logo and colours are its brand designer&rsquo;s work; we did the build.</p>
+      <a class="go" href="https://wildlycalm.org">See it live at wildlycalm.org <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="runs wrap" id="how" data-sc-act="flow" data-folio="How it works" aria-labelledby="how-h">
   <div class="shead"><h2 class="h-serif" id="how-h">You see the new page before you decide.</h2></div>
   <ol class="steps">
@@ -183,6 +219,7 @@
   <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Websites</span></button>
   <ol id="contents" hidden>
     <li><a href="#top">Websites</a></li>
+    <li><a href="#example">A site we rebuilt</a></li>
     <li><a href="#how">How it works</a></li>
     <li><a href="#price">One price, paid once</a></li>
     <li><a href="#demo">If we emailed you</a></li>
