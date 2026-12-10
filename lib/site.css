@@ -325,6 +325,34 @@ a:hover { color: var(--accent-deep); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer .footer-col a { font-family: var(--sans); font-size: var(--fs-small); border-bottom-color: transparent; }
 .site-footer .footer-col a:hover { border-bottom-color: var(--accent); }
+/* 2026-12-11: the site credit and the directory badge, a full-width row under the columns */
+.site-footer .footer-badges {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.site-footer .footer-badges .aad-badge { border-bottom: 0; }
+.site-footer .footer-badges a { text-decoration: none; }
+.site-footer .ro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  min-height: 50px;
+  padding: 0 1.1em;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg-soft);
+  font-family: var(--sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink-deep);
+  line-height: 1.3;
+}
+.site-footer .ro-badge:hover { border-color: var(--accent); }
+.site-footer .ro-badge img { width: 13px; height: 20px; flex: none; }
+.site-footer .aad-badge img { display: block; width: 200px; height: 50px; }
 @media (max-width: 900px) {
   .site-footer { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .site-footer .footer-contact { grid-column: 1 / -1; }
