@@ -89,9 +89,10 @@ test('four doors on the first screen: three boxes that each go to their own page
   const start = section('start');
   const doors = [...start.matchAll(/<article class="door">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   assert.strictEqual(doors.length, 3);
-  // Sam, 13 Dec 2026, the questions: "Not sure where to start?", "Have a clear project but no time?"; then
-  // "Keep these questions but be clear underneath who it's for too".
-  const want = [['Not sure where to start?', 'For business owners', '/book/roadmap'], ['Have a clear project but no time?', 'For teams and organisations', '/projects'], ['Curious where AI is heading?', 'For everyone', '/writing']];
+  // Sam, 13 Dec 2026, the questions: "Not sure where to start?" and "Have a clear project but no time?", then
+  // "Keep these questions but be clear underneath who it's for too", then "Maybe 'Not sure where AI can help?'
+  // 'Have a clear project?'".
+  const want = [['Not sure where AI can help?', 'For business owners', '/book/roadmap'], ['Have a clear project?', 'For teams and organisations', '/projects'], ['Curious where AI is heading?', 'For everyone', '/writing']];
   doors.forEach((d, i) => {
     assert.ok(d.includes(`<h2>${want[i][0]}</h2>`), `door ${i + 1} is headed by the reader's question`);
     const who = d.indexOf(`<p class="who eyebrow">${want[i][1]}</p>`);

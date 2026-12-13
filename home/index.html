@@ -78,7 +78,8 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 /* the sign is the reader's own question; who it is for sits straight under it (Sam, 13 Dec 2026: "Keep these questions but be clear underneath who it's for too") */
 .door h2{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:27px;line-height:1.12;letter-spacing:-.018em;margin:0 0 10px}
 .door .who{margin:0 0 12px}
-@media (min-width:901px){.door h2{min-height:2.24em;display:flex;align-items:flex-end}}
+/* where a question runs to two lines (narrower laptops) the who-lines still sit level */
+@media (min-width:901px) and (max-width:1359px){.door h2{min-height:2.24em;display:flex;align-items:flex-end}}
 .door .price{font:15px/1.55 var(--sans);color:var(--soft);margin:0 0 22px}
 .door .price b{font-weight:600;color:var(--ink)}
 .door .btn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:14px 18px;background:var(--ink);color:var(--bone);font:600 15.5px/1.2 var(--sans);text-decoration:none}
@@ -320,13 +321,13 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   <div class="branch" aria-hidden="true"><svg id="tree"></svg></div>
   <div class="doorset">
     <article class="door">
-      <h2>Not sure where to start?</h2>
+      <h2>Not sure where AI can help?</h2>
       <p class="who eyebrow">For business owners</p>
       <p class="price">Start with an hour on everything that&rsquo;s slow or stuck. <b>Two 30-minute calls and a written report.</b></p>
       <a class="btn" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="door">
-      <h2>Have a clear project but no time?</h2>
+      <h2>Have a clear project?</h2>
       <p class="who eyebrow">For teams and organisations</p>
       <p class="price">Tell us what it is and when it has to work. A 30-minute call, then <b>a fixed quote in writing</b> before any work starts.</p>
       <a class="btn" href="/projects">See our projects <span aria-hidden="true">&rarr;</span></a>
