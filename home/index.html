@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/range.css">
 <style>
 /* ---------------------------------------------------------------- tokens */
 :root{
@@ -66,17 +67,35 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 .plate{position:relative;overflow:hidden;aspect-ratio:5/4;background:var(--paper);margin:0}
 .plate img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:48% 50%;display:block}
 .plate figcaption{position:absolute;left:12px;bottom:10px;font:500 10.5px var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.5)}
-.branch{position:relative;height:clamp(52px,7vh,64px);flex:none;margin-top:clamp(22px,3.6vh,36px)}
+.branch{position:relative;z-index:2;height:clamp(52px,7vh,64px);flex:none;margin-top:clamp(22px,3.6vh,36px)}
 .branch svg{position:absolute;left:0;top:0;overflow:visible}
 .branch .trace{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .branch .ring{fill:var(--bone);stroke:var(--amb);stroke-width:2}
-.doorset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px}
+.doorset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+/* each door is one box: who it is for, where it goes, one line, one solid button. The whole box is the link
+   (Sam, 13 Dec 2026: "the doors need to be clearer. It needs to be really obvious", then "cleaner and more obvious ... what to do") */
+.door{position:relative;display:flex;flex-direction:column;background:var(--paper);border-top:2px solid var(--ink);padding:24px 26px 26px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .door .who{margin:0}
-.door h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:23px;line-height:1.22;letter-spacing:-.012em;margin:10px 0 12px;min-height:2.44em}
-.door .price{font:14px/1.6 var(--sans);color:var(--soft);margin:0 0 12px}
+.door h2{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.018em;margin:10px 0 10px}
+.door .price{font:15px/1.55 var(--sans);color:var(--soft);margin:0 0 22px}
 .door .price b{font-weight:600;color:var(--ink)}
-/* the two doors that end in a link keep their links level, whichever runs to three lines */
-@media (min-width:901px){.door:not(:last-child) .price{min-height:4.8em}}
+.door .btn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:14px 18px;background:var(--ink);color:var(--bone);font:600 15.5px/1.2 var(--sans);text-decoration:none}
+.door .btn span{transition:transform .2s ease}
+.door .btn::after{content:"";position:absolute;inset:0}
+.door .btn:focus-visible{outline-offset:3px}
+@media (hover:hover){.door:hover{background:#fff;transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,61,42,.14)} .door:hover .btn span{transform:translateX(4px)}}
+/* the side door: one slim dark band under the three, a picture of a site we rebuilt and a link, no price */
+.sidedoor{position:relative;display:flex;align-items:center;gap:28px;height:84px;margin-top:22px;padding:0 26px;background:var(--ink);color:var(--bone);text-decoration:none;clip-path:inset(-40px 0 0 0)}
+.sidedoor .who{display:block;margin:0 0 5px;color:#E9BC74}
+.sidedoor .name{display:block;font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:23px;line-height:1.1;letter-spacing:-.012em}
+.sidedoor .shot{flex:none;align-self:flex-start;width:176px;margin:-12px 10px 0 auto;border-radius:5px 5px 0 0;overflow:hidden;background:#EDE7D8;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-3deg);transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sidedoor .shot::before{content:"";display:block;height:12px;background:#d9d3c4 radial-gradient(circle at 9px 6px,#b0a996 2px,transparent 2.6px),#d9d3c4;background-image:radial-gradient(circle at 9px 6px,#a59e8b 2px,transparent 2.6px),radial-gradient(circle at 17px 6px,#a59e8b 2px,transparent 2.6px),radial-gradient(circle at 25px 6px,#a59e8b 2px,transparent 2.6px)}
+.sidedoor .shot img{display:block;width:100%;height:auto}
+.sidedoor .to{flex:none;font:600 15px/1.3 var(--sans);border-bottom:1.5px solid var(--amb);padding-bottom:3px;white-space:nowrap}
+.sidedoor .to span{display:inline-block;transition:transform .2s ease}
+@media (hover:hover){.sidedoor:hover .shot{transform:rotate(-1deg) translateY(-8px)} .sidedoor:hover .to span{transform:translateX(4px)}}
+/* on a laptop-height screen the photo and the line give up a little room, so all four doors sit on the first screen */
+@media (min-width:901px) and (max-height:960px){ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px)} .branch{height:44px;margin-top:22px} .start{padding-bottom:22px} .door{padding:20px 24px 22px} .door .price{margin-bottom:18px} .door .btn{padding:12px 18px} .sidedoor{height:76px;margin-top:18px} }
 .nb{white-space:nowrap}
 .letterform{display:flex;max-width:340px;flex-wrap:wrap}
 .letterform input[type=email]{flex:1;min-width:0;font:14px var(--sans);padding:10px 12px;border:1px solid var(--line);border-right:0;background:#fff;color:var(--ink);border-radius:0}
@@ -102,34 +121,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 
 /* ------------------------------------------------ 3. the doors in full */
 
-/* ---------------------------- 4. the range (a deck of full-screen prints) */
-.range{background:#000;color:#fff;--amb-ink:var(--amb)}
-.rstage{height:100vh;height:100svh;overflow:hidden;background:radial-gradient(ellipse 70% 70% at 50% 50%,#1d1b17 0%,#0b0a09 60%,#000 100%)}
-.range.rm .rstage{position:relative}
-.rf{position:absolute;inset:0;margin:0;visibility:hidden}
-.rf.on{visibility:visible}
-/* each print fills the screen; its bone border sits just outside the screen until it moves */
-.cam{position:absolute;inset:0;overflow:hidden;background:#000;will-change:transform;transform-origin:50% 50%;box-shadow:0 0 0 12px #FBFAF6,0 30px 80px rgba(0,0,0,.7)}
-.cam img{position:absolute;display:block;max-width:none;user-select:none}
-.cam canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.rcopy{position:absolute;inset:0;pointer-events:none}
-.rcopy .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.46) 36%,rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 46%)}
-.rcopy .txt{position:absolute;left:clamp(56px,6.7vw,96px);bottom:clamp(64px,11.5vh,104px);width:min(560px,42vw)}
-.rcopy .stop{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.66);margin:0}
-.rcopy .stop i{font-style:normal;color:var(--amb-ink);margin-right:14px}
-.rcopy h3{font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;font-size:clamp(40px,4.45vw,64px);line-height:1.04;letter-spacing:-.02em;margin:20px 0 24px;color:#fff}
-.rcopy p.cap{font:17px/1.6 var(--sans);color:rgba(255,255,255,.82);margin:0;max-width:30em}
-.rcopy .credit{position:absolute;right:28px;bottom:22px;font:11px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.5);margin:0}
-.rail{position:absolute;left:clamp(22px,3vw,44px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:20}
-.rail b{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:height .3s,background .3s}
-.rail b.on{background:var(--amb);height:22px}
-
-/* reduced motion: the eight photographs one under another, each with its words on it */
-.range.rm .rstage{height:auto;overflow:visible}
-.range.rm .rf{position:relative;inset:auto;visibility:visible;height:min(100svh,max(62.5vw,600px))}
-.range.rm .rcopy{opacity:1}
-.range.rm .cam{box-shadow:none}
-.range.rm .rail{display:none}
+/* 4. the range (a deck of full-screen prints): /range.css and /range.js, shared with the Projects page */
 
 /* ------------------------------------------------------- 5. order form */
 .order{padding:clamp(88px,13vh,132px) 0 0;background:var(--bone)}
@@ -196,20 +188,18 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   .hero>div{padding-top:clamp(28px,4.5vh,48px)}
   .hero .plate{order:1;margin-top:34px}
   .branch{display:none}
-  .doorset{grid-template-columns:1fr;gap:0;margin-top:34px;border-left:1.5px solid var(--ink);padding-left:22px}
-  .door{position:relative;padding:4px 0 26px}
-  .door::before{content:"";position:absolute;left:-29px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
-  .door h2{min-height:0;font-size:21px}
+  .doorset{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .door{padding:20px 20px 20px}
+  .door h2{font-size:27px}
+  .door .price{margin-bottom:18px}
+  .sidedoor{height:auto;margin-top:14px;padding:18px 20px 20px;flex-wrap:wrap;gap:14px 20px}
+  .sidedoor .txt{flex-basis:100%}
+  .sidedoor{clip-path:inset(0)}
+  .sidedoor .shot{order:3;width:120px;margin:0 0 -34px auto;align-self:flex-end}
+  .sidedoor .to{order:2}
   .faces{grid-template-columns:1fr;gap:34px}
   .partners{grid-template-columns:1fr 1fr;gap:20px 24px}
   .partners .eyebrow{grid-column:1/-1}
-  .rcopy .scrim{background:linear-gradient(0deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,0) 72%)}
-  .rcopy .txt{left:22px;right:22px;bottom:78px;width:auto}
-  .rcopy h3{font-size:32px;margin:14px 0 14px}
-  .rcopy p.cap{font-size:15px}
-  .rcopy .credit{right:16px;bottom:16px;font-size:10px;max-width:52%;text-align:right;line-height:1.4}
-  .cam{box-shadow:0 0 0 8px #FBFAF6,0 20px 50px rgba(0,0,0,.7)}
-  .rail{display:none}
   .sheet{grid-template-columns:1fr;gap:40px}
   .margin{padding-top:0}
   .line{grid-template-columns:28px minmax(0,1fr);gap:8px 14px}
@@ -329,27 +319,28 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   <div class="doorset">
     <article class="door">
       <p class="who eyebrow">If you run a business</p>
-      <h2>Start with an hour on everything that&rsquo;s slow or stuck.</h2>
-      <p class="price"><b>Two 30-minute calls and a written report</b>&nbsp;&middot;&nbsp;A$250<br>After the report: stop there, set it up with us, or have us build it.</p>
-      <a class="go" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
+      <h2>The AI roadmap</h2>
+      <p class="price">Start with an hour on everything that&rsquo;s slow or stuck.<br><b>Two 30-minute calls and a written report</b>&nbsp;&middot;&nbsp;<b>A$250</b></p>
+      <a class="btn" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="door">
       <p class="who eyebrow">If you have a project</p>
-      <h2>Bring us the messy problem with a deadline.</h2>
-      <p class="price"><b>A 30-minute call</b>, then a fixed quote<br>in writing before any work starts</p>
-      <a class="go" href="mailto:sam@restlessoptimism.com?subject=A%20project">Tell us about the project <span aria-hidden="true">&rarr;</span></a>
+      <h2>Projects</h2>
+      <p class="price">Bring us the messy problem with a deadline.<br>A 30-minute call, then <b>a fixed quote in writing</b> before any work starts.</p>
+      <a class="btn" href="/projects">See our projects <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="door">
       <p class="who eyebrow">If you are curious</p>
-      <h2>Or go deep into the AI conversation with us, every Thursday.</h2>
-      <p class="price">One essay and three bits of AI news: the technical, the economic, the political and the philosophical. <b>Free</b>, and one click to leave.</p>
-      <form class="letterform" novalidate><label class="sr-only" for="email-top">Email address</label>
-        <input id="email-top" type="email" name="email" autocomplete="email" placeholder="Your email" required>
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit">Subscribe</button>
-        <p class="fstatus" role="status" aria-live="polite"></p></form>
+      <h2>Writing</h2>
+      <p class="price">Go deep into the AI conversation with us: essays, the <b>free</b> Thursday letter and, soon, a podcast.</p>
+      <a class="btn" href="/writing">Read and subscribe <span aria-hidden="true">&rarr;</span></a>
     </article>
   </div>
+  <a class="sidedoor" href="/websites">
+    <span class="txt"><span class="who eyebrow">If your website could do with a revamp</span><span class="name">Websites</span></span>
+    <span class="shot" aria-hidden="true"><img src="/assets/websites/wildly-calm-laptop.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"></span>
+    <span class="to">See a site we rebuilt <span aria-hidden="true">&rarr;</span></span>
+  </a>
 </section>
 
 <!-- 2. PROOF: the clients' own words, then the partners -->
@@ -530,6 +521,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 </script>
 <script src="/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
+<script src="/range.js"></script>
 <script>
 /* ---------------------------------------------------------------------------
    The first screen: one line joins the three doors, drawn from door one across
@@ -543,8 +535,8 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   function build(){
     var box=svg.parentNode; if(getComputedStyle(box).display==='none') return;
     var doors=document.querySelectorAll('.doorset .door'), b0=box.getBoundingClientRect();
-    var xs=[].map.call(doors,function(d){return d.getBoundingClientRect().left-b0.left});
-    var H=box.clientHeight, W=box.clientWidth, yb=6, ye=H-12, c=12, L=xs[0], R=xs[xs.length-1];
+    var xs=[].map.call(doors,function(d){return d.getBoundingClientRect().left-b0.left+27});
+    var H=box.clientHeight, W=box.clientWidth, yb=6, ye=H+1, c=12, L=xs[0], R=xs[xs.length-1];
     svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.innerHTML='';
     var paths=[[el('path',{d:'M'+L+' '+ye+'V'+yb+'H'+(R-c)+'L'+R+' '+(yb+c)+'V'+ye,'class':'trace'}),.25,1.4]];
     xs.slice(1,-1).forEach(function(x){var f=(x-L)/Math.max(1,R-L);
@@ -560,140 +552,6 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   }
   build();
   var rt; addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawn=true;build()},120)});
-})();
-
-/* ---------------------------------------------------------------------------
-   THE RANGE. Eight photographs as a deck of full-screen prints. The top print
-   fills the screen with its words on it, and the photograph drifts in a little
-   while they are read; then the scroll slides it off to the right with a turn,
-   words and all, its bone border showing, and the next print rises off the
-   pile underneath until it fills the screen. Scroll drives all of it, so it runs at the
-   reader's pace and reverses on the way back up. */
-(function(){
-  var sec=document.getElementById('range'), stage=sec.querySelector('.rstage'), RM=sec.classList.contains('rm');
-  var rail=[].slice.call(sec.querySelectorAll('.rail b'));
-  var F=[].slice.call(sec.querySelectorAll('.rf')).map(function(el){
-    function pair(a,d){var v=(el.getAttribute(a)||'').split(' ').map(parseFloat);return v.length===2&&!isNaN(v[0])?v:d}
-    return {el:el, cam:el.querySelector('.cam'), img:el.querySelector('.cam img'), cap:el.querySelector('.rcopy'),
-      txt:el.querySelector('.txt'), iw:+el.getAttribute('data-iw'), ih:+el.getAttribute('data-ih'), earth:el.hasAttribute('data-earth'),
-      ax:parseFloat(el.getAttribute('data-ax')||0.5), ay:parseFloat(el.getAttribute('data-ay')||0.5), plume:pair('data-plume',null),
-      cropX:el.hasAttribute('data-crop-x')?parseFloat(el.getAttribute('data-crop-x')):0.5, canvas:el.querySelector('canvas')};
-  });
-  var PL=F.filter(function(f){return f.plume})[0], PI=F.indexOf(PL);   // the print with the boat's plume
-  var N=F.length, U=1.15, HOLD=0.62, LAST=0.75, DEPTH=3.6, TRAVEL=(N-1)*U+LAST;
-  // how each print lies in the pile when it is not on top: its tilt (degrees) and offset (share of the screen)
-  var ROT=[-2.6,2.1,-1.6,2.8,-2.2,1.7,-2.9,1.4], JX=[.010,-.012,.013,-.008,.011,-.013,.008,-.010], JY=[.012,.016,-.010,.014,.013,-.011,.015,.010];
-  var W=0,H=0,dpr=1;
-
-  function layout(){
-    dpr=Math.min(2,window.devicePixelRatio||1);
-    W=stage.clientWidth; H=stage.clientHeight;
-    F.forEach(function(f){
-      var w=RM?f.el.clientWidth:W, h=RM?f.el.clientHeight:H, L; f.w=w; f.h=h;
-      if(f.earth){ var D=w>=h?h:Math.min(w*1.18,h*0.78); L={l:w>=h?w-D*0.947:(w-D)/2, t:w>=h?0:h*0.06, dw:D, dh:D}; }
-      else{ var k=Math.max(w/f.iw,h/f.ih), dw=f.iw*k, dh=f.ih*k;
-        // portrait shows a narrow slice: centre it on the subject (data-crop-x)
-        L={l:w<h?Math.min(0,Math.max(w-dw,w/2-f.cropX*dw)):(w-dw)*f.ax, t:(h-dh)*f.ay, dw:dw, dh:dh}; }
-      f.L=L; var st=f.img.style; st.left=L.l+'px'; st.top=L.t+'px'; st.width=L.dw+'px'; st.height=L.dh+'px';
-      st.transformOrigin=(w/2-L.l)+'px '+(h/2-L.t)+'px';                // drift about the screen's centre, like the overlays
-      if(f.canvas){ f.canvas.width=Math.round(w*dpr); f.canvas.height=Math.round(h*dpr); f.canvas.style.transformOrigin='50% 50%'; }
-    });
-  }
-
-  /* --- motion inside two prints: FLEX's orbit, and the plume off the boat --- */
-  function drawOrbit(f,ms){
-    var x=f.canvas.getContext('2d'), L=f.L, cx=L.l+0.503*L.dw, cy=L.t+0.4996*L.dh, R=0.4096*L.dw, a=R*1.13, b=a*0.5, rot=0.12, T=8000;
-    function pt(t){var ex=b*Math.cos(t), ey=-a*Math.sin(t);return {x:cx+ex*Math.cos(rot)-ey*Math.sin(rot), y:cy+ex*Math.sin(rot)+ey*Math.cos(rot), front:Math.cos(t)<0};}
-    function hid(p){return !p.front&&Math.hypot(p.x-cx,p.y-cy)<R;}
-    x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,f.w,f.h);
-    for(var i=0;i<360;i++){var p0=pt(i/360*6.2832), p1=pt((i+1)/360*6.2832); if(hid(p0)) continue;
-      x.strokeStyle=p0.front?'rgba(255,255,255,.42)':'rgba(255,255,255,.16)'; x.lineWidth=p0.front?1.3:1;
-      x.beginPath(); x.moveTo(p0.x,p0.y); x.lineTo(p1.x,p1.y); x.stroke();}
-    var t=(RM?1.15:(0.55+(ms%T)/T))*6.2832;
-    for(var k=0;k<110;k++){var p=pt(t-k*0.01); if(hid(p)) continue;
-      x.fillStyle='rgba(255,214,150,'+(0.7*(1-k/110))+')'; x.beginPath(); x.arc(p.x,p.y,2.6*(1-k/140),0,7); x.fill();}
-    var s=pt(t); if(!hid(s)){x.save(); x.shadowColor='rgba(255,190,110,.95)'; x.shadowBlur=26; x.fillStyle='#FFE2B8'; x.beginPath(); x.arc(s.x,s.y,5,0,7); x.fill(); x.restore();}
-  }
-  var P=[], plast=0;
-  function gauss(){var u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.2832*v);}
-  function drawPlume(f,now,emit){
-    var x=f.canvas.getContext('2d'), L=f.L, sc=L.dw/1440, bx=L.l+f.plume[0]*L.dw, by=L.t+f.plume[1]*L.dh;
-    var wx=-0.72, wy=-0.69, px=-wy, py=wx, U2=46*sc, life=7.5;
-    var dt=Math.max(0,Math.min(.05,(now-plast)/1000)); plast=now;
-    if(emit&&P.length===0) for(var m0=0;m0<1400;m0++) P.push({age:Math.random()*life,g:gauss(),h:gauss()*0.35,sz:0.6+Math.random()*0.8});
-    if(emit) for(var n=0;n<14;n++) P.push({age:0,g:gauss(),h:gauss()*0.35,sz:0.6+Math.random()*0.8});
-    x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,f.w,f.h); x.globalCompositeOperation='lighter';
-    for(var i=P.length-1;i>=0;i--){var q=P[i]; q.age+=dt; if(q.age>life){P.splice(i,1);continue;}
-      var d=U2*q.age/sc, sig=(3+0.42*Math.pow(d,1.08))*sc, wob=Math.sin(q.age*1.7+q.g*3)*sig*0.08; d*=sc;
-      var X=bx+wx*d+px*(q.g*sig+wob), Y=by+wy*d+py*(q.g*sig+wob)+q.h*sig*0.3;
-      var fr=q.age/life, al=0.2*(1-fr*0.85)*(fr<0.05?fr/0.05:1), r=(2.5+17*fr)*q.sz*sc;
-      var gr=x.createRadialGradient(X,Y,0,X,Y,r); gr.addColorStop(0,'rgba(235,248,255,'+al+')'); gr.addColorStop(1,'rgba(235,248,255,0)');
-      x.fillStyle=gr; x.beginPath(); x.arc(X,Y,r,0,7); x.fill();}
-    x.globalCompositeOperation='source-over';
-    x.fillStyle='rgba(255,255,255,.95)'; x.beginPath(); x.ellipse(bx,by,5*sc+1,2.2*sc+.5,-0.75,0,7); x.fill();
-    x.strokeStyle='rgba(255,255,255,.35)'; x.lineWidth=1; x.beginPath(); x.moveTo(bx+5*sc,by+5*sc); x.lineTo(bx+26*sc,by+24*sc); x.stroke();
-  }
-
-  function clamp(v){return v<0?0:v>1?1:v}
-  function smooth(v){v=clamp(v);return v*v*v*(v*(v*6-15)+10)}
-  function win(v,a,b){return clamp((v-a)/(b-a))}
-
-  /* one print, words and all, at depth d in the pile (0 = on top and full screen, below 0 = sliding off); hold drifts the photograph in */
-  function place(f,i,d,hold){
-    var tx, ty, r, sc, br=1, op=1;
-    if(d<0){ var e=smooth(-d), rad; r=10*e; rad=r*Math.PI/180;
-      tx=e*(W/2+(W*Math.cos(rad)+H*Math.sin(rad))/2+40); ty=-0.06*H*e; sc=1-0.02*e; }
-    else{ var m=Math.min(d,1), dd=Math.min(d,3); r=ROT[i]*m; tx=JX[i]*W*dd; ty=JY[i]*H*dd; sc=1-0.08*m-0.035*(dd-m); br=1-0.38*m-0.12*(dd-m); op=clamp(DEPTH-d); }
-    var c=f.el.style;
-    c.transform=d===0?'none':'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) rotate('+r.toFixed(2)+'deg) scale('+sc.toFixed(4)+')';
-    c.filter=br<0.999?'brightness('+br.toFixed(3)+')':'none'; c.opacity=op.toFixed(3);
-    var z='scale('+(1+0.035*smooth(hold)).toFixed(4)+')'; f.img.style.transform=z; if(f.canvas) f.canvas.style.transform=z;
-  }
-
-  layout(); addEventListener('resize',layout);
-
-  if(RM){ // eight still photographs, each with its words; one still frame of each overlay
-    F.forEach(function(f,i){f.el.classList.add('on'); place(f,i,0,0);});
-    document.fonts&&document.fonts.ready.then(layout);
-    setTimeout(function(){ drawOrbit(F[0],0); for(var j=0;j<2600;j++)P.push({age:Math.random()*7.5,g:gauss(),h:gauss()*.35,sz:.6+Math.random()*.8}); plast=performance.now(); drawPlume(PL,plast,false); },300);
-    return;
-  }
-
-  var lastSig='';
-  function tick(now){
-    var p=parseFloat(sec.style.getPropertyValue('--sc-p'))||0, s=p*TRAVEL;
-    var k=Math.min(N-1,Math.floor(s/U)), last=k===N-1, local=clamp(last?(s-(N-1)*U)/LAST:(s-k*U)/U);
-    var h=last?local:clamp(local/HOLD), fl=last?0:win(local,HOLD,1), e=smooth(fl);
-    for(var i=0;i<N;i++){
-      var f=F[i], d=i<k?-1:(i===k?-fl:i-k-e), vis=i>=k&&d<DEPTH&&!(i===k&&fl>=1);
-      if(f.el.classList.contains('on')!==vis) f.el.classList.toggle('on',vis);
-      f.el.style.zIndex=N-i;
-      if(vis) place(f,i,d,i===k?h:0);
-    }
-    // overlays: the orbit while FLEX is showing, the plume while its print is on or nearly on top
-    if(F[0].el.classList.contains('on')) drawOrbit(F[0],now);
-    if(PL.el.classList.contains('on')&&PI-k-e<0.5) drawPlume(PL,now,true); else plast=now;
-
-    rail.forEach(function(b,i){var o=i===(fl>0.5?k+1:k); if(b.classList.contains('on')!==o) b.classList.toggle('on',o);});
-    var sig=k+':'+h.toFixed(2)+':'+fl.toFixed(2);
-    if(sig!==lastSig){ stage.setAttribute('data-sc-verify-state',sig); lastSig=sig; }
-    requestAnimationFrame(tick);
-  }
-  document.fonts&&document.fonts.ready.then(layout);
-  requestAnimationFrame(tick);
-})();
-
-/* ---------------------------------------------------------------------------
-   The range's photographs (about 3.9 MB) load once the reader is within two
-   screens of it, not on arrival. Native lazy loading can't do this here: the
-   zoom scales the prints up, so the browser counts them as near the screen. */
-(function(){
-  var r=document.getElementById('range'); if(!r) return;
-  var imgs=[].slice.call(r.querySelectorAll('img[data-src]'));
-  function go(){imgs.forEach(function(i){i.src=i.getAttribute('data-src');i.removeAttribute('data-src');});}
-  if(!('IntersectionObserver' in window)){go();return;}
-  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){go();io.disconnect();}},{rootMargin:'200% 0px 200% 0px'});
-  io.observe(r);
 })();
 
 /* ---------------------------------------------------------------------------

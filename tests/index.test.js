@@ -68,10 +68,34 @@ test('the opening says what we do with a business and what we write, and gives t
   assert.ok(!/For small businesses, charities/.test(start), 'no reader label above the headline');
   assert.match(start, /<p class="who eyebrow">If you are curious<\/p>/, 'the third door wears the bar\'s label');
   assert.match(text(start), /Two 30-minute calls and a written report\s·\sA\$250/);
-  assert.match(text(start), /After the report: stop there, set it up with us, or have us build it\./);
+  // 13 Dec 2026 (Sam: the doors "could all look a lot cleaner and more obvious"): each door is who it is for, where
+  // it goes, one line and one button. The no-pressure line stays on the page, in the order form (pinned below).
+  assert.match(text(section('order')), /After the report: stop there, set it up with us, or have us build it\./);
   assert.ok(!/Then a Guided Setup/.test(start), 'the first door does not announce the next sale');
   assert.match(start, /href="\/book\/roadmap"/, 'the business door books the roadmap');
   assert.ok(!/href="[^"]*\/download"/.test(start), 'the software download is not an opening button');
+});
+
+// Sam, 13 Dec 2026: "The Projects CTA should first take people to the projects page"; the curious door is "a door on
+// its own" to the Writing page (essays, the letter, a podcast placeholder), not a sign-up box; and a fourth, smaller
+// door for websites: "Don't include the price on the websites card, just a link."
+test('four doors on the first screen: three boxes that each go to their own page, and a slim one for websites', () => {
+  const start = section('start');
+  const doors = [...start.matchAll(/<article class="door">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+  assert.strictEqual(doors.length, 3);
+  const want = [['If you run a business', 'The AI roadmap', '/book/roadmap'], ['If you have a project', 'Projects', '/projects'], ['If you are curious', 'Writing', '/writing']];
+  doors.forEach((d, i) => {
+    assert.ok(d.includes(`<p class="who eyebrow">${want[i][0]}</p>`), `door ${i + 1} says who it is for`);
+    assert.ok(d.includes(`<h2>${want[i][1]}</h2>`), `door ${i + 1} is named for where it goes, as the bar names it`);
+    const links = [...d.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
+    assert.deepStrictEqual(links, [want[i][2]], `door ${i + 1} has one button`);
+  });
+  assert.ok(!/<form/.test(start), 'no sign-up box on the first screen: the letter is on the Writing page and in the order form');
+  const side = start.match(/<a class="sidedoor" href="\/websites">([\s\S]*?)<\/a>/);
+  assert.ok(side, 'the websites door links to /websites');
+  assert.match(side[1], /If your website could do with a revamp/);
+  assert.ok(!/£|&pound;|\$\d/.test(side[1]), 'no price on the websites door');
+  assert.match(section('order'), /<form class="letterform"/, 'the order form still takes a letter sign-up');
 });
 
 // "Three ways in" was cut on 5 Dec 2026 (Sam): it repeated the first screen's three doors.

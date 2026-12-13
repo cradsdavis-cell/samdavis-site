@@ -160,13 +160,15 @@ test('the writing side is headed by the AI conversation line, and Home keeps it 
   const writing = read('writing/index.html');
   assert.match(writing, /<h1[^>]*id="w-h"[^>]*>Let(?:'|’|&rsquo;)s go deep into the AI conversation: technically, economically, politically and philosophically\.<\/h1>/);
   const home = read('home/index.html');
-  assert.match(home, /<h2>Or go deep into the AI conversation with us, every Thursday\.<\/h2>/);
-  assert.match(home, /One essay and three bits of AI news: the technical, the economic, the political and the philosophical\. <b>Free<\/b>, and one click to leave\./);
+  // 13 Dec 2026 (Sam): the third door is a door to the Writing page, not a sign-up box, so it carries the line in short.
+  assert.match(home, /Go deep into the AI conversation with us: essays, the <b>free<\/b> Thursday letter and, soon, a podcast\./);
+  assert.match(writing, /<aside class="pod" id="podcast"[^>]*>\s*<p class="eyebrow">The podcast<\/p>\s*<h2 id="p-h">Coming soon\.<\/h2>/, 'the Writing page holds a place for the podcast (Sam, 13 Dec 2026)');
   const h1 = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.ok(!/AI conversation/.test(h1), 'not the front page headline');
 });
 
 // Sam, 6 Dec 2026 ("Yes, match it"): the letter box under every essay and guide repeats Home's third door.
+// (Home's third door became a link to the Writing page on 13 Dec 2026; the boxes keep these words.)
 test('the letter box on essays and guides says what Home\'s third door says', () => {
   for (const rel of ['writing/nice-or-kind/index.html', 'writing/snowball-or-napoleon/index.html']) {
     const page = read(rel);

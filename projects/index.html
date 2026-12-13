@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/range.css">
 <link rel="stylesheet" href="/ro.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -141,6 +142,87 @@
   <p class="aside">If the job is your website, that one already has a fixed price: an updated version of your site for &pound;300. <a class="go" href="/websites">See Websites <span aria-hidden="true">&rarr;</span></a></p>
 </section>
 
+<!-- THE RANGE: the same eight prints as the home page, word for word (tests/range.test.js); styles and script in /range.css and /range.js
+     (Sam, 13 Dec 2026: the Projects page "should also include the proof slides again somewhere") -->
+<section class="range" id="range" data-sc-act="pin" data-sc-span="9.8" data-folio="The range" aria-labelledby="range-h">
+  <div class="rstage" data-sc-stage>
+    <h2 class="sr-only" id="range-h">The range: projects from orbit to a bookshelf</h2>
+
+    <figure class="rf" data-iw="1400" data-ih="1400" data-earth="1">
+      <div class="cam"><img data-src="/assets/f1-earth.webp" alt="The Earth from space, with Australia in daylight" width="1400" height="1400" decoding="async"><canvas class="orbit" aria-hidden="true"></canvas></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>01</i>Orbit &middot; European Space Agency</p>
+        <h3>FLEX satellite</h3>
+        <p class="cap">Summer 2019: our founder, aged 22, at the European Space Agency. The job was to work out how much fuel this satellite would need to last its whole mission.</p>
+      </div><p class="credit">Earth: NASA EPIC</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.55">
+      <div class="cam"><img data-src="/assets/f1b-antenna.webp" alt="A flat antenna panel: small gold squares in curved rows on a dark circuit board" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>02</i>One panel &middot; Satellite Catapult</p>
+        <h3>Antenna array optimisation</h3>
+        <p class="cap">2021, six months at the Satellite Applications Catapult. Lots of small antennas can work as one, and where each one sits changes the beam. We taught ourselves the physics, then wrote a genetic algorithm to search the layouts, because trying every one would take ten times the age of the Universe.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.36">
+      <div class="cam"><img data-src="/assets/f2-nsw.webp" alt="Eucalyptus forest at dusk in New South Wales, a koala asleep in the fork of a tall gum" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>03</i>New South Wales &middot; the PhD</p>
+        <h3>Species distribution modelling</h3>
+        <p class="cap">Half of our founder&rsquo;s PhD came down to one question: how patchy can wildlife records get before a map made from them lies to you? We tested it on more than 400 real datasets.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="1200" data-ih="1200" data-ay="0.556" data-plume="0.701 0.653" data-crop-x="0.701">
+      <div class="cam"><img data-src="/assets/f3-reef.webp" alt="The Great Barrier Reef seen from orbit" width="1200" height="1200" decoding="async"><canvas class="plume" aria-hidden="true"></canvas></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>04</i>The sea &middot; the PhD</p>
+        <h3>Marine cloud brightening</h3>
+        <p class="cap">Then the other half. A boat off the Great Barrier Reef, spraying a fine mist of seawater to brighten clouds and shade the coral. The mist spread wider than any of the land-based rules said it would.</p>
+      </div><p class="credit">Reef: NASA/GSFC/LaRC/JPL, MISR Team &middot; plume drawn for illustration</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.73">
+      <div class="cam"><img data-src="/assets/f4-seabed.webp" alt="Sea pens standing in soft mud on the seabed, lit by a survey camera" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>05</i>The seabed &middot; Alan Turing Institute</p>
+        <h3>Sea pen detection</h3>
+        <p class="cap">December 2022, one week at the Alan Turing Institute. A team of ten taught a computer to find sea pens in murky seabed video for Cefas, the UK government&rsquo;s marine science agency. Our job was keeping five teams of AI people pointed at what the marine scientists needed.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.759">
+      <div class="cam"><img data-src="/assets/f5-vans.webp" alt="Three white vans idling at dawn behind a small commercial kitchen, its back door lit" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>06</i>A test business &middot; Greener Edge</p>
+        <h3>Carbon Tracker</h3>
+        <p class="cap">2025, a prototype for Greener Edge, a carbon consultancy in North Wales. You tell it about your day in plain words and it works out the CO&#8322;. One test we gave it: three vans and a kitchen.</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.545">
+      <div class="cam"><img data-src="/assets/f6-box.webp" alt="A small home server on a bookshelf, one green light on, in a lamp-lit living room" width="2752" height="1536" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>07</i>One machine &middot; now</p>
+        <h3>Crads-AI</h3>
+        <p class="cap">Now. We set up AI assistants for purpose-led businesses, built around the way they already work. Alex Mills: &ldquo;saving myself a good 10 hours a week.&rdquo;</p>
+      </div><p class="credit">Generated image</p></figcaption>
+    </figure>
+
+    <figure class="rf" data-iw="1500" data-ih="1125" data-ay="0.62" data-crop-x="0.62">
+      <div class="cam"><img data-src="/assets/f7-basecamp.webp" alt="Two tents at base camp under a glacier and snow peaks in Kyrgyzstan, evening light" width="1500" height="1125" decoding="async"></div>
+      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
+        <p class="stop"><i>08</i>The letter &middot; Thursdays</p>
+        <h3>Restless Optimism</h3>
+        <p class="cap">One essay and three bits of AI news, for anyone trying to make sense of where this is going. This photo is from base camp in Kyrgyzstan, in the essay &ldquo;Which love?&rdquo;</p>
+      </div><p class="credit">Photo: Sam Davis</p></figcaption>
+    </figure>
+
+    <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+  </div>
+</section>
 <section class="work" id="work" data-sc-act="flow" data-folio="Problems we&rsquo;ve solved" aria-labelledby="work-h">
   <div class="wrap">
     <div class="shead"><h2 class="h-serif" id="work-h">Problems we&rsquo;ve solved</h2><a class="skip" href="#built">Skip these six <span aria-hidden="true">&darr;</span></a></div>
@@ -206,8 +288,16 @@
   </ol>
 </nav>
 
+<script>
+/* Reduced motion: the range does not pin; its eight prints lie one under another, each with its words. */
+(function(){
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var r=document.getElementById('range'); r.setAttribute('data-sc-act','flow'); r.removeAttribute('data-sc-span'); r.classList.add('rm');
+})();
+</script>
 <script src="/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
+<script src="/range.js"></script>
 <script src="/ro.js"></script>
 </body>
 </html>

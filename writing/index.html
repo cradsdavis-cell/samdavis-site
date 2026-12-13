@@ -24,6 +24,12 @@
 .letter::before{content:"";position:absolute;left:28px;top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
 .letter h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:12px 0 10px}
 .letter p.body{font-size:16.5px;line-height:1.55;color:var(--soft);margin:0 0 18px}
+/* the letter and the podcast share the right-hand column, so essays, letter and podcast are all on the first screen
+   (Sam, 13 Dec 2026: "blog posts, newsletter subscription, and a placeholder for podcasts. Just a nexus point") */
+.wside{display:grid;gap:18px;align-content:start}
+.pod{border:1.5px dashed var(--line);padding:20px 28px 22px}
+.pod h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.012em;margin:10px 0 6px}
+.pod p.body{font-size:16px;line-height:1.55;color:var(--soft);margin:0}
 
 /* -------------------------------------------- the newest essay, set large */
 .lead{padding-bottom:clamp(56px,8vh,88px)}
@@ -155,6 +161,7 @@
       <h1 class="h-serif" id="w-h">Let&rsquo;s go deep into the AI conversation: technically, economically, politically and philosophically.</h1>
       <p class="meta"><a href="/writing/feed.xml">Follow by RSS</a> &middot; Each essay says under its byline how it was written.</p>
     </div>
+    <div class="wside">
     <aside class="letter" aria-labelledby="l-h">
       <p class="eyebrow">The Thursday letter</p>
       <h2 id="l-h">One letter, every Thursday.</h2>
@@ -166,6 +173,12 @@
         <p class="fstatus" role="status" aria-live="polite"></p></form>
       <p class="past"><a href="/newsletter">Read every past letter</a></p>
     </aside>
+    <aside class="pod" id="podcast" aria-labelledby="p-h">
+      <p class="eyebrow">The podcast</p>
+      <h2 id="p-h">Coming soon.</h2>
+      <p class="body">The Thursday letter will say when the first episode is out.</p>
+    </aside>
+    </div>
   </div>
 </section>
 
