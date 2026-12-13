@@ -75,8 +75,10 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 /* each door is one box: who it is for, where it goes, one line, one solid button. The whole box is the link
    (Sam, 13 Dec 2026: "the doors need to be clearer. It needs to be really obvious", then "cleaner and more obvious ... what to do") */
 .door{position:relative;display:flex;flex-direction:column;background:var(--paper);border-top:2px solid var(--ink);padding:24px 26px 26px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
-.door .who{margin:0}
-.door h2{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.018em;margin:10px 0 10px}
+/* the sign is the reader's own question; who it is for sits straight under it (Sam, 13 Dec 2026: "Keep these questions but be clear underneath who it's for too") */
+.door h2{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:27px;line-height:1.12;letter-spacing:-.018em;margin:0 0 10px}
+.door .who{margin:0 0 12px}
+@media (min-width:901px){.door h2{min-height:2.24em;display:flex;align-items:flex-end}}
 .door .price{font:15px/1.55 var(--sans);color:var(--soft);margin:0 0 22px}
 .door .price b{font-weight:600;color:var(--ink)}
 .door .btn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:14px 18px;background:var(--ink);color:var(--bone);font:600 15.5px/1.2 var(--sans);text-decoration:none}
@@ -86,7 +88,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 @media (hover:hover){.door:hover{background:#fff;transform:translateY(-3px);box-shadow:0 14px 30px rgba(23,61,42,.14)} .door:hover .btn span{transform:translateX(4px)}}
 /* the side door: one slim dark band under the three, a picture of a site we rebuilt and a link, no price */
 .sidedoor{position:relative;display:flex;align-items:center;gap:28px;height:84px;margin-top:22px;padding:0 26px;background:var(--ink);color:var(--bone);text-decoration:none;clip-path:inset(-40px 0 0 0)}
-.sidedoor .who{display:block;margin:0 0 5px;color:#E9BC74}
+.sidedoor .who{display:block;margin:6px 0 0;color:#E9BC74}
 .sidedoor .name{display:block;font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:23px;line-height:1.1;letter-spacing:-.012em}
 .sidedoor .shot{flex:none;align-self:flex-start;width:176px;margin:-12px 10px 0 auto;border-radius:5px 5px 0 0;overflow:hidden;background:#EDE7D8;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:rotate(-3deg);transform-origin:50% 0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .sidedoor .shot::before{content:"";display:block;height:12px;background:#d9d3c4 radial-gradient(circle at 9px 6px,#b0a996 2px,transparent 2.6px),#d9d3c4;background-image:radial-gradient(circle at 9px 6px,#a59e8b 2px,transparent 2.6px),radial-gradient(circle at 17px 6px,#a59e8b 2px,transparent 2.6px),radial-gradient(circle at 25px 6px,#a59e8b 2px,transparent 2.6px)}
@@ -95,7 +97,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 .sidedoor .to span{display:inline-block;transition:transform .2s ease}
 @media (hover:hover){.sidedoor:hover .shot{transform:rotate(-1deg) translateY(-8px)} .sidedoor:hover .to span{transform:translateX(4px)}}
 /* on a laptop-height screen the photo and the line give up a little room, so all four doors sit on the first screen */
-@media (min-width:901px) and (max-height:960px){ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px)} .branch{height:44px;margin-top:22px} .start{padding-bottom:22px} .door{padding:20px 24px 22px} .door .price{margin-bottom:18px} .door .btn{padding:12px 18px} .sidedoor{height:76px;margin-top:18px} }
+@media (min-width:901px) and (max-height:960px){ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px)} .branch{height:44px;margin-top:22px} .start{padding-bottom:22px} .door{padding:18px 24px 22px} .door h2{font-size:25px} .door .who{margin-bottom:10px} .door .price{margin-bottom:16px} .door .btn{padding:12px 18px} .sidedoor{height:76px;margin-top:18px} }
 .nb{white-space:nowrap}
 .letterform{display:flex;max-width:340px;flex-wrap:wrap}
 .letterform input[type=email]{flex:1;min-width:0;font:14px var(--sans);padding:10px 12px;border:1px solid var(--line);border-right:0;background:#fff;color:var(--ink);border-radius:0}
@@ -190,7 +192,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   .branch{display:none}
   .doorset{grid-template-columns:1fr;gap:14px;margin-top:30px}
   .door{padding:20px 20px 20px}
-  .door h2{font-size:27px}
+  .door h2{font-size:25px}
   .door .price{margin-bottom:18px}
   .sidedoor{height:auto;margin-top:14px;padding:18px 20px 20px;flex-wrap:wrap;gap:14px 20px}
   .sidedoor .txt{flex-basis:100%}
@@ -318,26 +320,26 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   <div class="branch" aria-hidden="true"><svg id="tree"></svg></div>
   <div class="doorset">
     <article class="door">
-      <p class="who eyebrow">If you run a business</p>
-      <h2>The AI roadmap</h2>
+      <h2>Not sure where to start?</h2>
+      <p class="who eyebrow">For business owners</p>
       <p class="price">Start with an hour on everything that&rsquo;s slow or stuck.<br><b>Two 30-minute calls and a written report</b>&nbsp;&middot;&nbsp;<b>A$250</b></p>
       <a class="btn" href="/book/roadmap">Book a roadmap <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="door">
-      <p class="who eyebrow">If you have a project</p>
-      <h2>Projects</h2>
-      <p class="price">Bring us the messy problem with a deadline.<br>A 30-minute call, then <b>a fixed quote in writing</b> before any work starts.</p>
+      <h2>Have a clear project but no time?</h2>
+      <p class="who eyebrow">For teams and organisations</p>
+      <p class="price">Tell us what it is and when it has to work. A 30-minute call, then <b>a fixed quote in writing</b> before any work starts.</p>
       <a class="btn" href="/projects">See our projects <span aria-hidden="true">&rarr;</span></a>
     </article>
     <article class="door">
-      <p class="who eyebrow">If you are curious</p>
-      <h2>Writing</h2>
+      <h2>Curious where AI is heading?</h2>
+      <p class="who eyebrow">For everyone</p>
       <p class="price">Go deep into the AI conversation with us: essays, the <b>free</b> Thursday letter and, soon, a podcast.</p>
       <a class="btn" href="/writing">Read and subscribe <span aria-hidden="true">&rarr;</span></a>
     </article>
   </div>
   <a class="sidedoor" href="/websites">
-    <span class="txt"><span class="who eyebrow">If your website could do with a revamp</span><span class="name">Websites</span></span>
+    <span class="txt"><span class="name">Website could do with a revamp?</span><span class="who eyebrow">For any business with a website</span></span>
     <span class="shot" aria-hidden="true"><img src="/assets/websites/wildly-calm-laptop.jpg" alt="" width="1440" height="900" loading="lazy" decoding="async"></span>
     <span class="to">See a site we rebuilt <span aria-hidden="true">&rarr;</span></span>
   </a>

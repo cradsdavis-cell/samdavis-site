@@ -66,7 +66,9 @@ test('the opening says what we do with a business and what we write, and gives t
   // 6 Dec 2026: Sam took the reader label off again ("cluttered and not really true"); the bar's three
   // stream labels now say who each part is for.
   assert.ok(!/For small businesses, charities/.test(start), 'no reader label above the headline');
-  assert.match(start, /<p class="who eyebrow">If you are curious<\/p>/, 'the third door wears the bar\'s label');
+  // 13 Dec 2026: the doors' signs became the reader's own questions, with who each is for underneath (test below);
+  // the bar keeps the three stream labels.
+  assert.match(start, /<span class="for">If you are curious<\/span>/, 'the bar still says who the writing is for');
   assert.match(text(start), /Two 30-minute calls and a written report\s·\sA\$250/);
   // 13 Dec 2026 (Sam: the doors "could all look a lot cleaner and more obvious"): each door is who it is for, where
   // it goes, one line and one button. The no-pressure line stays on the page, in the order form (pinned below).
@@ -83,17 +85,21 @@ test('four doors on the first screen: three boxes that each go to their own page
   const start = section('start');
   const doors = [...start.matchAll(/<article class="door">([\s\S]*?)<\/article>/g)].map((m) => m[1]);
   assert.strictEqual(doors.length, 3);
-  const want = [['If you run a business', 'The AI roadmap', '/book/roadmap'], ['If you have a project', 'Projects', '/projects'], ['If you are curious', 'Writing', '/writing']];
+  // Sam, 13 Dec 2026, the questions: "Not sure where to start?", "Have a clear project but no time?"; then
+  // "Keep these questions but be clear underneath who it's for too".
+  const want = [['Not sure where to start?', 'For business owners', '/book/roadmap'], ['Have a clear project but no time?', 'For teams and organisations', '/projects'], ['Curious where AI is heading?', 'For everyone', '/writing']];
   doors.forEach((d, i) => {
-    assert.ok(d.includes(`<p class="who eyebrow">${want[i][0]}</p>`), `door ${i + 1} says who it is for`);
-    assert.ok(d.includes(`<h2>${want[i][1]}</h2>`), `door ${i + 1} is named for where it goes, as the bar names it`);
+    assert.ok(d.includes(`<h2>${want[i][0]}</h2>`), `door ${i + 1} is headed by the reader's question`);
+    const who = d.indexOf(`<p class="who eyebrow">${want[i][1]}</p>`);
+    assert.ok(who > d.indexOf('</h2>'), `door ${i + 1} says who it is for, straight under the question`);
     const links = [...d.matchAll(/href="([^"]*)"/g)].map((m) => m[1]);
     assert.deepStrictEqual(links, [want[i][2]], `door ${i + 1} has one button`);
   });
   assert.ok(!/<form/.test(start), 'no sign-up box on the first screen: the letter is on the Writing page and in the order form');
   const side = start.match(/<a class="sidedoor" href="\/websites">([\s\S]*?)<\/a>/);
   assert.ok(side, 'the websites door links to /websites');
-  assert.match(side[1], /If your website could do with a revamp/);
+  assert.match(side[1], /Website could do with a revamp\?/);
+  assert.match(side[1], /For any business with a website/);
   assert.ok(!/£|&pound;|\$\d/.test(side[1]), 'no price on the websites door');
   assert.match(section('order'), /<form class="letterform"/, 'the order form still takes a letter sign-up');
 });
