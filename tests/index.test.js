@@ -51,7 +51,7 @@ test('the head names Restless Optimism and its own address', () => {
   assert.ok(!/crads-ai\.com/.test(head), 'nothing in the head points at the old address');
 });
 
-test('the opening says what we do with a business and what we write, and gives the roadmap its price', () => {
+test('the opening says what we do with a business and what we write, and keeps prices off the doors', () => {
   const start = section('start');
   // Sam, 6 Dec 2026, after Brian Lamy's read: the 4 Dec sentence with its two vague phrases made concrete,
   // and no founder CV on the first screen (it lives on About).
@@ -69,7 +69,11 @@ test('the opening says what we do with a business and what we write, and gives t
   // 13 Dec 2026: the doors' signs became the reader's own questions, with who each is for underneath (test below);
   // the bar keeps the three stream labels.
   assert.match(start, /<span class="for">If you are curious<\/span>/, 'the bar still says who the writing is for');
-  assert.match(text(start), /Two 30-minute calls and a written report\s·\sA\$250/);
+  // Sam, 13 Dec 2026: "don't include prices anywhere on these cards". The roadmap's price is in the order form.
+  assert.match(text(start), /Two 30-minute calls and a written report\./);
+  const cards = start.slice(start.indexOf('<div class="doorset">'));
+  assert.ok(!/A\$|£|&pound;|\$\d/.test(cards), 'no price on any door');
+  assert.match(text(section('order')), /A\$250/, 'the price is in plain sight further down');
   // 13 Dec 2026 (Sam: the doors "could all look a lot cleaner and more obvious"): each door is who it is for, where
   // it goes, one line and one button. The no-pressure line stays on the page, in the order form (pinned below).
   assert.match(text(section('order')), /After the report: stop there, set it up with us, or have us build it\./);
