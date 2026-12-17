@@ -77,7 +77,7 @@ D_GUESSES = ('<figure class="essay-figure figure-card" aria-label="Figure: three
              '<p class="fig-title">Three guesses at what was steering</p>'
              + guess("Muscle memory", "Expert golfers had poor memories of the putts they’d just made, which the researchers took as a sign that a practised skill runs without step-by-step attention (Beilock and Carr, 2001).", "full", "Most behind it")
              + guess("Another part of the brain", "In 27 people in flow, the areas linked to thinking about yourself and to threat went quieter while others got busier. They were doing mental arithmetic in a scanner (Ulrich et al., 2014).", "half", "A hint")
-             + guess("A shift to the calm side of the nervous system", "In one small lab study, flow went with moderate arousal, with the calming side of the nervous system still switched on (Peifer et al., 2014).", "", "Doesn’t hold")
+             + guess("A shift to the calm side of the nervous system", "In 22 men, flow went with more activity on the calming side, and also with moderate arousal on the fight-or-flight side. Both may be running at once (Peifer et al., 2014).", "half", "Half right")
              + '<figcaption>One study each, so none of this is settled. The verdicts are my reading of them.</figcaption></figure>')
 
 D_FEEDBACK = ('<figure class="essay-figure figure-card" aria-label="Figure: a gut feeling can be trusted where there is feedback to learn from, as with a wave, and not where there is none, as with the Earth moving">'
@@ -136,7 +136,7 @@ FIGURES = [
     ("When I first started surfing properly in Australia", photo("maroubra.jpg", "A wide sandy beach seen across green dune scrub, with a rocky point and a low green headland behind", "Maroubra Beach, Sydney, January 2024.", 1339, 710)),
     ("In Hawaii I found something that helped.", D_SENSES),
     ("My surfing improved drastically.", photo("one-wave.jpg", "Three frames of Sam riding a small wave at dusk, crouched low in the first two and standing in the third", "Me on one small wave, three frames a second apart. Hawaii, December 2025.", 1174, 480)),
-    ("The parasympathetic guess doesn't hold.", D_GUESSES),
+    ("The third guess is half right.", D_GUESSES),
     ("Take that feedback away", D_FEEDBACK),
     ("I sit in the middle", D_MIDDLE),
     ("I honestly don't know what intuition is", D_THERE),
