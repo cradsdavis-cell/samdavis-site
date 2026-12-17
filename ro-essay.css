@@ -187,6 +187,20 @@
 .essay-body .figure-card ul.legend { padding: 0; margin: 14px 0 0; }
 .essay-body .figure-card ul.legend li { margin: 0; }
 
+/* What Was Steering?: three guesses set against the research */
+.guess-row { display: grid; grid-template-columns: 1fr 150px; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); align-items: start; }
+.guess-row:first-of-type { border-top: 0; padding-top: 0; }
+.guess-row:last-of-type { padding-bottom: 0; }
+.g-name { font-weight: 700; font-size: var(--fs-small); color: var(--ink-deep); margin-bottom: 4px; }
+.g-why { font-size: var(--fs-small); line-height: 1.5; color: var(--ink-soft); }
+.g-verdict { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: var(--fs-small); color: var(--ink-deep); padding-top: 1px; }
+.g-mark { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink-deep); box-sizing: border-box; }
+.g-mark.full { background: var(--ink-deep); }
+.g-mark.half { background: linear-gradient(90deg, var(--ink-deep) 50%, transparent 50%); }
+@media (max-width: 720px) {
+  .guess-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
 /* mailing-list box (injected by lib/site.js on /writing and every essay) */
 
 /* ------------------------------------------------ 3. Restless Optimism layer */
