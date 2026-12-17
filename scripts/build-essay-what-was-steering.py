@@ -135,7 +135,7 @@ D_THERE = ('<figure class="essay-figure diagram" aria-label="Diagram: in the bar
 FIGURES = [
     ("When I first started surfing properly in Australia", photo("maroubra.jpg", "A wide sandy beach seen across green dune scrub, with a rocky point and a low green headland behind", "Maroubra Beach, Sydney, January 2024.", 1339, 710)),
     ("In Hawaii I found something that helped.", D_SENSES),
-    ("My surfing improved drastically.", photo("one-wave.jpg", "Three frames of a surfer riding a small wave at dusk, crouched low in the first two and standing in the third", "One small wave, a second apart. Hawaii, December 2025.", 1174, 480)),
+    ("My surfing improved drastically.", photo("one-wave.jpg", "Three frames of Sam riding a small wave at dusk, crouched low in the first two and standing in the third", "Me on one small wave, three frames a second apart. Hawaii, December 2025.", 1174, 480)),
     ("The parasympathetic guess doesn't hold.", D_GUESSES),
     ("Take that feedback away", D_FEEDBACK),
     ("I sit in the middle", D_MIDDLE),
