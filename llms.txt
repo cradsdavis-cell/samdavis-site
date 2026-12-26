@@ -22,7 +22,7 @@
 - [Crads-AI: a free, open-source AI assistant on a server you own](https://crads-ai.com): A free, open-source AI assistant that runs on a server you own. It learns your voice, your people and your week, then does the admin.
 - [Docs](https://crads-ai.com/docs): How Crads AI works: getting a mineral, working with it, connecting it, keeping it running, and the legal detail.
 - [Questions, answered straight](https://crads-ai.com/docs/faq): The questions people actually ask before and after getting a mineral, each answered in a few sentences with the deep page beside it.
-- [Self-hosted Claude: what runs where](https://crads-ai.com/docs/self-hosted-claude): You cannot run Claude itself on a machine you own. You can own everything around it. What runs on your mineral, what goes to Anthropic, and the honest alternative.
+- [Self-hosted Claude: what runs where](https://crads-ai.com/docs/self-hosted-claude): You can run Claude Code on your own server, but not the model behind it. Three ways to do it, and what still goes to Anthropic.
 - [What a mineral is](https://crads-ai.com/docs/what-a-mineral-is): The two words these docs use for the thing you get, and why it is a private box of your own rather than a seat in someone's software.
 - [What an AI EA actually is](https://crads-ai.com/docs/what-an-ai-ea-is): The category, explained without the hype: what changes about your week, who it is for, and what it is not.
 - [Download Crads-AI](https://crads-ai.com/download): The Crads-AI desktop app for Windows and macOS: a setup wizard, a panel and a terminal for your assistant.
@@ -55,7 +55,7 @@
 - [Your first hour](https://crads-ai.com/docs/first-hour): From opening the app to an assistant that is awake, one small step at a time, with what you should see at each one.
 - [Fix a connection that has stopped working](https://crads-ai.com/docs/fix-a-broken-connection): What an expired token looks like, why it happens, and the one place that tells you the truth.
 - [Get a DigitalOcean API token](https://crads-ai.com/docs/get-a-digitalocean-api-token): The five-minute walk from no account to the token the setup wizard asks for when you pick DigitalOcean, and what that token actually is.
-- [Get a Hetzner API token](https://crads-ai.com/docs/get-a-hetzner-api-token): The five-minute walk from no account to the token the setup wizard asks for, and what that token actually is.
+- [Get a Hetzner API token](https://crads-ai.com/docs/get-a-hetzner-api-token): Create one in the Hetzner console, on your project's security page. The exact clicks, and which permission to pick. Copy it straight away: Hetzner shows it once.
 - [The words](https://crads-ai.com/docs/glossary): A plain glossary of the terms these docs use, with the page where each one first matters.
 - [Let someone work on your mineral](https://crads-ai.com/docs/grant-support-access): Helper access: approving a request, what it opens, when it closes, what is recorded, and how to end it early.
 - [Grow the brain](https://crads-ai.com/docs/grow-the-brain): The everyday habits that turn a seeded brain into one that knows your business: correct it, tell it things, capture, and bring documents in.
