@@ -6,7 +6,7 @@
 > already have (AWS, Google Cloud, Azure, or a machine you own), uses your own Claude
 > subscription, keeps its memory as plain Markdown backed up to a private GitHub
 > repository on your account, and connects to the tools you already use. It is
-> made by Dr Sam Davis in Sydney, Australia.
+> made by Dr Sam Davis in Ffestiniog, Wales.
 
 - The software is free. You pay for your own Claude subscription and your own
   hosting provider; nothing is paid to Crads-AI to use it.

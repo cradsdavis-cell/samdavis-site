@@ -98,6 +98,14 @@ LAYER = """
 .letter h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:12px 0 10px}
 .letter p.body{font-size:16.5px;line-height:1.55;color:var(--soft);margin:0 0 18px}
 .after .back{margin:28px 0 0}
+.next{margin:0 0 clamp(44px,7vh,64px)}
+.next h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 14px}
+.next ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.next li{border-bottom:1px solid var(--line)}
+.next a{display:block;padding:16px 0;text-decoration:none;color:var(--ink)}
+.next b{display:block;font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+.next span{display:block;font-size:16.5px;line-height:1.5;color:var(--soft);margin-top:4px}
+.next a:hover b{color:var(--amb-ink)}
 .folio ol{max-height:70vh;overflow:auto}
 
 /* guides */
@@ -217,8 +225,8 @@ FORM = """<form class="letterform" novalidate><label class="sr-only" for="email-
         <p class="fstatus" role="status" aria-live="polite"></p></form>"""
 
 
-def after(back_href, back_text, letter=True):
-    inner = (LETTER.format(form=FORM.format(fid='e')) + '\n    ') if letter else ''
+def after(back_href, back_text, letter=True, more=''):
+    inner = more + (LETTER.format(form=FORM.format(fid='e')) + '\n    ') if letter else ''
     attrs = ' id="letter" data-folio="The Thursday letter" aria-labelledby="l-h"' if letter else ''
     # without the letter the block is only the way back: a small named menu, so it still sits in a landmark
     tag = 'section' if letter else 'nav'
@@ -408,8 +416,37 @@ def essay_like(path, up, cur, end, last_folio=None):
 WRITING = ' aria-current="page"'
 
 # ------------------------------------------------------------------ essays
+# Where a reader goes next: three essays on a neighbouring question, picked by hand (27 Dec 2026). Titles and
+# lines are the Writing page's own. A new essay without a row here gets the next three in the list.
+NEXT = {
+    'what-was-steering': ('when-should-you-turn-back', 'crazy-idea-or-crazy-person', 'which-love'),
+    'snowball-or-napoleon': ('is-ten-percent-a-lot', 'the-other-half-of-the-room', 'what-comes-after-agents'),
+    'crazy-idea-or-crazy-person': ('what-was-steering', 'nice-or-kind', 'the-other-half-of-the-room'),
+    'nice-or-kind': ('which-love', 'crazy-idea-or-crazy-person', 'the-other-half-of-the-room'),
+    'when-should-you-turn-back': ('what-was-steering', 'nice-or-kind', 'is-ten-percent-a-lot'),
+    'what-comes-after-agents': ('snowball-or-napoleon', 'is-ten-percent-a-lot', 'crazy-idea-or-crazy-person'),
+    'the-other-half-of-the-room': ('which-love', 'snowball-or-napoleon', 'nice-or-kind'),
+    'is-ten-percent-a-lot': ('when-should-you-turn-back', 'what-comes-after-agents', 'nice-or-kind'),
+    'which-love': ('nice-or-kind', 'what-was-steering', 'what-comes-after-agents'),
+}
+
+
+def listed(slug):
+    """An essay's title and line, as the Writing page prints them."""
+    m = re.search(rf'<a href="/writing/{slug}">.*?<h[23][^>]*>(.*?)</h[23]>\s*<p[^>]*>(.*?)</p>', index, re.S)
+    assert m, f'{slug}: no title and line on the Writing page'
+    return m.group(1), m.group(2)
+
+
+def read_next(slug):
+    i = SLUGS.index(slug)
+    picks = NEXT.get(slug) or [s for s in SLUGS[i + 1:] + SLUGS[:i]][:3]
+    rows = ''.join('\n        <li><a href="/writing/{0}"><b>{1}</b><span>{2}</span></a></li>'.format(s, *listed(s)) for s in picks)
+    return f'<nav class="next" aria-labelledby="next-h">\n      <h2 id="next-h">Read next</h2>\n      <ul>{rows}\n      </ul>\n    </nav>\n    '
+
+
 for slug in SLUGS:
-    t, n, f = essay_like(f'writing/{slug}/index.html', '../../', WRITING, after('/writing', 'Every essay'), 'The Thursday letter')
+    t, n, f = essay_like(f'writing/{slug}/index.html', '../../', WRITING, after('/writing', 'Every essay', more=read_next(slug)), 'The Thursday letter')
 
 # ------------------------------------------------------------------ guides
 gidx = show('guides/index.html')
@@ -463,6 +500,16 @@ folio = '\n'.join(['    <li><a href="#top">Restless Optimism</a></li>', '    <li
 write('newsletter/index.html', SHELL.format(title='The Thursday letter', meta=head_meta(home, card=True), main='<main>\n' + main + '\n</main>', short='Restless Optimism',
                                             folio=folio, up='../', cur='', after='', extra_head=EMAIL_STYLE + '\n'))
 
+by_no = {int(i[0]): i for i in issues}
+
+
+def read_issue(n):
+    """The issue before and the issue after, by number."""
+    near = [by_no[k] for k in (n + 1, n - 1) if k in by_no]
+    rows = ''.join(f'\n        <li><a href="/newsletter/{i[0]}"><b>{i[2]}</b><span>{i[1]} &middot; {i[3]}</span></a></li>' for i in near)
+    return f'<nav class="next" aria-labelledby="next-h">\n      <h2 id="next-h">Read next</h2>\n      <ul>{rows}\n      </ul>\n    </nav>\n    '
+
+
 for n, no, subj, date in issues:
     src = show(f'newsletter/{n}/index.html')
     body = own_links(re.search(r'<main class="newsletter-web"[^>]*>(.*)</main>', src, re.S).group(1))
@@ -492,4 +539,4 @@ for n, no, subj, date in issues:
             {'@type': 'ListItem', 'position': 2, 'name': 'The Thursday letter', 'item': 'https://crads-ai.com/newsletter'},
             {'@type': 'ListItem', 'position': 3, 'name': f'{text(no)}: {text(subj)}', 'item': url}]}]}
     write(f'newsletter/{n}/index.html', SHELL.format(title=f'{no}: {subj}', meta=head_meta(src, card=True, ld_extra=article), main='<main>\n' + main + '\n</main>', short=no,
-                                                   folio=folio, up='../../', cur='', after=after('/newsletter', 'Every issue'), extra_head=EMAIL_STYLE + '\n'))
+                                                   folio=folio, up='../../', cur='', after=after('/newsletter', 'Every issue', more=read_issue(int(n))), extra_head=EMAIL_STYLE + '\n'))

@@ -264,6 +264,12 @@
       "permanent": true
     },
     {
+      "source": "/llms.txt",
+      "has": [{ "type": "host", "value": "restlessoptimism.com" }],
+      "destination": "https://restlessoptimism.com/llms-restless-optimism.txt",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
       "destination": "https://crads-ai.com/sitemap-crads-ai.xml",

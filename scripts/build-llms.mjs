@@ -31,7 +31,7 @@ const SUMMARY = `# Crads-AI
 > already have (AWS, Google Cloud, Azure, or a machine you own), uses your own Claude
 > subscription, keeps its memory as plain Markdown backed up to a private GitHub
 > repository on your account, and connects to the tools you already use. It is
-> made by Dr Sam Davis in Sydney, Australia.
+> made by Dr Sam Davis in Ffestiniog, Wales.
 
 - The software is free. You pay for your own Claude subscription and your own
   hosting provider; nothing is paid to Crads-AI to use it.
@@ -41,6 +41,29 @@ const SUMMARY = `# Crads-AI
   ongoing support (see Setup and support below).
 - Source code: https://github.com/cradsdavis-cell/crads-ai
 - Desktop app (Windows and macOS): ${HOST}/download
+`;
+
+// The business's own copy (27 Dec 2026): restlessoptimism.com/llms.txt used to introduce the
+// brand site as Crads-AI. vercel.json sends that host's /llms.txt here. Prices are the pages' own.
+export const RO_FILE = 'llms-restless-optimism.txt';
+const RO_SUMMARY = `# Restless Optimism
+
+> Restless Optimism is the business of Dr Sam Davis, based in Ffestiniog, Wales.
+> We work out where AI can help in a business, and build it with the people who
+> run it. We take on work in the UK and Australia, across both time zones.
+
+- AI roadmap: a 30-minute call on the pain points in your business, a written
+  report on where AI could help, then a second 30-minute call to go through it.
+  A$250. ${RO}/book/roadmap
+- Projects: bring us the messy problem with a deadline. A fixed quote before any
+  work starts. ${RO}/projects
+- Websites: an updated version of your website, on the platform you already use,
+  seen before you pay. £300, once. In Welsh: ${RO}/gwefannau
+- Writing: essays on where AI is heading, and a free letter every Thursday.
+  ${RO}/writing
+- We also make Crads-AI, a free, open-source AI assistant that runs on a server
+  you own. It has its own site: ${CRADS}/llms.txt
+- Contact: sam@restlessoptimism.com
 `;
 
 // [section, site, which of that site's URLs]
@@ -71,10 +94,11 @@ function meta(url, site) {
   return [decode(title).replace(/&middot;/g, '·').replace(/ · (Crads-AI|Sam Davis|Restless Optimism, by Dr Sam Davis).*$/, ''), decode(desc)];
 }
 
-export function render() {
-  const urls = { crads: expectedUrls('crads'), ro: expectedUrls('ro') };
+// only: 'ro' writes the business's copy, its own pages alone.
+export function render(only) {
+  const urls = { crads: only === 'ro' ? [] : expectedUrls('crads'), ro: expectedUrls('ro') };
   const placed = new Set();
-  const out = [SUMMARY];
+  const out = [only === 'ro' ? RO_SUMMARY : SUMMARY];
   for (const [name, site, match] of SECTIONS) {
     const mine = urls[site].filter((u) => !placed.has(site + u) && match(u));
     if (!mine.length) continue;
@@ -93,5 +117,6 @@ export function render() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   fs.writeFileSync(path.join(ROOT, 'llms.txt'), render());
+  fs.writeFileSync(path.join(ROOT, RO_FILE), render('ro'));
   console.log(`llms.txt: ${expectedUrls('crads').length + expectedUrls('ro').length} pages`);
 }

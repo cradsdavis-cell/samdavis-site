@@ -105,6 +105,7 @@ test('a redirect between the two domains keeps the path, and every prefix rule h
     assert.ok(['crads-ai.com', 'restlessoptimism.com'].includes(host), `unexpected host ${host}`);
     const other = host === 'crads-ai.com' ? RO : CRADS;
     if (r.source === '/sitemap.xml') continue; // crads-ai.com's own sitemap, same host
+    if (r.source === '/llms.txt') continue; // restlessoptimism.com's own llms.txt, same host (tests/llms.test.js)
     // The two home pages' file names: on either domain they go to the right
     // home page (tests/hosts.test.js); on a preview they open as files.
     if (r.source === '/home' || r.source === '/crads-ai') continue;
