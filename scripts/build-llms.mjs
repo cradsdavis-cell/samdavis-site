@@ -49,7 +49,7 @@ const SECTIONS = [
   ['Docs', 'crads', (u) => u.startsWith('/docs/')],
   ['Setup and support', 'ro', (u) => u === '/offer' || u.startsWith('/book') || u === '/certificates'],
   ['Guides', 'ro', (u) => u === '/guides' || u.startsWith('/guides/')],
-  ['About', 'ro', (u) => ['/', '/about', '/projects', '/websites'].includes(u)],
+  ['About', 'ro', (u) => ['/', '/about', '/projects', '/websites', '/gwefannau'].includes(u)],
   ['Writing', 'ro', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],
 ];
 

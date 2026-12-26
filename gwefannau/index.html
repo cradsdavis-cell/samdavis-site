@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="cy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gwefannau Cymraeg a dwyieithog · Restless Optimism</title>
+<link rel="canonical" href="https://restlessoptimism.com/gwefannau">
+<link rel="alternate" hreflang="en" href="https://restlessoptimism.com/websites">
+<link rel="alternate" hreflang="cy" href="https://restlessoptimism.com/gwefannau">
+<link rel="alternate" hreflang="x-default" href="https://restlessoptimism.com/websites">
+<meta name="description" content="Fersiwn newydd o'ch gwefan, yn Gymraeg neu'n ddwyieithog, ar y platfform sydd gennych yn barod. Mi gewch weld y dudalen gartref cyn talu dim. £300, i'w dalu unwaith.">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/scrollcraft.css">
+<link rel="stylesheet" href="/ro.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ------------------------------------------------------------- the head */
+.phead h1{max-width:17em}
+.phead .note{font:14px/1.5 var(--sans);color:var(--soft);margin:12px 0 0}
+
+/* --------------------------------------------- a site we rebuilt, live now */
+.ex{padding-bottom:clamp(80px,12vh,128px)}
+.exgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-top:clamp(32px,5vh,48px)}
+.shots{margin:0}
+/* the phone sits on the laptop's lower left, over the contact sheet, so Wildly Calm's own headline stays in view */
+.pair{position:relative;display:block;padding:0 0 15% 9%;text-decoration:none}
+.pair img{display:block;height:auto}
+.pair .lap{width:100%;border:1px solid var(--line);box-shadow:0 18px 40px -22px rgba(23,61,42,.45)}
+.pair .ph{position:absolute;left:0;bottom:0;width:24%;border:5px solid var(--ink);border-radius:18px;box-shadow:0 18px 36px -16px rgba(23,61,42,.55)}
+.pair:focus-visible{outline-offset:6px}
+.shots figcaption{font:13px/1.5 var(--sans);color:var(--soft);margin:14px 0 0}
+.exgrid .body{border-top:1px solid var(--line);padding-top:22px}
+.exgrid .body p{font-size:18.5px;line-height:1.62;margin:0 0 18px;max-width:34em}
+.exgrid .body .go{margin-top:6px}
+
+/* ----------------------------------------------------------- how it works */
+.runs{padding-bottom:clamp(80px,12vh,128px)}
+
+/* ------------------------------------------------- one price, paid once */
+.price{padding:clamp(80px,12vh,128px) 0;background:var(--paper)}
+.pgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,80px);align-items:start}
+.pgrid h2{font-size:clamp(30px,2.9vw,42px);line-height:1.06;margin:0 0 22px}
+.amount{font-family:var(--serif);font-variation-settings:'opsz' 144,'SOFT' 30;font-weight:600;font-size:clamp(72px,8vw,120px);line-height:.9;letter-spacing:-.03em;margin:0;color:var(--ink)}
+.terms{margin:0;border-top:2px solid var(--ink)}
+.terms div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:8px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.terms dt{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.terms dd{margin:0;font-size:17px;line-height:1.55;color:var(--soft)}
+.not{margin:28px 0 0;font-size:17px;line-height:1.6;color:var(--soft);max-width:40em}
+.not b{color:var(--ink);font-weight:600}
+
+.me{display:flex;gap:20px;align-items:flex-start}
+.me img{display:inline-block;width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none}
+.again{margin-top:8px}
+
+@media (max-width:900px){
+  .exgrid{grid-template-columns:1fr;gap:32px}
+  .pair{padding:0 0 24% 12%}
+  .pair .ph{width:30%;border-width:4px;border-radius:14px}
+  .pgrid{grid-template-columns:1fr;gap:28px}
+  .terms div{grid-template-columns:1fr;gap:6px}
+}
+@media (max-width:520px){ .me{flex-direction:column;gap:16px} }
+
+/* the page's own small additions: the language switch and the council's four things */
+.mast nav a.lang{font:600 15px/1.2 var(--sans);padding:5px 0 5px 20px;border-left:1.5px solid var(--line)}
+.me .note{font:14px/1.5 var(--sans);color:var(--soft);margin:16px 0 0}
+.four{margin:0 0 18px;padding:0;list-style:none;max-width:36em}
+.four li{font-size:18.5px;line-height:1.5;padding:9px 0;border-bottom:1px solid var(--line)}
+.four li:first-child{border-top:1px solid var(--line)}
+@media (max-width:1140px){.mast{flex-wrap:nowrap}.mast nav{width:auto}.mast nav a.lang{padding-left:14px}}
+@media (max-width:900px){.mast{padding:13px 0}.mast nav{display:flex;border-top:0}}
+@media (max-width:520px){.mast .word span{display:none}}
+.runs{padding-bottom:0}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimism">
+<meta property="og:url" content="https://restlessoptimism.com/gwefannau">
+<meta property="og:locale" content="cy_GB">
+<meta property="og:title" content="Gwefannau Cymraeg a dwyieithog">
+<meta property="og:description" content="Fersiwn newydd o'ch gwefan, yn Gymraeg neu'n ddwyieithog, ar y platfform sydd gennych yn barod. Mi gewch weld y dudalen gartref cyn talu dim. £300, i'w dalu unwaith.">
+<meta property="og:image" content="https://restlessoptimism.com/assets/og-restless-optimism.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimism, gan Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/lib/analytics.js"></script>
+<script defer src="/ro-renamed.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Restless Optimism",
+      "item": "https://restlessoptimism.com"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Gwefannau",
+      "item": "https://restlessoptimism.com/gwefannau"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://restlessoptimism.com/gwefannau#service",
+  "name": "Gwefannau Cymraeg a dwyieithog",
+  "url": "https://restlessoptimism.com/gwefannau",
+  "description": "Fersiwn newydd o'ch gwefan, yn Gymraeg neu'n ddwyieithog, ar y platfform sydd gennych yn barod. Mi gewch weld y dudalen gartref cyn talu dim. £300, i'w dalu unwaith.",
+  "provider": {
+    "@id": "https://restlessoptimism.com/#sam-davis"
+  },
+  "areaServed": {
+    "@type": "Country",
+    "name": "GB"
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://restlessoptimism.com/gwefannau",
+    "availableLanguage": [
+      "cy",
+      "en"
+    ]
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "300",
+    "priceCurrency": "GBP",
+    "url": "https://restlessoptimism.com/gwefannau"
+  }
+}
+</script>
+<body>
+<span data-sc-progress></span>
+<main>
+
+<section class="wrap" id="top" data-sc-act="flow" data-folio="Gwefannau" aria-labelledby="ws-h">
+  <header class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimism<span>gan Dr Sam Davis</span></a>
+    <nav aria-label="Iaith"><a class="lang" href="/websites" lang="en" hreflang="en">English</a></nav>
+  </header>
+  <div class="phead">
+    <p class="eyebrow">Gwefannau</p>
+    <h1 class="h-serif" id="ws-h">Fersiwn newydd o’ch gwefan, yn Gymraeg neu’n ddwyieithog.</h1>
+    <p class="lede">Mi wnawn ni fersiwn newydd o’ch gwefan efo’ch lluniau a’ch lliwiau chi, ac mi gewch weld y dudalen gartref cyn talu dim. Wedyn mi adeiladwn ni’r wefan yn eich cyfrif chi, ar y platfform sydd gennych yn barod, fel y gallwch ei golygu eich hun. &pound;300 ydi’r pris, i’w dalu unwaith. Os Saesneg yn unig ydi’r wefan rŵan, mi rown ni bris i chi yn gyntaf am ychwanegu’r Gymraeg.</p>
+    <a class="btn" href="mailto:sam@restlessoptimism.com?subject=Fy%20ngwefan">Anfonwch gyfeiriad eich gwefan <span aria-hidden="true">&rarr;</span></a>
+    <p class="note">Ysgrifennwch yn Gymraeg neu yn Saesneg.</p>
+  </div>
+</section>
+
+<section class="ex wrap" id="esiampl" data-sc-act="flow" data-folio="Gwefan i chi ei gweld" aria-labelledby="ex-h">
+  <div class="shead"><h2 class="h-serif" id="ex-h">Gwefan wnaethon ni ei hail-greu, yn fyw rŵan</h2></div>
+  <div class="exgrid">
+    <figure class="shots">
+      <a class="pair" href="https://wildlycalm.org" hreflang="en">
+        <img class="lap" src="/assets/websites/wildly-calm-laptop.jpg" alt="Tudalen gartref Wildly Calm ar liniadur: lluniau o’r penwythnosau wrth ymyl y logo." width="1440" height="900" loading="lazy">
+        <img class="ph" src="/assets/websites/wildly-calm-phone.jpg" alt="Wildly Calm ar ffôn: pedwar cam y penwythnos fel pedwar llun ar stribed o ffilm." width="390" height="844" loading="lazy">
+      </a>
+      <figcaption>wildlycalm.org ar liniadur a ffôn, 11 Rhagfyr 2026.</figcaption>
+    </figure>
+    <div class="body">
+      <p>Mae Wildly Calm yn cynnal penwythnosau encil i ddynion yn Awstralia: taith gerdded hir neu afon oer yn gyntaf, wedyn sgwrs o gwmpas y tân. Mi wnaethon ni ail-greu’r dudalen gartref o’u lluniau nhw, 537 ohonyn nhw o bum penwythnos, a chadw’r logo a’r lliwiau oedd yno’n barod. Mi aeth yn fyw ar 8 Rhagfyr.</p>
+      <p>Gwefan Saesneg ydi hi, a dydi Wildly Calm ddim yn gwsmer sy’n talu. Mae ein sylfaenydd yn un o’r rhai a sefydlodd Wildly Calm hefyd. Gwaith eu dylunydd brand ydi’r logo a’r lliwiau; ein gwaith ni ydi’r adeiladu.</p>
+      <a class="go" href="https://wildlycalm.org" hreflang="en">Gweld wildlycalm.org yn fyw <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="runs wrap" id="sut" data-sc-act="flow" data-folio="Sut mae’n gweithio" aria-labelledby="how-h">
+  <div class="shead"><h2 class="h-serif" id="how-h">Mi welwch y dudalen newydd cyn penderfynu.</h2></div>
+  <ol class="steps">
+    <li><strong>Mi gewch ei gweld yn gyntaf.</strong><span>Mi wnawn ni fersiwn newydd o’ch tudalen gartref ac anfon y ddolen atoch. Dydi hynny’n costio dim.</span></li>
+    <li><strong>Chi sy’n dweud ie neu na.</strong><span>I ddweud ie, atebwch yr e-bost neu ysgrifennwch at <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a>. Os na, mi dynnwn ni’r enghraifft i lawr.</span></li>
+    <li><strong>Mi adeiladwn ni hi ar eich platfform chi.</strong><span>Yn eich cyfrif eich hun. Mae Wix a WordPress yn iawn; os ydych chi’n defnyddio rhywbeth arall, mi edrychwn ni a fydd y dyluniad yn gweithio arno cyn i chi benderfynu. Mae’ch gwefan bresennol yn aros yn fyw, efo’r archebion a’r siop, nes bod yr un newydd yn barod a chithau wedi cytuno.</span></li>
+    <li><strong>Chi sy’n ei rhedeg wedyn.</strong><span>Mi fedrwch newid y geiriau, y prisiau a’r lluniau eich hun, ac mi ddangoswn ni i chi sut mae gwneud.</span></li>
+  </ol>
+</section>
+
+<section class="wrap" id="cymraeg" data-sc-act="flow" data-folio="Y Gymraeg" aria-labelledby="cy-h">
+  <div class="duo">
+    <h2 class="h-serif" id="cy-h">Y Gymraeg yn gyntaf, a’r Saesneg ar gael efo un clic</h2>
+    <div class="body">
+      <p>Neu’r ddwy iaith ochr yn ochr, neu Gymraeg yn unig. Os oes gennych eiriau Cymraeg ar eich gwefan yn barod, mi gadwn ni nhw.</p>
+      <p>Os oes angen Cymraeg newydd, mae Claude, yr AI rydan ni’n ei ddefnyddio, yn helpu efo’r drafft. Mae Sam yn siarad Cymraeg, ac yn darllen pob gair cyn i’r wefan fynd yn fyw. Mi wnawn ni’n siŵr hefyd fod pob to bach yn ei le, fel nad ydi “Tŷ” yn troi’n “T?” ar y sgrin.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="cynghorau" data-sc-act="flow" data-folio="Cynghorau cymuned" aria-labelledby="cc-h">
+  <div class="duo">
+    <h2 class="h-serif" id="cc-h">Cynghorau cymuned a thref: yr hanfodion mewn un lle</h2>
+    <div class="body">
+      <p>Mae <a href="https://www.legislation.gov.uk/anaw/2013/4/section/55/welsh">adran 55 o Ddeddf Llywodraeth Leol (Democratiaeth) (Cymru) 2013</a> yn dweud bod rhaid i gyngor cymuned sicrhau bod pedwar peth ar gael yn electronig. Yn fras:</p>
+      <ul class="four">
+        <li>sut i gysylltu â’r cyngor a’i glerc</li>
+        <li>gwybodaeth am bob un o’i aelodau</li>
+        <li>cofnodion ei gyfarfodydd</li>
+        <li>unrhyw ddatganiad archwiliedig o’i gyfrifon</li>
+      </ul>
+      <p>Mi allwn ni drefnu’r wefan o gwmpas y pedwar, yn ddwyieithog os ydych am hynny, fel bod y clerc yn gallu ychwanegu cofnodion newydd heb orfod gofyn i ni. Os nad oes gan y Cyngor wefan eto, mi ddechreuwn ni o’r dechrau. Mi gewch bris ysgrifenedig i’w roi gerbron y Cyngor, efo costau’r platfform a’r enw parth arno hefyd.</p>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="pris" data-sc-act="flow" data-folio="Un pris" aria-labelledby="price-h" style="margin-top:clamp(80px,12vh,128px)">
+  <div class="wrap pgrid">
+    <div>
+      <h2 class="h-serif" id="price-h">Un pris, i’w dalu unwaith</h2>
+      <p class="amount">&pound;300</p>
+    </div>
+    <div>
+      <dl class="terms">
+        <div><dt>Y dyluniad newydd, wedi’i adeiladu ar eich platfform</dt><dd>Eich tudalen gartref, a hyd at bedair tudalen arall yn yr un arddull. Os ydi’r wefan yn fwy, mi gewch bris pendant yn gyntaf.</dd></div>
+        <div><dt>Cymraeg, neu’r ddwy iaith</dt><dd>Wedi’i gynnwys os ydi’ch gwefan yn Gymraeg neu’n ddwyieithog yn barod. Mae ychwanegu’r Gymraeg yn costio mwy, ac mi ddywedwn ni faint cyn dechrau.</dd></div>
+        <div><dt>Hawdd ei golygu</dt><dd>Wedi’i gosod fel y gallwch ei newid eich hun, ac mi awn ni drwyddi efo chi</dd></div>
+        <div><dt>Chi biau hi</dt><dd>Mae’r enw parth a’r wefan yn aros yn eich enw chi</dd></div>
+        <div><dt>Dim tâl misol i ni</dt><dd>Talu unwaith, pan fydd y wefan newydd yn fyw. Ein nod ydi ei chael yn fyw o fewn pythefnos i chi ddweud ie.</dd></div>
+      </dl>
+      <p class="not"><b>Beth sydd ddim yn y pris.</b> Ffioedd eich platfform ei hun. Mae ambell blatfform yn codi tâl cyn caniatáu dyluniad pwrpasol; os ydi’ch un chi felly, mi ddywedwn ni faint ydi’r gost cyn i chi ddweud ie. Newidiadau ar ôl i’r wefan fynd yn fyw: mi fedrwch wneud y rhan fwyaf eich hun, ac mi gewch bris yn gyntaf am unrhyw beth mwy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="ebost" data-sc-act="flow" data-folio="Os cawsoch e-bost" aria-labelledby="demo-h">
+  <div class="duo">
+    <h2 class="h-serif" id="demo-h">Os cawsoch e-bost gennym, neu os daethon ni draw efo enghraifft</h2>
+    <div class="body">
+      <p>Dim ond cynnig cyntaf ydi hi, heb ei rhestru’n gyhoeddus ac wedi’i labelu’n glir fel enghraifft, a does dim byd wedi newid ar eich gwefan fyw. Os ydi’n well gennych i ni ei thynnu i lawr, atebwch “dim diolch” ac mi wnawn ni, a fyddwn ni ddim yn cysylltu â chi wedyn. <a href="https://crads-ai.com/docs/privacy-policy#first-contact" hreflang="en">Sut rydan ni’n trin eich manylion (tudalen Saesneg)</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="pwy" data-sc-act="flow" data-folio="Pwy sy’n gwneud y gwaith" aria-labelledby="who-h">
+  <div class="duo">
+    <h2 class="h-serif" id="who-h">Pwy sy’n gwneud y gwaith</h2>
+    <div class="body">
+      <div class="me">
+        <img src="/assets/about/sam-stage-face.jpg" alt="Sam Davis" width="88" height="88" loading="lazy">
+        <div>
+          <p>Cafodd ein sylfaenydd, Dr Sam Davis, ei fagu ym Mlaenau Ffestiniog. Mae’n siarad Cymraeg, a fo’i hun sy’n adeiladu pob gwefan, gan ddefnyddio Claude. <a href="/about" hreflang="en">Mwy am Sam (tudalen Saesneg)</a>.</p>
+          <a class="go again" href="mailto:sam@restlessoptimism.com?subject=Fy%20ngwefan">Anfonwch gyfeiriad eich gwefan <span aria-hidden="true">&rarr;</span></a>
+          <p class="note">Mae gweddill y wefan yn Saesneg.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div lang="en"><footer class="foot">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Email <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a></p>
+      <p>We also make Crads-AI, a free, open-source AI assistant that runs on a server you own. It has its own site: <a href="https://crads-ai.com">crads-ai.com</a></p>
+      <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer></div>
+</section>
+</main>
+
+<nav class="folio" aria-label="Cynnwys">
+  <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Gwefannau</span></button>
+  <ol id="contents" hidden>
+    <li><a href="#top">Gwefannau</a></li>
+    <li><a href="#esiampl">Gwefan i chi ei gweld</a></li>
+    <li><a href="#sut">Sut mae’n gweithio</a></li>
+    <li><a href="#cymraeg">Y Gymraeg</a></li>
+    <li><a href="#cynghorau">Cynghorau cymuned</a></li>
+    <li><a href="#pris">Un pris</a></li>
+    <li><a href="#ebost">Os cawsoch e-bost</a></li>
+    <li><a href="#pwy">Pwy sy’n gwneud y gwaith</a></li>
+  </ol>
+</nav>
+
+<script src="/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script src="/ro.js"></script>
+</body>
+</html>
