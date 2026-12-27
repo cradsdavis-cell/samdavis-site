@@ -217,6 +217,12 @@
       "permanent": true
     },
     {
+      "source": "/charities",
+      "has": [{ "type": "host", "value": "crads-ai.com" }],
+      "destination": "https://restlessoptimism.com/charities?from=crads-ai",
+      "permanent": true
+    },
+    {
       "source": "/gwefannau",
       "has": [{ "type": "host", "value": "crads-ai.com" }],
       "destination": "https://restlessoptimism.com/gwefannau?from=crads-ai",

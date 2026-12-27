@@ -57,6 +57,8 @@ const RO_SUMMARY = `# Restless Optimism
   A$250. ${RO}/book/roadmap
 - Projects: bring us the messy problem with a deadline. A fixed quote before any
   work starts. ${RO}/projects
+- Charities and not-for-profits: projects on a fixed quote you can take to a
+  funder. ${RO}/charities
 - Websites: an updated version of your website, on the platform you already use,
   seen before you pay. £300, once. In Welsh: ${RO}/gwefannau
 - Writing: essays on where AI is heading, and a free letter every Thursday.
@@ -72,7 +74,7 @@ const SECTIONS = [
   ['Docs', 'crads', (u) => u.startsWith('/docs/')],
   ['Setup and support', 'ro', (u) => u === '/offer' || u.startsWith('/book') || u === '/certificates'],
   ['Guides', 'ro', (u) => u === '/guides' || u.startsWith('/guides/')],
-  ['About', 'ro', (u) => ['/', '/about', '/projects', '/websites', '/gwefannau'].includes(u)],
+  ['About', 'ro', (u) => ['/', '/about', '/projects', '/charities', '/websites', '/gwefannau'].includes(u)],
   ['Writing', 'ro', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],
 ];
 

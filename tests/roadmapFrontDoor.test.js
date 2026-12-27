@@ -188,7 +188,7 @@ test('Websites heads its sections with what the section says', () => {
 // Sam, 6 Dec 2026: "Make it clear that there are 3 streams and that whoever you are, you'll know
 // immediately which stream is for you." Design A, with his third label ("If you are curious").
 test('every Restless Optimism page carries the three-stream bar', () => {
-  const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'websites/index.html', 'writing/index.html',
+  const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'charities/index.html', 'websites/index.html', 'writing/index.html',
     'about/index.html', 'book/roadmap.html', 'referrals/index.html', '404.html', 'thanks.html',
     'writing/nice-or-kind/index.html', 'guides/index.html', 'newsletter/2/index.html', 'certificates/index.html'];
   const streams = [['/offer', 'If you run a business', 'The AI roadmap'], ['/projects', 'If you have a project', 'Projects'],
@@ -259,7 +259,7 @@ test('Projects points to the Websites offer from its body', () => {
 // Sam, 6 Dec 2026 ("Yes, email only"): the old crads-ai.com footer gave an email and a phone
 // number on every page; the rebrand dropped both without a ruling. The email comes back, the phone doesn't.
 test('every Restless Optimism footer gives the email address, and no phone number', () => {
-  const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'websites/index.html', 'writing/index.html',
+  const pages = ['home/index.html', 'offer/index.html', 'projects/index.html', 'charities/index.html', 'websites/index.html', 'writing/index.html',
     'about/index.html', 'book/roadmap.html', 'book/group-walkthrough.html',
     'referrals/index.html', '404.html', 'thanks.html', 'booking-failed.html', 'writing/nice-or-kind/index.html',
     'guides/index.html', 'guides/ai-social-media-posts/index.html', 'newsletter/2/index.html', 'certificates/index.html',
