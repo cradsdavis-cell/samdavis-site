@@ -42,6 +42,7 @@ const PAGES = [
   'book/walkthrough.html', 'book/guided-setup.html', 'lib/downloadPage.js', 'llms.txt',
   'guides/claude-remember-your-business/index.html', 'guides/ai-social-media-posts/index.html',
   'guides/ai-proposals-and-quotes/index.html',
+  'guides/ai-grant-applications/index.html',
 ];
 const LOCAL = /on this computer|on your own computer|or your own computer|local or hosted|hosted or local|same price either way|only awake when you are|free to run|if it lives on a server/i;
 
