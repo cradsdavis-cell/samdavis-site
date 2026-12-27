@@ -35,6 +35,7 @@
 - [Can I use AI for grant applications in Australia? · Restless Optimism](https://restlessoptimism.com/guides/ai-grant-applications): What the federal health department, the ARC, NHMRC and other funders say about AI in grant applications, when to say you used it, and a safe way to draft.
 - [Write proposals and quotes faster with AI · Restless Optimism](https://restlessoptimism.com/guides/ai-proposals-and-quotes): Every bespoke proposal starting from a blank page? How to get Claude to draft proposals and quotes from your own past work, and keep the bespoke feel.
 - [Social media posts with AI, in your own voice · Restless Optimism](https://restlessoptimism.com/guides/ai-social-media-posts): Posting by hand every week? How to use Claude to turn the work you've already done into posts for each platform, in your voice, with you editing every one.
+- [Claude for nonprofits in Australia: how to apply · Restless Optimism](https://restlessoptimism.com/guides/claude-for-nonprofits-australia): Who qualifies in Australia, what the nonprofit price covers, how to apply, and what to agree before your team types anything in. Checked December 2026.
 - [Why Claude forgets your business (and the fix) · Restless Optimism](https://restlessoptimism.com/guides/claude-remember-your-business): Every Claude or ChatGPT chat starting from zero? Why AI forgets your business, how to give it lasting context today, and how a team's AI use can add up.
 
 ## About
