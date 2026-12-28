@@ -160,3 +160,18 @@ test('Start here on the Writing page: four questions, each essay once, titles an
     if (min) assert.ok(page.includes(`${min} min read`), `${slug}: ${min} min`);
   }
 });
+
+// 29 Dec 2026: an essay found from elsewhere says who wrote it, on the page and in its structured data.
+test('every essay names its author under the text, links to About, and names its publisher', () => {
+  const essays = fs.readdirSync(path.join(__dirname, '..', 'writing')).map((s) => `writing/${s}/index.html`)
+    .filter((p) => fs.existsSync(path.join(__dirname, '..', p)));
+  assert.ok(essays.length >= 9);
+  for (const p of essays) {
+    const page = read(p);
+    assert.equal((page.match(/<aside class="author"/g) || []).length, 1, p);
+    assert.match(page, /<h2 id="a-h">About the author<\/h2>[\s\S]*?<a href="\/about">More about Sam<\/a>/, p);
+    const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(ld.publisher['@id'], 'https://restlessoptimism.com/#organization', p);
+    assert.equal(ld.author['@id'], 'https://restlessoptimism.com/#sam-davis', p);
+  }
+});

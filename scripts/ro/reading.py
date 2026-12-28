@@ -101,6 +101,12 @@ LAYER = """
 .letter h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:12px 0 10px}
 .letter p.body{font-size:16.5px;line-height:1.55;color:var(--soft);margin:0 0 18px}
 .after .back{margin:28px 0 0}
+.author{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start;margin:0 0 clamp(44px,7vh,64px)}
+.author img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block}
+.author h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 8px}
+.author p{margin:0;font-size:17px;line-height:1.55;color:var(--soft)}
+.author a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.author a:hover{color:var(--amb-ink)}
 .next{margin:0 0 clamp(44px,7vh,64px)}
 .next h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 14px}
 .next ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -304,6 +310,9 @@ def head_meta(src, card=False, ld_extra=None):
             n = ld.count('"about": {"@id": "https://crads-ai.com/#crads-ai"}')
             assert n <= 1, n
             ld = ld.replace('"about": {"@id": "https://crads-ai.com/#crads-ai"}', '"publisher": ' + json.dumps(ORG))
+    # an essay's entry says who publishes it, as a letter's does
+    if ld and '"publisher"' not in ld and ld.count('"datePublished"') == 1:
+        ld = ld.replace('"datePublished"', '"publisher":' + json.dumps(ORG) + ',"datePublished"')
     if ld_extra:
         assert not ld, 'this page has structured data of its own'
         ld = '<script type="application/ld+json">\n' + json.dumps(ld_extra, ensure_ascii=False) + '\n</script>'
@@ -473,8 +482,18 @@ def read_next(slug):
     return f'<nav class="next" aria-labelledby="next-h">\n      <h2 id="next-h">Read next</h2>\n      <ul>{rows}\n      </ul>\n    </nav>\n    '
 
 
+# Who wrote it, for a reader (or an answer engine) who has landed on one essay from elsewhere (Sam, 29 Dec 2026)
+AUTHOR = '''<aside class="author" aria-labelledby="a-h">
+      <img src="../../assets/about/sam-stage-face.jpg" alt="" width="72" height="72" loading="lazy">
+      <div>
+        <h2 id="a-h">About the author</h2>
+        <p>Dr Sam Davis is a Welsh scientist with a PhD in environmental data science from the University of Sydney. He writes about where AI is heading, and helps people put it to work. He&rsquo;s climbed since he was six. <a href="/about">More about Sam</a></p>
+      </div>
+    </aside>
+    '''
+
 for slug in SLUGS:
-    t, n, f = essay_like(f'writing/{slug}/index.html', '../../', WRITING, after('/writing', 'Every essay', more=read_next(slug)), 'The Thursday letter')
+    t, n, f = essay_like(f'writing/{slug}/index.html', '../../', WRITING, after('/writing', 'Every essay', more=AUTHOR + read_next(slug)), 'The Thursday letter')
 
 # ------------------------------------------------------------------ guides
 gidx = show('guides/index.html')

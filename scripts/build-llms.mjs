@@ -51,7 +51,12 @@ const RO_SUMMARY = `# Restless Optimism
 > Restless Optimism is the business of Dr Sam Davis, based in Ffestiniog, Wales.
 > We work out where AI can help in a business, and build it with the people who
 > run it. We take on work in the UK and Australia, across both time zones.
+> Sam also writes about where AI is heading: essays built from his own ideas and
+> stories, with Claude as a drafting partner, and a free letter every Thursday.
 
+- Writing: essays on whether AI could end us, whether it can be conscious,
+  whether we can trust it, and who it is for. ${RO}/writing
+- The Thursday letter: one essay and three bits of AI news. ${RO}/newsletter
 - AI roadmap: a 30-minute call on the pain points in your business, a written
   report on where AI could help, then a second 30-minute call to go through it.
   A$250. ${RO}/book/roadmap
@@ -61,8 +66,6 @@ const RO_SUMMARY = `# Restless Optimism
   funder. ${RO}/charities
 - Websites: an updated version of your website, on the platform you already use,
   seen before you pay. £300, once. In Welsh: ${RO}/gwefannau
-- Writing: essays on where AI is heading, and a free letter every Thursday.
-  ${RO}/writing
 - We also make Crads-AI, a free, open-source AI assistant that runs on a server
   you own. It has its own site: ${CRADS}/llms.txt
 - Contact: sam@restlessoptimism.com

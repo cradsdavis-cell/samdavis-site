@@ -244,6 +244,12 @@
 .letter h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:12px 0 10px}
 .letter p.body{font-size:16.5px;line-height:1.55;color:var(--soft);margin:0 0 18px}
 .after .back{margin:28px 0 0}
+.author{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start;margin:0 0 clamp(44px,7vh,64px)}
+.author img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block}
+.author h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 8px}
+.author p{margin:0;font-size:17px;line-height:1.55;color:var(--soft)}
+.author a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.author a:hover{color:var(--amb-ink)}
 .next{margin:0 0 clamp(44px,7vh,64px)}
 .next h2{font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink);margin:0 0 14px}
 .next ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}

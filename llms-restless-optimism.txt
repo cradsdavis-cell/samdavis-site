@@ -3,7 +3,12 @@
 > Restless Optimism is the business of Dr Sam Davis, based in Ffestiniog, Wales.
 > We work out where AI can help in a business, and build it with the people who
 > run it. We take on work in the UK and Australia, across both time zones.
+> Sam also writes about where AI is heading: essays built from his own ideas and
+> stories, with Claude as a drafting partner, and a free letter every Thursday.
 
+- Writing: essays on whether AI could end us, whether it can be conscious,
+  whether we can trust it, and who it is for. https://restlessoptimism.com/writing
+- The Thursday letter: one essay and three bits of AI news. https://restlessoptimism.com/newsletter
 - AI roadmap: a 30-minute call on the pain points in your business, a written
   report on where AI could help, then a second 30-minute call to go through it.
   A$250. https://restlessoptimism.com/book/roadmap
@@ -13,8 +18,6 @@
   funder. https://restlessoptimism.com/charities
 - Websites: an updated version of your website, on the platform you already use,
   seen before you pay. £300, once. In Welsh: https://restlessoptimism.com/gwefannau
-- Writing: essays on where AI is heading, and a free letter every Thursday.
-  https://restlessoptimism.com/writing
 - We also make Crads-AI, a free, open-source AI assistant that runs on a server
   you own. It has its own site: https://crads-ai.com/llms.txt
 - Contact: sam@restlessoptimism.com
@@ -41,7 +44,7 @@
 ## About
 
 - [Restless Optimism: putting AI to work, by Dr Sam Davis](https://restlessoptimism.com): We work out where AI can help in your business, and build it with you. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.
-- [About Dr Sam Davis](https://restlessoptimism.com/about): Dr Sam Davis trained as a scientist (Manchester, the European Space Agency, a PhD at Sydney) and now works out where AI can help in a business, and builds it with the people who run it.
+- [About Dr Sam Davis](https://restlessoptimism.com/about): Dr Sam Davis is a Welsh scientist who writes about AI, ethics and meaning, and helps small businesses put AI to work. PhD, University of Sydney.
 - [AI consultant for charities and not-for-profits](https://restlessoptimism.com/charities): AI projects for Australian charities and not-for-profits: a fixed quote you can take to a funder, built in your own accounts, with your team signing it off.
 - [Gwefannau Cymraeg a dwyieithog](https://restlessoptimism.com/gwefannau): Fersiwn newydd o'ch gwefan, yn Gymraeg neu'n ddwyieithog, ar y platfform sydd gennych yn barod. Mi gewch weld y dudalen gartref cyn talu dim. £300, i'w dalu unwaith.
 - [AI projects on a fixed quote](https://restlessoptimism.com/projects): Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.

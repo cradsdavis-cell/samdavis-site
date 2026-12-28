@@ -109,7 +109,7 @@
 ## About
 
 - [Restless Optimism: putting AI to work, by Dr Sam Davis](https://restlessoptimism.com): We work out where AI can help in your business, and build it with you. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.
-- [About Dr Sam Davis](https://restlessoptimism.com/about): Dr Sam Davis trained as a scientist (Manchester, the European Space Agency, a PhD at Sydney) and now works out where AI can help in a business, and builds it with the people who run it.
+- [About Dr Sam Davis](https://restlessoptimism.com/about): Dr Sam Davis is a Welsh scientist who writes about AI, ethics and meaning, and helps small businesses put AI to work. PhD, University of Sydney.
 - [AI consultant for charities and not-for-profits](https://restlessoptimism.com/charities): AI projects for Australian charities and not-for-profits: a fixed quote you can take to a funder, built in your own accounts, with your team signing it off.
 - [Gwefannau Cymraeg a dwyieithog](https://restlessoptimism.com/gwefannau): Fersiwn newydd o'ch gwefan, yn Gymraeg neu'n ddwyieithog, ar y platfform sydd gennych yn barod. Mi gewch weld y dudalen gartref cyn talu dim. £300, i'w dalu unwaith.
 - [AI projects on a fixed quote](https://restlessoptimism.com/projects): Bring us the messy problem with a deadline. A fixed quote before any work starts. Past work for the Alan Turing Institute, ESA, SEAF and Greener Edge.
