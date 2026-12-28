@@ -334,6 +334,31 @@ SEARCH = {
     ],
 }
 
+# An essay's search title says what it is about in the words people search; its headline, its
+# share title and its feed title stay Sam's own (Sam, 29 Dec 2026: Google had been showing "Is Ten
+# Percent a Lot?" for "is 10% a lot"). The slug's headline, the search title, and for three of them
+# a new description in the four tags that carry it. The standfirst on the page is not touched.
+ESSAY_SEARCH = {
+    'is-ten-percent-a-lot': ('Is Ten Percent a Lot?', 'Is a 10% chance of AI ending humanity a lot?', (
+        'AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?',
+        'In the latest survey, half the AI researchers who answered gave 10% or more. Where those numbers come from, and how to judge one.')),
+    'what-was-steering': ('What Was Steering?', 'Can AI be conscious, or just intelligent?', (
+        'A wave in Hawaii, and whether being intelligent and being conscious are the same thing.',
+        'A wave in Hawaii, the difference between intelligence and consciousness, and why it matters now that we’re building intelligent machines.')),
+    'which-love': ('Which love?', 'Should AI love us? Hinton, mothers and the Buddha', (
+        'On superintelligence, what we should want it to feel, and what 2,500 years of contemplative practice might have to say about it.',
+        'Geoffrey Hinton wants AI to have a maternal instinct. What 2,500 years of contemplative practice might say about how a superintelligence should feel.')),
+    'nice-or-kind': ('Nice or Kind?', 'Nice vs kind: can we trust an AI smarter than us?', None),
+    'crazy-idea-or-crazy-person': ('Crazy Idea or Crazy Person?', 'Where’s the line between creativity and delusion?', None),
+    'snowball-or-napoleon': ('Snowball or Napoleon?', 'Animal Farm’s windmill, AI and the 15-hour week', None),
+    'the-other-half-of-the-room': ('The Other Half of the Room', 'Why are men and women drifting apart?', None),
+    'what-comes-after-agents': ('What Comes After Agents?', 'What comes after AI agents?', None),
+}
+for _slug, (_headline, _search, _desc) in ESSAY_SEARCH.items():
+    SEARCH[f'writing/{_slug}/index.html'] = [
+        (f'<title>{_headline} &middot; Restless Optimism, by Dr Sam Davis</title>', f'<title>{_search} &middot; Restless Optimism</title>', 1),
+    ] + ([(f'content="{_desc[0]}"', f'content="{_desc[1]}"', 3), (f'"description":"{_desc[0]}"', f'"description":"{_desc[1]}"', 1)] if _desc else [])
+
 
 def write(path, page):
     for old, new, n in VOICE.get(path, []) + SEARCH.get(path, []):

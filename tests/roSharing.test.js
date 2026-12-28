@@ -106,6 +106,27 @@ test('the three essays with a longer search description keep their own standfirs
   }
 });
 
+// Sam, 29 Dec 2026: an essay's search title says what it is about; the headline on the page, in
+// the share title and in the feed stays his own.
+test('an essay’s search title fits a result, and its headline is the same everywhere else', async () => {
+  const text = (s) => s.replace(/&middot;/g, '·').replace(/&#x27;/g, "'").replace(/&rsquo;/g, '’').replace(/&amp;/g, '&');
+  const { feedItems } = await import(require('url').pathToFileURL(path.join(ROOT, 'scripts', 'build-feed.mjs')).href);
+  const own = new Set();
+  for (const it of feedItems()) {
+    const p = `writing/${it.slug}/index.html`;
+    const page = read(p);
+    const title = text(page.match(/<title>([^<]*)<\/title>/)[1]);
+    const h1 = text(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')).trim();
+    assert.equal(it.title, h1, `${p}: the feed carries the headline`);
+    assert.ok(text(page.match(/<meta property="og:title" content="([^"]*)">/)[1]).startsWith(h1), `${p}: the share title carries the headline`);
+    if (title.endsWith(' · Restless Optimism')) {
+      assert.ok(title.length <= 70, `${p}: the title is ${title.length} characters`);
+      own.add(it.slug);
+    }
+  }
+  assert.ok(own.size >= 8, `${own.size} essays carry a search title of their own`);
+});
+
 // Sam, 7 Dec 2026: a guide's search title is the one its own page carries (the words of its share
 // title), with the short name after it. With the on-page heading and the full byline the three
 // ran 88 to 116 characters. The heading on the page is not touched.

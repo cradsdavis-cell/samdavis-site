@@ -58,11 +58,11 @@
 - [Restless Optimism, No. 6](https://restlessoptimism.com/newsletter/6): What Animal Farm's windmill says about who gets the gains from AI. Plus three bits of AI news worth your time.
 - [Essays on AI by Dr Sam Davis](https://restlessoptimism.com/writing): Essays on AI by our founder, Dr Sam Davis, and a free letter every Thursday: one essay and three bits of AI news worth your time.
 - [Crazy Idea or Crazy Person?](https://restlessoptimism.com/writing/crazy-idea-or-crazy-person): On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.
-- [Is Ten Percent a Lot?](https://restlessoptimism.com/writing/is-ten-percent-a-lot): AI researchers put the chance of AI ending humanity at around one in ten. Is that a lot?
+- [Is Ten Percent a Lot?](https://restlessoptimism.com/writing/is-ten-percent-a-lot): In the latest survey, half the AI researchers who answered gave 10% or more. Where those numbers come from, and how to judge one.
 - [Nice or Kind?](https://restlessoptimism.com/writing/nice-or-kind): A kind person will tell you when you have something stuck in your teeth. A nice person won’t. On what it would take to trust a mind smarter than us.
 - [Snowball or Napoleon?](https://restlessoptimism.com/writing/snowball-or-napoleon): In Animal Farm, the windmill was meant to bring a three-day week. It ended up milling corn for profit. On AI, and what more intelligence is for.
 - [The Other Half of the Room](https://restlessoptimism.com/writing/the-other-half-of-the-room): Men and women are being sold stories about each other. The first AI most of us lived with was built to sell them. What should the next one be built for?
 - [What Comes After Agents?](https://restlessoptimism.com/writing/what-comes-after-agents): I've been close to AI for nearly a decade. A diagram of its layers got me thinking about what comes next.
-- [What Was Steering?](https://restlessoptimism.com/writing/what-was-steering): A wave in Hawaii, and whether being intelligent and being conscious are the same thing.
+- [What Was Steering?](https://restlessoptimism.com/writing/what-was-steering): A wave in Hawaii, the difference between intelligence and consciousness, and why it matters now that we’re building intelligent machines.
 - [When Should You Turn Back?](https://restlessoptimism.com/writing/when-should-you-turn-back): Light hail at the foot of a route in the Swiss Alps, and we turned back. The storm came later. On wisdom, and whether a machine can know when to stop.
-- [Which love?](https://restlessoptimism.com/writing/which-love): On superintelligence, what we should want it to feel, and what 2,500 years of contemplative practice might have to say about it.
+- [Which love?](https://restlessoptimism.com/writing/which-love): Geoffrey Hinton wants AI to have a maternal instinct. What 2,500 years of contemplative practice might say about how a superintelligence should feel.

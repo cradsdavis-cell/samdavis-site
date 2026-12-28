@@ -3,8 +3,8 @@
 //   import { feedItems, render }          what tests/writingFeed.test.js pins
 //
 // One RSS 2.0 item per writing/<slug>/index.html, read from the page's own
-// metadata: <title> (minus " · Sam Davis"), meta description, canonical URL and
-// the Article JSON-LD datePublished. Newest first. Output is deterministic
+// metadata: the Article JSON-LD headline and datePublished, meta description and
+// canonical URL. Newest first. Output is deterministic
 // (lastBuildDate = newest datePublished), so the freshness test is stable.
 // Each item also carries the full essay as <content:encoded> (scripts/syndicate.mjs:
 // portable HTML, diagrams as PNGs, drafting note first), so feed readers and the
@@ -50,7 +50,8 @@ export function feedItems() {
     const src = fs.readFileSync(file, 'utf8');
     items.push({
       slug,
-      title: pick(src, /<title>([^<]+)<\/title>/, 'title', rel).replace(/\s*(?:·|&middot;)\s*(?:Sam Davis|Restless Optimism, by Dr Sam Davis)$/, ''),
+      // the headline, not <title>: a search title can say it another way (scripts/ro/reading.py, ESSAY_SEARCH)
+      title: JSON.parse(pick(src, /"@type":"Article","headline":("(?:[^"\\]|\\.)*")/, 'headline', rel)),
       description: pick(src, /<meta name="description" content="([^"]*)"/, 'meta description', rel),
       link: pick(src, /<link rel="canonical" href="([^"]+)"/, 'canonical', rel),
       date: pick(src, /"datePublished":"(\d{4}-\d{2}-\d{2})"/, 'datePublished', rel),
