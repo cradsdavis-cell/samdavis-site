@@ -329,3 +329,17 @@ test('the untouched talk photo is not on Projects or the Writing list', () => {
   assert.match(writing, /what-comes-after-agents-lectern-480\.jpg/);
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'assets/writing/what-comes-after-agents-lectern-480.jpg')));
 });
+
+// 29 Dec 2026: About is the page Google shows most for Sam's name, and it linked to no essay.
+test('About asks the same four questions as the Writing page, each linked to the same first essay', () => {
+  const plain = (s) => s.replace(/<[^>]+>/g, '').trim();
+  const about = fs.readFileSync(path.join(__dirname, '..', 'about/index.html'), 'utf8');
+  const writing = fs.readFileSync(path.join(__dirname, '..', 'writing/index.html'), 'utf8');
+  const start = writing.match(/<section class="start wrap"[\s\S]*?<\/section>/)[0];
+  const asks = [...about.matchAll(/<li><span>([^<]+)<\/span><a href="\/writing\/([a-z-]+)">([^<]+)<\/a><\/li>/g)];
+  assert.equal(asks.length, 4);
+  const questions = [...start.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => plain(m[1]));
+  assert.deepEqual(asks.map((m) => m[1]), questions);
+  const firsts = [...start.matchAll(/Start with[\s\S]*?writing\/([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(asks.map((m) => m[2]), firsts);
+});
