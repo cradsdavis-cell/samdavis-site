@@ -151,9 +151,10 @@ LAYER = """
 .issues .no{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink)}
 .issues .subj{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.25}
 .issues .date{font:14px var(--sans);color:var(--soft);white-space:nowrap}
+.issues .news{grid-column:2/-1;font-size:16px;line-height:1.5;color:var(--soft);margin-top:-6px}
 .issues a:hover .subj{color:var(--accent-ink)}
 .lsection{max-width:var(--read);margin:clamp(64px,10vh,104px) auto 0}
-@media (max-width:560px){ .issues a{grid-template-columns:1fr;gap:4px} }
+@media (max-width:560px){ .issues a{grid-template-columns:1fr;gap:4px} .issues .news{grid-column:1;margin-top:4px} }
 
 @media (max-width:600px){ .essay-page{--fs-body:17px} } /* as the live site: diagram labels fit their boxes */
 @media (max-width:720px){
@@ -372,6 +373,28 @@ for _slug, (_headline, _search, _desc) in ESSAY_SEARCH.items():
     ] + ([(f'content="{_desc[0]}"', f'content="{_desc[1]}"', 3), (f'"description":"{_desc[0]}"', f'"description":"{_desc[1]}"', 1)] if _desc else [])
 
 
+# A letter carried its essay's title, so Google saw two pages with one name (Sam, 29 Dec 2026). Its
+# search title and description now name that week's news, which is on no other page; the subject, the
+# letter itself and its headline stay as they went out. An issue with no row here keeps the old form.
+# The titles say what the letter says and no more: a new row is checked against the issue.
+LETTER_SEARCH = {
+    '1': ('AI news, Oct 2026: Opus 5.5, GPT-6 and Medicare',
+          'An OpenAI agent in a Medicare statistics portal, three Claude upgrades, a more visual ChatGPT and more, plus an essay on what comes after agents.'),
+    '2': ('AI news, 22 Oct 2026: Gemini 4, the IMF and jobs',
+          'Gemini 4 Argon, Australia’s plan to make AI companies prove their safety works, and the IMF on AI and jobs, plus an essay on when to turn back.'),
+    '3': ('AI news, 29 Oct 2026: Anthropic files to go public',
+          'Gemini’s hub for small businesses, declaring AI use at the Fair Work Commission, and Anthropic’s filing to go public, plus an essay: Nice or Kind?'),
+    '4': ('AI news, 12 Nov 2026: Australia’s planned AI law',
+          'Faster images in ChatGPT, Australia’s planned AI safety law, and Claude linking to US bank accounts, plus an essay on crazy ideas and crazy people.'),
+    '5': ('AI news, 26 Nov 2026: ASIC, chatbots and training',
+          'ChatGPT’s live dictation, ASIC on who answers for a chatbot, and a survey on AI training at work, plus an essay on the odds of AI ending humanity.'),
+    '6': ('AI news, 3 Dec 2026: the ACCC, Drive and proteins',
+          'Google Search reading your Drive, the ACCC on what AI tells your customers, and proteins designed by GPT-6, plus an essay on Animal Farm’s windmill.'),
+    '7': ('AI news, 17 Dec 2026: Canva, privacy, encryption',
+          'Canva’s assistant Cora, Australia’s new privacy rules on automated decisions, and what AI firms found in some encryption, plus an essay: Which love?'),
+}
+
+
 def write(path, page):
     for old, new, n in VOICE.get(path, []) + SEARCH.get(path, []):
         assert page.count(old) == n, (path, old, page.count(old))
@@ -520,7 +543,18 @@ latest = own_links(re.search(r'<div class="letter-issue newsletter-web">(.*?)</d
 issues = re.findall(r'<a href="/newsletter/(\d+)">\s*<span class="letter-no">(.*?)</span>\s*<span class="letter-subject">(.*?)</span>\s*<span class="letter-date">(.*?)</span>', home)
 assert len(issues) >= 5 and latest.strip(), (len(issues),)
 
-rows = '\n'.join(f'      <li><a href="/newsletter/{n}"><span class="no">{no}</span><span class="subj">{subj}</span><span class="date">{date}</span></a></li>' for n, no, subj, date in issues)
+# each news story's headline, as the letter prints it: listed under the issue in the archive, and marked
+# as a heading in the issue's own page (the email itself uses styled paragraphs)
+STORY = re.compile(r'<p (style="margin:0 0 8px;font-family:\'Palatino Linotype\'[^"]*font-size:20px;[^"]*font-weight:700;[^"]*")>(.*?)</p>')
+
+
+def stories(n):
+    found = [text(s) for _, s in STORY.findall(show(f'newsletter/{n}/index.html'))]
+    assert len(found) >= 3, (n, found)
+    return found
+
+
+rows = '\n'.join(f'      <li><a href="/newsletter/{n}"><span class="no">{no}</span><span class="subj">{subj}</span><span class="date">{date}</span><span class="news">{H.escape(" · ".join(stories(n)))}</span></a></li>' for n, no, subj, date in issues)
 main = f"""<div class="wrap">
 <header class="lhead" data-folio="Restless Optimism" id="subscribe">
   <p class="eyebrow">The Thursday letter</p>
@@ -561,6 +595,7 @@ for n, no, subj, date in issues:
     src = show(f'newsletter/{n}/index.html')
     body = own_links(re.search(r'<main class="newsletter-web"[^>]*>(.*)</main>', src, re.S).group(1))
     assert '="/lib/' not in body and not re.findall(r'src="/[^"]*"', body), n
+    body = STORY.sub(r'<h2 \1>\2</h2>', body)
     main = f"""<div class="wrap">
 <header class="lhead" data-folio="{attr(no + ': ' + text(subj))}">
   <p class="eyebrow"><a href="/newsletter" style="color:inherit">Restless Optimism</a> &middot; {no} &middot; {date}</p>
@@ -576,6 +611,16 @@ for n, no, subj, date in issues:
     # (7 Dec 2026). Every value is the page's own; the day comes from the date the issue prints.
     url = f'https://crads-ai.com/newsletter/{n}'
     desc = H.unescape(re.search(r'<meta name="description" content="([^"]*)"', src).group(1))
+    if n in LETTER_SEARCH:
+        search_title, new_desc = LETTER_SEARCH[n]
+        assert src.count(f'content="{H.escape(desc, quote=False)}"') + src.count(f'content="{attr(desc)}"') >= 2, n
+        src = src.replace(f'content="{H.escape(desc, quote=False)}"', f'content="{attr(new_desc)}"').replace(f'content="{attr(desc)}"', f'content="{attr(new_desc)}"')
+        desc = new_desc
+        SEARCH[f'newsletter/{n}/index.html'] = [(f'<title>{no}: {subj} &middot; Restless Optimism, by Dr Sam Davis</title>', f'<title>{search_title} &middot; Restless Optimism</title>', 1)]
+    # a shared letter is named by its subject, not only its number
+    share = f'<meta property="og:title" content="Restless Optimism, {text(no)} · Sam Davis">'
+    assert src.count(share) == 1, n
+    src = src.replace(share, f'<meta property="og:title" content="{attr(text(subj))} · Restless Optimism, {text(no)}">')
     article = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': text(subj), 'description': desc,
          'author': {'@id': 'https://crads-ai.com/#sam-davis', '@type': 'Person', 'name': 'Sam Davis', 'url': 'https://crads-ai.com/about'},

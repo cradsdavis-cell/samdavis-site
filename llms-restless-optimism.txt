@@ -53,13 +53,13 @@
 ## Writing
 
 - [Restless Optimism · the weekly letter from our founder, Dr Sam Davis](https://restlessoptimism.com/newsletter): The Thursday letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time. Read the latest issue, or sign up.
-- [Restless Optimism, No. 1](https://restlessoptimism.com/newsletter/1): The first Crads-AI letter: where AI goes after agents, plus five bits of AI news worth knowing.
-- [Restless Optimism, No. 2](https://restlessoptimism.com/newsletter/2): On wisdom, and whether a machine can know when to stop, plus three bits of AI news worth your time.
-- [Restless Optimism, No. 3](https://restlessoptimism.com/newsletter/3): What it would take to trust a mind smarter than us, plus three bits of AI news worth your time.
-- [Restless Optimism, No. 4](https://restlessoptimism.com/newsletter/4): Where the line sits between a crazy idea and a crazy person, and what it means for AI. Plus three bits of AI news worth your time.
-- [Restless Optimism, No. 5](https://restlessoptimism.com/newsletter/5): AI researchers put the odds of AI ending humanity near one in ten. Plus three bits of AI news worth your time.
-- [Restless Optimism, No. 6](https://restlessoptimism.com/newsletter/6): What Animal Farm's windmill says about who gets the gains from AI. Plus three bits of AI news worth your time.
-- [Restless Optimism, No. 7](https://restlessoptimism.com/newsletter/7): When we build something smarter than us, what should we want it to feel about us? Plus three bits of AI news worth your time.
+- [What comes after agents? · Restless Optimism, No. 1](https://restlessoptimism.com/newsletter/1): An OpenAI agent in a Medicare statistics portal, three Claude upgrades, a more visual ChatGPT and more, plus an essay on what comes after agents.
+- [When should you turn back? · Restless Optimism, No. 2](https://restlessoptimism.com/newsletter/2): Gemini 4 Argon, Australia’s plan to make AI companies prove their safety works, and the IMF on AI and jobs, plus an essay on when to turn back.
+- [Nice or kind? · Restless Optimism, No. 3](https://restlessoptimism.com/newsletter/3): Gemini’s hub for small businesses, declaring AI use at the Fair Work Commission, and Anthropic’s filing to go public, plus an essay: Nice or Kind?
+- [Crazy idea or crazy person? · Restless Optimism, No. 4](https://restlessoptimism.com/newsletter/4): Faster images in ChatGPT, Australia’s planned AI safety law, and Claude linking to US bank accounts, plus an essay on crazy ideas and crazy people.
+- [Is ten percent a lot? · Restless Optimism, No. 5](https://restlessoptimism.com/newsletter/5): ChatGPT’s live dictation, ASIC on who answers for a chatbot, and a survey on AI training at work, plus an essay on the odds of AI ending humanity.
+- [Snowball or Napoleon? · Restless Optimism, No. 6](https://restlessoptimism.com/newsletter/6): Google Search reading your Drive, the ACCC on what AI tells your customers, and proteins designed by GPT-6, plus an essay on Animal Farm’s windmill.
+- [Which love? · Restless Optimism, No. 7](https://restlessoptimism.com/newsletter/7): Canva’s assistant Cora, Australia’s new privacy rules on automated decisions, and what AI firms found in some encryption, plus an essay: Which love?
 - [Essays on AI by Dr Sam Davis](https://restlessoptimism.com/writing): Essays on AI by our founder, Dr Sam Davis, and a free letter every Thursday: one essay and three bits of AI news worth your time.
 - [Crazy Idea or Crazy Person?](https://restlessoptimism.com/writing/crazy-idea-or-crazy-person): On subjective truth, delusion, creativity, and whether an AI would need a little of its own reality.
 - [Is Ten Percent a Lot?](https://restlessoptimism.com/writing/is-ten-percent-a-lot): In the latest survey, half the AI researchers who answered gave 10% or more. Where those numbers come from, and how to judge one.

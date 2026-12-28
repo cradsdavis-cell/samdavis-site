@@ -294,9 +294,10 @@
 .issues .no{font:600 11.5px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--amb-ink)}
 .issues .subj{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:22px;line-height:1.25}
 .issues .date{font:14px var(--sans);color:var(--soft);white-space:nowrap}
+.issues .news{grid-column:2/-1;font-size:16px;line-height:1.5;color:var(--soft);margin-top:-6px}
 .issues a:hover .subj{color:var(--accent-ink)}
 .lsection{max-width:var(--read);margin:clamp(64px,10vh,104px) auto 0}
-@media (max-width:560px){ .issues a{grid-template-columns:1fr;gap:4px} }
+@media (max-width:560px){ .issues a{grid-template-columns:1fr;gap:4px} .issues .news{grid-column:1;margin-top:4px} }
 
 @media (max-width:600px){ .essay-page{--fs-body:17px} } /* as the live site: diagram labels fit their boxes */
 @media (max-width:720px){

@@ -49,7 +49,28 @@ test('every issue page is titled by its number, and no public copy carries a sub
   for (const n of issues) {
     const page = read(`newsletter/${n}/index.html`);
     assert.ok(!/[?&]code=/.test(page), `No. ${n} publishes a booking code`);
-    assert.match(page, new RegExp(`<title>No\\. ${n}: [^<]+ &middot; Restless Optimism, by Dr Sam Davis</title>`));
+    // a new issue is titled by its number and subject until it has a row in LETTER_SEARCH (scripts/ro/reading.py)
+    assert.match(page, new RegExp(`<title>(No\\. ${n}: [^<]+ &middot; Restless Optimism, by Dr Sam Davis|AI news, [^<]+ &middot; Restless Optimism)</title>`));
     assert.match(page, /As it went out by email\./);
   }
+});
+
+// 29 Dec 2026: a letter shared its essay's title and nothing outside it said what news it carried.
+test('the archive lists each issue\'s news, and the issue marks each story as a heading', () => {
+  const plain = (s) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").trim();
+  const html = read('newsletter/index.html');
+  const titles = new Set();
+  for (const n of issueNumbers()) {
+    const page = read(`newsletter/${n}/index.html`);
+    const letter = page.slice(page.indexOf('<div class="newsletter-web">'), page.indexOf('id="letter"'));
+    const stories = [...letter.matchAll(/<h2 style="[^"]*">([\s\S]*?)<\/h2>/g)].map((m) => plain(m[1]));
+    assert.ok(stories.length >= 3, `No. ${n} has ${stories.length} stories`);
+    const row = html.match(new RegExp(`<a href="/newsletter/${n}">[\\s\\S]*?<span class="news">([\\s\\S]*?)</span></a>`));
+    assert.equal(plain(row[1]), stories.join(' · '), `No. ${n} in the archive`);
+    const title = page.match(/<title>([^<]+)<\/title>/)[1].replace(/&middot;/g, '·');
+    assert.ok(title.length <= 72, `${title.length}: ${title}`);
+    assert.ok(page.match(/<meta name="description" content="([^"]*)"/)[1].length <= 160, `No. ${n}'s description is too long`);
+    titles.add(title);
+  }
+  assert.equal(titles.size, issueNumbers().length, 'no two letters share a title');
 });
