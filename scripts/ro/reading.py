@@ -33,6 +33,9 @@ def show(path, binary=False):
 
 # every essay that has a source page, in the order the Writing page lists them
 index = out.site('writing/index.html')
+# (Start here groups the essays by question and has lines of its own, so nothing here reads it)
+index, n_start = re.subn(r'<section class="start wrap".*?</section>', '', index, flags=re.S)
+assert n_start == 1, 'the Start here section on writing/index.html has moved or changed'
 LISTED = list(dict.fromkeys(re.findall(r'href="/writing/([a-z0-9-]+)"', index)))
 HAVE = sorted(p.parent.name for p in (SRC_PAGES / 'writing').glob('*/index.html'))
 missing = [s for s in HAVE if s not in LISTED]

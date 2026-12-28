@@ -144,3 +144,19 @@ test('a guide’s search title is its own share title, 70 characters or fewer, a
     assert.ok(h1.length > 0 && !title.startsWith(h1), `${p}: the heading is the page's, not the title`);
   }
 });
+
+// Sam, 29 Dec 2026: "Start here" on the Writing page sorts the essays under four questions, for someone
+// new to them. A title or a reading time there has to match the essay's own.
+test('Start here on the Writing page: four questions, each essay once, titles and reading times as on the essay', () => {
+  const text = (s) => s.replace(/&middot;/g, '·').replace(/&#x27;/g, "'").replace(/&rsquo;/g, '’').replace(/&amp;/g, '&');
+  const start = read('writing/index.html').match(/<section class="start wrap"[\s\S]*?<\/section>/)[0];
+  assert.equal((start.match(/<h3>/g) || []).length, 4, 'four questions');
+  const links = [...start.matchAll(/<a href="\/writing\/([a-z0-9-]+)">([^<]*)<\/a>(?: <span class="min">&middot; (\d+) min<\/span>)?/g)];
+  assert.equal(new Set(links.map((m) => m[1])).size, links.length, 'no essay twice');
+  assert.equal(links.filter((m) => m[3]).length, 4, 'one essay to read first on each');
+  for (const [, slug, name, min] of links) {
+    const page = read(`writing/${slug}/index.html`);
+    assert.equal(text(name), text(page.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, '')).trim(), slug);
+    if (min) assert.ok(page.includes(`${min} min read`), `${slug}: ${min} min`);
+  }
+});

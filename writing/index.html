@@ -56,6 +56,22 @@
 .list .when{font:13.5px/1.5 var(--sans);color:var(--soft);text-align:right}
 .essays{padding-bottom:clamp(24px,4vh,48px)}
 
+
+/* ------------------------- start here: four questions, for someone new to the essays */
+.start{padding-bottom:clamp(56px,8vh,88px)}
+.start .sthead{margin-bottom:28px}
+.start .sthead h2{font-size:clamp(32px,3vw,44px);line-height:1.05;margin:12px 0 0}
+.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,5vw,80px);border-top:2px solid var(--ink)}
+.qs li{padding:26px 0 28px;border-bottom:1px solid var(--line)}
+.qs h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:27px;line-height:1.18;letter-spacing:-.012em;margin:0 0 10px}
+.qs p{margin:0;font-size:17px;line-height:1.55;color:var(--soft);max-width:34em}
+.qs p.first{margin-top:16px;font:600 16px/1.5 var(--sans);color:var(--ink)}
+.qs p.then{margin-top:6px;font:15px/1.6 var(--sans)}
+.qs a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.qs a:hover{color:var(--amb-ink)}
+.qs .min{font-weight:400;color:var(--soft)}
+@media (max-width:900px){.qs{grid-template-columns:1fr}.qs li{padding:22px 0 24px}.qs h3{font-size:24px}.qs p.first a,.qs p.then a{display:inline-block;padding:6px 0 3px}}
+
 /* ------------------------- past letters, and the guides after the essays */
 .past{font:14px/1.6 var(--sans);margin:16px 0 0}
 .past a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
@@ -195,6 +211,29 @@
   </a>
 </section>
 
+<section class="start wrap" id="start" data-sc-act="flow" data-folio="Start here" aria-labelledby="s-h">
+  <div class="sthead"><p class="eyebrow">Start here</p>
+  <h2 class="h-serif" id="s-h">Four questions, and the essay to read first on each.</h2></div>
+  <ol class="qs">
+    <li><h3>Will AI end us?</h3>
+      <p>In the biggest survey of AI researchers, half of those who answered put the chance of AI causing human extinction, or something as permanent, at 10% or more. I wouldn&rsquo;t climb a route with a 1% chance of falling to my death.</p>
+      <p class="first">Start with <a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a> <span class="min">&middot; 6 min</span></p>
+      <p class="then">Then <a href="/writing/what-comes-after-agents">What Comes After Agents?</a></p></li>
+    <li><h3>Can it be conscious?</h3>
+      <p>For a few seconds inside a wave in Hawaii I was totally aware, and I wasn&rsquo;t analysing any of it. Maybe being intelligent and being conscious are two different things.</p>
+      <p class="first">Start with <a href="/writing/what-was-steering">What Was Steering?</a> <span class="min">&middot; 10 min</span></p>
+      <p class="then">Then <a href="/writing/crazy-idea-or-crazy-person">Crazy Idea or Crazy Person?</a></p></li>
+    <li><h3>Can we trust it?</h3>
+      <p>A kind person will tell you when you have something stuck in your teeth. A nice person won&rsquo;t. Which one are we building?</p>
+      <p class="first">Start with <a href="/writing/nice-or-kind">Nice or Kind?</a> <span class="min">&middot; 12 min</span></p>
+      <p class="then">Then <a href="/writing/when-should-you-turn-back">When Should You Turn Back?</a> and <a href="/writing/which-love">Which love?</a></p></li>
+    <li><h3>Who is AI for?</h3>
+      <p>In Animal Farm, the windmill was meant to give the animals a three-day week. It ended up milling corn for money.</p>
+      <p class="first">Start with <a href="/writing/snowball-or-napoleon">Snowball or Napoleon?</a> <span class="min">&middot; 7 min</span></p>
+      <p class="then">Then <a href="/writing/the-other-half-of-the-room">The Other Half of the Room</a></p></li>
+  </ol>
+</section>
+
 <section class="essays wrap" id="essays" data-sc-act="flow" data-folio="Every essay" aria-label="Every essay">
   <ol class="list">
     <li><a href="/writing/snowball-or-napoleon"><span class="n">02</span><figure><img src="/assets/writing/snowball-or-napoleon-480.jpg" alt="" width="480" height="270" loading="lazy"></figure>
@@ -245,6 +284,7 @@
   <ol id="contents" hidden>
     <li><a href="#top">Writing</a></li>
     <li><a href="#latest">The latest</a></li>
+    <li><a href="#start">Start here</a></li>
     <li><a href="#essays">Every essay</a></li>
     <li><a href="#guides">Guides</a></li>
   </ol>
