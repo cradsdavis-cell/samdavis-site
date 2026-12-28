@@ -9,6 +9,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const RO = 'https://restlessoptimism.com';
 const CARD = RO + '/assets/og-restless-optimism.jpg';
+const PUBLISHER = { '@type': 'Organization', '@id': RO + '/#organization', name: 'Restless Optimism', url: RO, logo: RO + '/assets/leaf-mark.svg' };
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const head = (p) => read(p).split('</head>')[0];
 const blocks = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -17,15 +18,61 @@ const entries = (html) => blocks(html).flatMap((b) => b['@graph'] || [b]);
 const guides = fs.readdirSync(path.join(ROOT, 'guides'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `guides/${d.name}/index.html`);
 const issues = fs.readdirSync(path.join(ROOT, 'newsletter'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `newsletter/${d.name}/index.html`);
 
-test('the wordmark card exists and is the share picture of every guide and letter page', () => {
+test('the wordmark card exists and is the share picture of the guides and the two index pages', () => {
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/og-restless-optimism.jpg')));
   assert.ok(guides.length >= 3 && issues.length >= 5);
-  for (const p of ['guides/index.html', 'newsletter/index.html', ...guides, ...issues]) {
+  for (const p of ['guides/index.html', 'newsletter/index.html', ...guides]) {
     const h = head(p);
     assert.match(h, new RegExp(`<meta property="og:image" content="${CARD}">`), p);
     assert.match(h, /<meta property="og:image:alt" content="Restless Optimism, by Dr Sam Davis">/, p);
     assert.doesNotMatch(h, /lib\/img\/og-card\.png|what-comes-after-agents\/og\.jpg/, `${p}: an old share picture is left`);
   }
+});
+
+// 29 Dec 2026: a letter goes out with an essay of the same name and shares that essay's picture, because
+// Google asks for a picture of the piece, not a brand card.
+test('each letter shares the picture of the essay it went out with', () => {
+  for (const p of issues) {
+    const h = head(p);
+    const picture = h.match(/<meta property="og:image" content="([^"]*)">/)[1];
+    const slug = read(p).match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const has = fs.existsSync(path.join(ROOT, `writing/${slug}/og.jpg`));
+    assert.equal(picture, has ? `${RO}/writing/${slug}/og.jpg` : CARD, p);
+    assert.equal(entries(h).find((e) => e['@type'] === 'Article').image, picture, p);
+    const tw = h.match(/<meta name="twitter:image" content="([^"]*)">/);
+    if (tw) assert.equal(tw[1], picture, p);
+    if (has) assert.equal(h.match(/<meta property="og:image:alt" content="([^"]*)">/)[1], read(`writing/${slug}/index.html`).match(/<meta property="og:image:alt" content="([^"]*)">/)[1], p);
+  }
+});
+
+// 29 Dec 2026: Search Console called About's profile invalid because it pointed at Sam's entry by @id
+// alone, and that entry sits on the home page. Google reads one page at a time, so each page spells out
+// whoever it names. The software's docs come from the ai-os repo and aren't covered.
+test('no Restless Optimism page points at an entry that only another page defines', () => {
+  const skip = /^(archive|node_modules|docs|_src|crads-ai|tests|account)\//;
+  const pages = fs.readdirSync(ROOT, { recursive: true }).map(String).filter((p) => p.endsWith('.html') && !skip.test(p));
+  assert.ok(pages.length >= 30, `${pages.length} pages`);
+  let seen = 0;
+  for (const p of pages) {
+    const refs = [];
+    const defined = new Set();
+    const walk = (o) => {
+      if (Array.isArray(o)) o.forEach(walk);
+      else if (o && typeof o === 'object') {
+        if (o['@id']) { if (Object.keys(o).length === 1) refs.push(o['@id']); else defined.add(o['@id']); }
+        Object.values(o).forEach(walk);
+      }
+    };
+    walk(blocks(read(p)));
+    seen += defined.size;
+    for (const id of refs) assert.ok(defined.has(id), `${p} points at ${id} without saying who that is`);
+  }
+  assert.ok(seen > 0);
+});
+
+test('every page lets Google show a large picture, which its Discover feed asks for', () => {
+  const all = JSON.parse(read('vercel.json')).headers.find((h) => h.source === '/(.*)');
+  assert.equal(all.headers.find((h) => h.key === 'X-Robots-Tag').value, 'max-image-preview:large');
 });
 
 test('the home page names the business, and every structured-data reference on the site resolves', () => {
@@ -58,16 +105,15 @@ test('each letter issue is an Article with its subject, date, author and publish
     assert.equal(article.headline, h1, p);
     assert.match(article.datePublished, /^2\d{3}-\d{2}(-\d{2})?$/, p);
     assert.equal(article.mainEntityOfPage, RO + '/' + p.replace('/index.html', ''), p);
-    assert.deepEqual(article.publisher, { '@id': RO + '/#organization' }, p);
+    assert.deepEqual(article.publisher, PUBLISHER, p);
     assert.equal(article.author['@id'], RO + '/#sam-davis', p);
-    assert.equal(article.image, CARD, p);
   }
 });
 
 test('a guide names its publisher, not the software it used to be filed under', () => {
   for (const p of guides) {
     const article = entries(read(p)).find((e) => e['@type'] === 'Article');
-    assert.deepEqual(article.publisher, { '@id': RO + '/#organization' }, p);
+    assert.deepEqual(article.publisher, PUBLISHER, p);
     assert.equal(article.about, undefined, p);
   }
 });

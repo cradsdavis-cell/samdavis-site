@@ -422,6 +422,10 @@
         {
           "key": "Permissions-Policy",
           "value": "geolocation=(), microphone=(), camera=()"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "max-image-preview:large"
         }
       ]
     },

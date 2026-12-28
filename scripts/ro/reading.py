@@ -273,7 +273,10 @@ def slugify(s):
 CARD = 'https://crads-ai.com/assets/og-restless-optimism.jpg'   # live() moves it to this site's address
 CARD_ALT = 'Restless Optimism, by Dr Sam Davis'
 OLD_CARDS = ('https://crads-ai.com/lib/img/og-card.png', 'https://crads-ai.com/writing/what-comes-after-agents/og.jpg')
-ORG = {'@id': 'https://crads-ai.com/#organization'}             # the Organization entry on the home page
+# who publishes a piece, in full: a bare @id only means something on the home page, where the entry is, and
+# Search Console called the same shortcut on About invalid (29 Dec 2026)
+ORG = {'@type': 'Organization', '@id': 'https://crads-ai.com/#organization', 'name': 'Restless Optimism',
+       'url': 'https://crads-ai.com', 'logo': 'https://crads-ai.com/assets/leaf-mark.svg'}
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December')
 
 
@@ -584,6 +587,17 @@ write('newsletter/index.html', SHELL.format(title='The Thursday letter', meta=he
 by_no = {int(i[0]): i for i in issues}
 
 
+def letter_card(subj):
+    """A letter goes out with an essay of the same name, so its share picture is that essay's: Google asks
+    for a picture of the piece itself, not a brand card. No essay of that name, or no picture: the card."""
+    slug = re.sub(r'[^a-z0-9]+', '-', text(subj).lower()).strip('-')
+    page = out.ROOT / '_src/writing' / slug / 'index.html'
+    if not (out.ROOT / 'writing' / slug / 'og.jpg').exists() or not page.exists():
+        return CARD, CARD_ALT
+    alt = re.search(r'<meta property="og:image:alt" content="([^"]*)">', page.read_text()).group(1)
+    return f'https://crads-ai.com/writing/{slug}/og.jpg', H.unescape(alt)
+
+
 def read_issue(n):
     """The issue before and the issue after, by number."""
     near = [by_no[k] for k in (n + 1, n - 1) if k in by_no]
@@ -621,14 +635,15 @@ for n, no, subj, date in issues:
     share = f'<meta property="og:title" content="Restless Optimism, {text(no)} · Sam Davis">'
     assert src.count(share) == 1, n
     src = src.replace(share, f'<meta property="og:title" content="{attr(text(subj))} · Restless Optimism, {text(no)}">')
+    picture, picture_alt = letter_card(subj)
     article = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Article', 'headline': text(subj), 'description': desc,
          'author': {'@id': 'https://crads-ai.com/#sam-davis', '@type': 'Person', 'name': 'Sam Davis', 'url': 'https://crads-ai.com/about'},
-         'publisher': ORG, 'datePublished': iso_date(text(date)), 'mainEntityOfPage': url, 'image': CARD,
+         'publisher': ORG, 'datePublished': iso_date(text(date)), 'mainEntityOfPage': url, 'image': picture,
          'isPartOf': {'@type': 'Periodical', 'name': 'Restless Optimism: the Thursday letter', 'url': 'https://crads-ai.com/newsletter'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Restless Optimism', 'item': 'https://crads-ai.com'},
             {'@type': 'ListItem', 'position': 2, 'name': 'The Thursday letter', 'item': 'https://crads-ai.com/newsletter'},
             {'@type': 'ListItem', 'position': 3, 'name': f'{text(no)}: {text(subj)}', 'item': url}]}]}
-    write(f'newsletter/{n}/index.html', SHELL.format(title=f'{no}: {subj}', meta=head_meta(src, card=True, ld_extra=article), main='<main>\n' + main + '\n</main>', short=no,
+    write(f'newsletter/{n}/index.html', SHELL.format(title=f'{no}: {subj}', meta=head_meta(src, card=True, ld_extra=article).replace(CARD, picture).replace(f'content="{CARD_ALT}"', f'content="{attr(picture_alt)}"'), main='<main>\n' + main + '\n</main>', short=no,
                                                    folio=folio, up='../../', cur='', after=after('/newsletter', 'Every issue', more=read_issue(int(n))), extra_head=EMAIL_STYLE + '\n'))
