@@ -27,6 +27,11 @@
 .rail li{border-top:2px solid var(--ink);padding-top:14px}
 .rail strong{display:block;font-family:var(--serif);font-variation-settings:'opsz' 24,'SOFT' 40;font-weight:600;font-size:18.5px;line-height:1.25;letter-spacing:-.008em;margin:0 0 6px}
 .rail span{display:block;font:13.5px/1.5 var(--sans);color:var(--soft)}
+.rail span a{color:var(--ink)}
+.rail p.bio{font-size:clamp(17.5px,1.3vw,19px);line-height:1.62;color:var(--soft);max-width:38em;margin:16px 0 30px}
+.rail p.more{margin:30px 0 0;font-size:17.5px;line-height:1.6;color:var(--soft)}
+.rail p.more a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.rail p.more a:hover{color:var(--amb-ink)}
 
 /* ---------------------------------------------------------- in their words */
 .words{padding:clamp(80px,12vh,128px) 0;background:var(--paper)}
@@ -39,30 +44,10 @@
 .quotes .who p{margin:0;font:13.5px/1.45 var(--sans);color:var(--soft)}
 .quotes .who b{display:block;font-weight:600;color:var(--ink)}
 
-/* ------------------------------------------------ the same job, a ledger */
-.same{padding-top:clamp(80px,12vh,128px)}
-.ledger{list-style:none;margin:0;padding:0}
-.ledger li{display:grid;grid-template-columns:64px minmax(0,.85fr) minmax(0,1.35fr);gap:16px 40px;padding:34px 0;border-bottom:1px solid var(--line)}
-.ledger .n{font:600 11.5px/2.4 var(--sans);letter-spacing:.16em;color:var(--amb-ink)}
-.ledger h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:0 0 8px}
-.ledger .meta{display:block;font:13.5px/1.5 var(--sans);color:var(--soft)}
-.ledger p{margin:0;font-size:17.5px;line-height:1.62}
-.same .more{margin:30px 0 0;font-size:17.5px;line-height:1.6;color:var(--soft)}
-.same .more a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.same .more a:hover{color:var(--amb-ink)}
-
-
 /* ------------------------------------------------------ three rules */
 .rules{list-style:none;margin:0;padding:0;counter-reset:r}
 .rules li{counter-increment:r;display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:0 0 20px;font-size:18.5px;line-height:1.55}
 .rules li::before{content:counter(r);font-family:var(--serif);font-variation-settings:'opsz' 72,'SOFT' 40;font-weight:600;font-size:34px;line-height:1;color:var(--amb-ink)}
-
-/* ------------------------------------------- three strands, one habit */
-.strands{list-style:none;margin:0 0 30px;padding:0}
-.strands li{padding:0 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
-.strands h3{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:0 0 8px}
-.strands p{margin:0 0 14px}
-.strands p.to{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0}
 
 /* ----------------------------------------------- why the name, on paper */
 .why{margin-top:clamp(80px,12vh,128px);padding:clamp(64px,10vh,104px) 0;background:var(--paper)}
@@ -86,16 +71,18 @@
   .ahead figure{justify-self:start;max-width:360px}
   .quotes{grid-template-columns:1fr}
   .quotes li:nth-child(5){grid-column:span 1}
-  .ledger li{grid-template-columns:1fr;gap:8px;padding:28px 0}
-  .ledger .n{line-height:1.3}
 }
 @media (max-width:520px){ .rail ul{grid-template-columns:1fr;gap:22px} }
+/* 30 Dec 2026: the page is several short sections now, so they sit closer than the full-height ones did */
+#check .duo,#rules .duo,#series .duo,#essays .duo,#outside .duo{padding-top:clamp(56px,8vh,88px)}
+.duo p.to{margin:-4px 0 22px}
+#essays .letterform{margin-top:4px}
 /* the four questions of the Writing page's Start here, each to its first essay (29 Dec 2026) */
 .asks{list-style:none;margin:6px 0 26px;padding:0;border-top:1px solid var(--line)}
 .asks li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;padding:13px 0;border-bottom:1px solid var(--line);font-size:18px;line-height:1.45}
 .asks span{color:var(--soft)}
-.asks a,.why .body p a[href="/newsletter"]{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.asks a:hover,.why .body p a[href="/newsletter"]:hover{color:var(--amb-ink)}
+.asks a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.asks a:hover{color:var(--amb-ink)}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Restless Optimism">
@@ -173,9 +160,9 @@
     <div>
       <p class="eyebrow">About</p>
       <h1 class="h-serif" id="ab-h">Meet our founder, Dr Sam Davis.</h1>
-      <p class="lede">We help purpose-led businesses get more out of AI, and we write about where it&rsquo;s all heading.</p>
-      <p>He trained as a scientist first. A first-class degree in maths and physics at Manchester. A summer at the European Space Agency at 22. A PhD in environmental data science (Bayesian statistics) at the University of Sydney.</p>
-      <p>He&rsquo;s Welsh (Caradog is his middle name) and grew up in Eryri. Sydney was home from 2022; now he&rsquo;s based back in Ffestiniog, and we work with people in the UK and Australia, across both time zones.</p>
+      <p class="lede">He runs Restless Optimism, where he helps purpose-led businesses get more out of AI, and tries to get more people talking about where it&rsquo;s all heading.</p>
+      <p>He has sat in between tech and impact for the last five years. A lot of the purpose-led founders and advocates he meets really don&rsquo;t trust AI, while the equivalent people in tech are unconsciously barrelling towards the edge of a cliff.</p>
+      <p>There are incredibly intelligent, well-meaning people on both sides, and in reality we&rsquo;re all working towards the same thing. He sits in the middle, and that tension is what Restless Optimism is all about, hopeful but realistic.</p>
     </div>
     <figure><img src="/assets/about/sam-stage.jpg" alt="Sam Davis on stage, laughing, mic in hand" width="400" height="400"></figure>
   </div>
@@ -183,16 +170,18 @@
 
 <section class="rail wrap" id="record" data-sc-act="flow" data-folio="The record" aria-labelledby="rail-h">
   <p class="eyebrow" id="rail-h">Dr Sam Davis</p>
+  <p class="bio">He&rsquo;s Welsh (Caradog is his middle name) and grew up in Eryri. Sydney was home from 2022; now he&rsquo;s based back in Ffestiniog, and we work with people in the UK and Australia, across both time zones. He trained as a scientist first.</p>
   <ul>
     <li><strong>Samuel Caradog Davis</strong><span>Ffestiniog, Wales</span></li>
     <li><strong>PhD &middot; University of Sydney</strong><span>Environmental data science (Bayesian statistics), awarded 2026</span></li>
     <li><strong>First Class MPhys &middot; Manchester</strong><span>Maths and Physics, 4th in the physics cohort after third year</span></li>
-    <li><strong>European Space Agency</strong><span>Satellite propellant budget, at 22</span></li>
-    <li><strong>Alan Turing Institute</strong><span>Facilitated a ten-person data sprint</span></li>
-    <li><strong>University of Sydney</strong><span>Three years teaching engineering</span></li>
-    <li><strong>Eight paying clients</strong><span>Setting up AI assistants since early 2026</span></li>
-    <li><strong>Crads-AI</strong><span>Built it; <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">open source on GitHub</a></span></li>
+    <li><strong>European Space Agency</strong><span>A satellite&rsquo;s propellant budget, at 22. The team asked him to write his method up as a paper</span></li>
+    <li><strong>Alan Turing Institute</strong><span>Facilitated a five-day sprint of ten data scientists for Cefas, the UK government&rsquo;s fisheries science agency</span></li>
+    <li><strong>University of Sydney</strong><span>Three years teaching second-year engineering mechanics, and wrote the full exam</span></li>
+    <li><strong>Eight paying clients</strong><span>Since early 2026, after eight founders in The Impact Collab&rsquo;s Expert Pod in 2025</span></li>
+    <li><strong>Crads-AI</strong><span>The free, open-source AI assistant he built, <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">public on GitHub</a></span></li>
   </ul>
+  <p class="more">The project work, in more detail, is on the <a href="/projects">Projects page</a>.</p>
 </section>
 
 <section class="words" id="words" data-sc-act="flow" data-folio="In their words" aria-labelledby="words-h">
@@ -213,27 +202,12 @@
   </div>
 </section>
 
-<section class="same wrap" id="same" data-sc-act="flow" data-folio="Four jobs" aria-labelledby="same-h">
-  <div class="shead"><h2 class="h-serif" id="same-h">Four jobs, and what came of each</h2></div>
-  <ol class="ledger">
-    <li><span class="n">01</span><div><h3>European Space Agency</h3><span class="meta">2019</span></div>
-      <p>At 22 he was handed the propellant budget for an Earth-observation satellite. He built a probability-based alternative to the worst-case method the team used, and they asked him to write it up as a paper.</p></li>
-    <li><span class="n">02</span><div><h3>Alan Turing Institute</h3><span class="meta">2022</span></div>
-      <p>Five days with ten data scientists and a problem from Cefas, the UK government&rsquo;s fisheries science agency. He facilitated; by Friday the group had a working pipeline and presented it to their marine team.</p></li>
-    <li><span class="n">03</span><div><h3>University of Sydney</h3><span class="meta">2023 to 2025</span></div>
-      <p>Three years teaching second-year engineering mechanics. The course coordinator asked him to write the full exam.</p></li>
-    <li><span class="n">04</span><div><h3>Small businesses</h3><span class="meta">2025 to now</span></div>
-      <p>Eight founders through The Impact Collab&rsquo;s Expert Pod, then eight paying clients of his own from early 2026. For each, a powerful tool made to fit how they actually run their week.</p></li>
-  </ol>
-  <p class="more">The project work, in more detail, is on the <a href="/projects">Projects page</a>.</p>
-</section>
-
 <section class="wrap" id="check" data-sc-act="flow" data-folio="You can check our work" aria-labelledby="check-h">
   <div class="duo">
     <h2 class="h-serif" id="check-h">You can check our work</h2>
     <div class="body">
-      <p>The assistant we set up for people is Crads-AI. Our founder built it, he runs his own week on it, and in September he made it free and open source, so every line of it is <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">public on GitHub</a>. It runs on your own server or computer, under your own accounts.</p>
-      <p>What we charge for is our time. The first step is a roadmap: a 30-minute call about where your week goes, a written report on what AI could and couldn&rsquo;t take on, and a second call to go through it (A$250). After the report you can stop there, set it up with us, or have us build it; the prices are on the <a href="/offer">offer page</a>. Projects get a fixed quote in writing before any work starts.</p>
+      <p>The assistant we set up for people is Crads-AI. Our founder built it, he runs his own week on it, and in September 2026 he made it free and open source, so every line of it is <a href="https://github.com/cradsdavis-cell/crads-ai" target="_blank" rel="noopener">public on GitHub</a>. It runs on your own server or computer, under your own accounts.</p>
+      <p>What we charge for is our time. The prices are on the <a href="/offer">offer page</a>, and projects get a fixed quote in writing before any work starts.</p>
     </div>
   </div>
 </section>
@@ -243,10 +217,44 @@
     <h2 class="h-serif" id="rules-h">Three rules we work by</h2>
     <div class="body">
       <ol class="rules">
-        <li>We never hold your assistant&rsquo;s data. It lives in accounts in your name; what you type goes to Claude, on Anthropic&rsquo;s servers.</li>
+        <li>If we set up an AI assistant for you, we never hold its data. It lives in accounts in your name; what you type goes to Claude, on Anthropic&rsquo;s servers.</li>
         <li>AI before you hire, never instead of hiring.</li>
         <li>You sign off everything that goes out in your name.</li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="series" data-sc-act="flow" data-folio="The series" aria-labelledby="series-h">
+  <div class="duo">
+    <h2 class="h-serif" id="series-h">The series, planned for 2027</h2>
+    <div class="body">
+      <p>A lot of people feel like the change happening right now is out of their control, and they&rsquo;re not being asked what they actually want from it all.</p>
+      <p>He has nine questions about what makes people happy and fulfilled, and what they&rsquo;d want from a future where AI goes well. He&rsquo;ll put them to as many different groups as he can and film each one. It&rsquo;s the part of all this he&rsquo;s most interested in.</p>
+      <p>The Thursday letter will say when the first episode is out. <a href="#letter">Get the letter</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="essays" data-sc-act="flow" data-folio="The essays" aria-labelledby="essays-h">
+  <div class="duo">
+    <h2 class="h-serif" id="essays-h">The essays and the Thursday letter</h2>
+    <div class="body">
+      <p>In the episodes he&rsquo;ll just let people talk. What he thinks himself goes in the essays, which he writes with Claude as a drafting partner, and in the Thursday letter. He writes a lot about job loss: what replaces it, and how people find purpose and meaning from there.</p>
+      <p>Four questions run through the essays. Here&rsquo;s an essay to start with on each:</p>
+      <ul class="asks">
+        <li><span>What will we do when AI does the work?</span><a href="/writing/snowball-or-napoleon">Snowball or Napoleon?</a></li>
+        <li><span>Will AI end us?</span><a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a></li>
+        <li><span>Can it be conscious?</span><a href="/writing/what-was-steering">What Was Steering?</a></li>
+        <li><span>Can we trust it?</span><a href="/writing/nice-or-kind">Nice or Kind?</a></li>
+      </ul>
+      <p class="to"><a class="go" href="/writing">All the essays <span aria-hidden="true">&rarr;</span></a></p>
+      <p id="letter">He also sends out <a href="/newsletter">a free letter every Thursday</a>: one essay and three bits of AI news.</p>
+      <form class="letterform" novalidate><label class="sr-only" for="email-about">Email address</label>
+        <input id="email-about" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+        <p class="fstatus" role="status" aria-live="polite"></p></form>
     </div>
   </div>
 </section>
@@ -256,18 +264,8 @@
     <div class="duo">
       <div class="mark"><img src="/assets/leaf-mark.svg" alt="" width="46" height="72"><h2 class="h-serif" id="why-h">Why Restless Optimism</h2></div>
       <div class="body">
-        <p>Our founder has sat in between tech and impact for the last five years. A lot of the purpose-led founders and advocates he meets really don&rsquo;t trust AI, while the equivalent people in tech are unconsciously barrelling towards the edge of a cliff. There are incredibly intelligent, well-meaning people on both sides, and in reality we&rsquo;re all working towards the same thing. He sits in the middle, and that tension is what Restless Optimism is all about, hopeful but realistic.</p>
-        <p>A lot of people feel like the change happening right now is out of their control, and they&rsquo;re not being asked what they actually want from it all. He has nine questions about what makes people happy and fulfilled, and what they&rsquo;d want from a future where AI goes well, and he wants to put them to as many different groups of people as he can. He&rsquo;ll film each group and make it a short episode. It&rsquo;s the part of all this he&rsquo;s most interested in.</p>
-        <p>In the episodes he&rsquo;ll just let people talk. What he thinks himself goes in the essays, which he writes with Claude as a drafting partner, and in the Thursday letter. He writes a lot about job loss: what replaces it, and how people find purpose and meaning from there. Long term, the threat is AI we can&rsquo;t control, and he thinks we need to slow down. He&rsquo;s an optimist anyway. He thinks this can turn out well, and that it&rsquo;s more likely to if more of us understand it and use it with our eyes open.</p>
-        <p>Four questions run through the essays. Here&rsquo;s an essay to start with on each:</p>
-        <ul class="asks">
-          <li><span>What will we do when AI does the work?</span><a href="/writing/snowball-or-napoleon">Snowball or Napoleon?</a></li>
-          <li><span>Will AI end us?</span><a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a></li>
-          <li><span>Can it be conscious?</span><a href="/writing/what-was-steering">What Was Steering?</a></li>
-          <li><span>Can we trust it?</span><a href="/writing/nice-or-kind">Nice or Kind?</a></li>
-        </ul>
-        <p>He also sends out <a href="/newsletter">a free letter every Thursday</a>: one essay and three bits of AI news.</p>
-        <p>The restless part is easier to explain. Physics, satellites, software, ecology, teaching, AI. He&rsquo;s never stayed in one field for long, or one country. Balance is everything, and he&rsquo;s always trying to find it, not by staying fearfully in the middle, but by exploring the edges to their extreme.</p>
+        <p>Long term, the threat is AI we can&rsquo;t control, and he thinks we need to slow down. He&rsquo;s an optimist anyway. He thinks this can turn out well, and that it&rsquo;s more likely to if more of us understand it and use it with our eyes open.</p>
+        <p>The restless part is easier to explain. Physics, satellites, software, ecology, teaching, AI. He&rsquo;s never stayed in one field for long, or one country. Balance is everything, and he&rsquo;s always trying to find it by exploring the edges to their extreme.</p>
         <p class="edge">Look to the edges to find your centre.</p>
         <p class="was">We used to be called Crads-AI. It&rsquo;s the same business, run by the same person. Crads-AI is now the name of the software only, which still lives at <a href="https://crads-ai.com">crads-ai.com</a>.</p>
       </div>
@@ -275,22 +273,12 @@
   </div>
 </section>
 
-<section class="wrap" id="strands" data-sc-act="flow" data-folio="Three strands" aria-labelledby="st-h">
+<section class="wrap" id="outside" data-sc-act="flow" data-folio="Outside the business" aria-labelledby="out-h">
   <div class="duo">
-    <h2 class="h-serif" id="st-h">Three strands, one habit</h2>
+    <h2 class="h-serif" id="out-h">Outside the business</h2>
     <div class="body">
-      <ul class="strands">
-        <li><h3>Putting AI to work</h3>
-          <p>Roadmaps, setups and projects for businesses and organisations. This is the paid work, and it&rsquo;s where we see what AI is doing to people&rsquo;s weeks.</p>
-          <p class="to"><a class="go" href="/offer">Prices <span aria-hidden="true">&rarr;</span></a><a class="go" href="/projects">Projects <span aria-hidden="true">&rarr;</span></a></p></li>
-        <li><h3>Making sense of it</h3>
-          <p>The essays and the Thursday letter on where AI is heading, and a filmed series of interviews we&rsquo;re planning.</p>
-          <p class="to"><a class="go" href="/writing">Writing <span aria-hidden="true">&rarr;</span></a></p></li>
-        <li><h3>Wildly Calm</h3>
-          <p>Small outdoor retreats for men, which our founder co-founded in Sydney in 2025. Three days somewhere wild, something hard to do together, and the honest conversations that come easier afterwards. It runs separately, with its own site.</p>
-          <p class="to"><a class="go" href="https://wildlycalm.org/" target="_blank" rel="noopener">wildlycalm.org <span aria-hidden="true">&rarr;</span></a></p></li>
-      </ul>
-      <p>They can look like three different lives. The habit underneath is the same: go to the edge of something, a hard problem or a cold river, and come back steadier.</p>
+      <p>He co-founded Wildly Calm in Sydney in 2025: small outdoor retreats for men. Three days somewhere wild, something hard to do together, and the honest conversations that come easier afterwards. It runs separately, with its own site.</p>
+      <p class="to"><a class="go" href="https://wildlycalm.org/" target="_blank" rel="noopener">wildlycalm.org <span aria-hidden="true">&rarr;</span></a></p>
       <p>He&rsquo;s climbed since he was six, and in 2021 he was part of the British Alpine Club team that made the first ascent of Pik Perseverance (4,788m) in Kyrgyzstan.</p>
     </div>
   </div>
@@ -299,6 +287,7 @@
     <div class="act">
       <a class="btn" href="/book/roadmap">Book a roadmap</a>
       <p>For a project, or anything else: <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a></p>
+      <p>If you&rsquo;re curious: <a href="#letter">get the free Thursday letter</a></p>
     </div>
   </div>
   <footer class="foot">
@@ -317,12 +306,14 @@
   <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">About</span></button>
   <ol id="contents" hidden>
     <li><a href="#top">About</a></li>
+    <li><a href="#record">The record</a></li>
     <li><a href="#words">In their words</a></li>
-    <li><a href="#same">Four jobs</a></li>
     <li><a href="#check">You can check our work</a></li>
     <li><a href="#rules">Three rules</a></li>
+    <li><a href="#series">The series</a></li>
+    <li><a href="#essays">The essays</a></li>
     <li><a href="#why">Why Restless Optimism</a></li>
-    <li><a href="#strands">Three strands</a></li>
+    <li><a href="#outside">Outside the business</a></li>
   </ol>
 </nav>
 

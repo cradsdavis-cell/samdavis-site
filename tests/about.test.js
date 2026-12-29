@@ -94,13 +94,17 @@ test('about page has the four main section headings + intro heading', () => {
   const html = decode(readAbout());
   assert.match(html, /<h1\b[^>]*>Meet our founder, Dr Sam Davis\.<\/h1>/, 'expected intro heading');
   const h2s = [...html.matchAll(/<h2\b[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]);
+  // 30 Dec 2026 (Sam: "Draft the fixes", after the outsider audit of About): "Four jobs" folded into the record
+  // rail, "Three strands" went (its first two strands repeated the page; Wildly Calm is "Outside the business"),
+  // and the series and the essays each got a short section of their own.
   const expected = [
     'In their words',
-    'Four jobs, and what came of each',
     'You can check our work',
     'Three rules we work by',
+    'The series, planned for 2027',
+    'The essays and the Thursday letter',
     'Why Restless Optimism',
-    'Three strands, one habit',
+    'Outside the business',
   ];
   for (const h of expected) assert.ok(h2s.includes(h), `expected section heading: ${h}`);
   assert.deepStrictEqual(h2s.filter((h) => expected.includes(h)), expected, 'sections in this order');
@@ -176,9 +180,16 @@ test('about page intro section renders with sibling-page pointers', () => {
   const h = decode(readAbout());
   const intro = section(h, 'top');
   assert.ok(intro, 'expected intro section');
-  assert.match(intro, /He's Welsh \(Caradog is his middle name\)/,
+  // 30 Dec 2026: the first screen says what he is about (the audit found the page read as a CV for four screens
+  // before it said so); the Welsh line and the scientist line open the record, straight under it.
+  assert.match(intro, /He runs Restless Optimism, where he helps purpose-led businesses get more out of AI/,
+    'the line under the heading is about him, in his own LinkedIn sentence');
+  assert.match(intro, /He sits in the middle, and that tension is what Restless Optimism is all about, hopeful but realistic\./,
+    'the first screen carries the tension');
+  const record = section(h, 'record');
+  assert.match(record, /He's Welsh \(Caradog is his middle name\)/,
     'expected the Welsh identity line');
-  assert.match(intro, /He trained as a scientist first\./, 'expected the scientist-first line');
+  assert.match(record, /He trained as a scientist first\./, 'expected the scientist-first line');
   const body = h.slice(h.indexOf('</header>'), h.indexOf('<footer'));
   assert.match(body, /href="\/offer"/, 'expected /offer sibling link');
   assert.match(body, /href="\/projects"/, 'expected /projects sibling link');
@@ -191,9 +202,9 @@ test('the proof strip sits straight after the intro, and the CTA goes to the roa
   const h = readAbout();
   const intro = h.indexOf('</section>', h.indexOf('id="top"'));
   const strip = h.indexOf('<section class="words"');
-  const record = h.indexOf('id="same"');
-  assert.ok(intro > -1 && strip > -1 && record > -1, 'intro, quotes and the Four jobs record all exist');
-  assert.ok(intro < strip && strip < record, 'testimonials must come after the intro and before the career record');
+  const record = h.indexOf('id="check"'); // the Four jobs ledger sat here until 30 Dec 2026
+  assert.ok(intro > -1 && strip > -1 && record > -1, 'intro, quotes and the check-our-work section all exist');
+  assert.ok(intro < strip && strip < record, 'testimonials must come after the intro and the record, and before the rest');
   const between = h.slice(intro, strip).match(/<section\b[^>]*>/g) || [];
   assert.ok(between.length <= 1 && between.every((s) => /id="record"/.test(s)),
     'only the record rail may sit between the intro and the quotes');
@@ -239,28 +250,37 @@ test('about page renders the real-testimonials proof strip anchor', () => {
 // Applications Catapult, Apadmi, ESA, Harrow Bangkok). The accordion is gone;
 // the career record on the new page is the Four jobs ledger, oldest first.
 // The fuller record moved to /projects.
-test('the Four jobs ledger renders 4 rows in chronological order', () => {
-  const same = section(decode(readAbout()), 'same');
-  assert.ok(same, 'expected the Four jobs section');
-  const rows = [...same.matchAll(/<li><span class="n">(\d\d)<\/span><div><h3>([^<]+)<\/h3><span class="meta">([^<]+)<\/span>/g)]
-    .map((m) => [m[1], m[2], m[3]]);
-  assert.deepStrictEqual(rows, [
-    ['01', 'European Space Agency', '2019'],
-    ['02', 'Alan Turing Institute', '2022'],
-    ['03', 'University of Sydney', '2023 to 2025'],
-    ['04', 'Small businesses', '2025 to now'],
-  ]);
-  assert.match(same, /href="\/projects"/, 'the ledger points to the fuller record on /projects');
+//
+// 30 Dec 2026 (Sam: "Draft the fixes"): the audit found the same facts two and three times over (the space
+// agency in the intro, in the rail and in the ledger). The ledger folded into the rail, so there is one record:
+// each job once, with what came of it, and the pointer to the fuller record on /projects.
+test('the record is one list: each job once, with what came of it', () => {
+  const h = decode(readAbout());
+  assert.strictEqual(section(h, 'same'), null, 'the Four jobs ledger is gone');
+  const rail = section(h, 'record');
+  const facts = [...rail.matchAll(/<li><strong>([^<]+)<\/strong>/g)].map((m) => m[1]);
+  assert.deepStrictEqual(facts, ['Samuel Caradog Davis', 'PhD · University of Sydney', 'First Class MPhys · Manchester',
+    'European Space Agency', 'Alan Turing Institute', 'University of Sydney', 'Eight paying clients', 'Crads-AI']);
+  assert.match(rail, /The team asked him to write his method up as a paper/);
+  assert.match(rail, /for Cefas, the UK government's fisheries science agency/);
+  assert.match(rail, /wrote the full exam/);
+  assert.match(rail, /after eight founders in The Impact Collab's Expert Pod in 2025/);
+  assert.match(rail, /The free, open-source AI assistant he built/, 'the tile says what Crads-AI is');
+  assert.match(rail, /href="\/projects"/, 'the record points to the fuller record on /projects');
+  const body = h.slice(h.indexOf('</header>'), h.indexOf('<footer'));
+  for (const once of ['European Space Agency', 'Alan Turing Institute', 'ight paying clients']) {
+    assert.strictEqual(body.split(once).length - 1, 1, `${once}: said once on the page`);
+  }
 });
 
 // Was: Wildly Calm in an accordion row carrying a "Side practice" badge
 // (class side-practice-label). It is now the third strand; what the badge
 // said is said in a sentence: it runs separately, with its own site.
+// 30 Dec 2026: the strands section went; Wildly Calm and the climbing are "Outside the business".
 test('side practice block contains Wildly Calm with label', () => {
-  const strands = section(decode(readAbout()), 'strands');
-  assert.ok(strands, 'expected the strands section');
-  const row = (strands.match(/<li><h3>Wildly Calm<\/h3>[\s\S]*?<\/li>/) || [])[0];
-  assert.ok(row, 'expected Wildly Calm');
+  const row = section(decode(readAbout()), 'outside');
+  assert.ok(row, 'expected the Outside the business section');
+  assert.match(row, /He co-founded Wildly Calm in Sydney in 2025: small outdoor retreats for men\./, 'expected Wildly Calm');
   assert.match(row, /It runs separately, with its own site\./, 'expected it marked as separate from the business');
   assert.match(row, /href="https:\/\/wildlycalm\.org\/?"/, 'expected the link to its own site');
 });
@@ -342,4 +362,36 @@ test('About asks the same four questions as the Writing page, each linked to the
   assert.deepEqual(asks.map((m) => m[1]), questions);
   const firsts = [...start.matchAll(/Start with[\s\S]*?writing\/([a-z-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(asks.map((m) => m[2]), firsts);
+});
+
+// 30 Dec 2026 (Sam: "Don't say 'We' if it is just me"): on About, "we" is for what the business does with clients.
+// The series, the essays and his life outside the business are his, so those sections say "he".
+test('About says "we" only for the business', () => {
+  const h = decode(readAbout());
+  for (const id of ['series', 'essays', 'outside']) {
+    // the four essay questions say "we" for all of us ("Can we trust it?"); they are not about him
+    // (the close and the footer sit inside the last section, and speak for the business)
+    const text = section(h, id).split('<div class="close">')[0].replace(/<ul class="asks">[\s\S]*?<\/ul>/, ' ').replace(/<[^>]+>/g, ' ');
+    assert.deepStrictEqual(text.match(/\b(we|we've|we're|our(?! founder))\b/gi) || [], [], `${id}: nothing of his alone is said as "we"`);
+  }
+  assert.ok(!/we're planning/.test(h), 'the series is his plan');
+});
+
+// 30 Dec 2026: Home's first rule was reworded that day and About's was not. The three rules are one list.
+test('the three rules on About are the three under the prices on Home, word for word', () => {
+  const rules = (html) => [...html.matchAll(/<li>([^<]*(?:never hold its data|before you hire|sign off)[^<]*)<\/li>/g)].map((m) => m[1]);
+  const about = rules(readAbout());
+  assert.strictEqual(about.length, 3);
+  assert.deepStrictEqual(about, rules(fs.readFileSync(path.join(ROOT, 'home', 'index.html'), 'utf8')));
+});
+
+// 30 Dec 2026: the page closed on the roadmap alone, after four sections for the reader who came for the writing.
+test('About has a way out for each reader: the roadmap, and the Thursday letter', () => {
+  const h = readAbout();
+  assert.match(section(h, 'essays'), /<p id="letter">[\s\S]*?<form class="letterform"/, 'the letter can be joined on the page');
+  const close = h.slice(h.indexOf('<div class="close">'), h.indexOf('<footer'));
+  assert.match(close, /href="\/book\/roadmap"/);
+  assert.match(close, /href="#letter"/);
+  assert.match(section(h, 'series'), /The Thursday letter will say when the first episode is out\./, 'the series says how to follow it');
+  assert.match(section(h, 'check'), /in September 2026 he made it free and open source/, 'the date carries its year');
 });
