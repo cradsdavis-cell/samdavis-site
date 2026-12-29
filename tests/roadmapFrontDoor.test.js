@@ -161,7 +161,10 @@ test('the writing side is headed by the AI conversation line, and Home keeps it 
   assert.match(writing, /<h1[^>]*id="w-h"[^>]*>Let(?:'|’|&rsquo;)s go deep into the AI conversation: technically, economically, politically and philosophically\.<\/h1>/);
   const home = read('home/index.html');
   // 13 Dec 2026 (Sam): the third door is a door to the Writing page, not a sign-up box, so it carries the line in short.
-  assert.match(home, /Go deep into the AI conversation with us: essays, the <b>free<\/b> Thursday letter and, soon, a podcast\./);
+  // 30 Dec 2026 (Sam): the door now says what we write about and that we want to ask people what they'd want; the
+  // podcast and the filmed series are both named as not out yet.
+  assert.match(home, /There are essays and a <b>free<\/b> letter every Thursday\. A podcast is on the way, and we(?:'|’|&rsquo;)re planning a filmed series\./);
+  assert.match(writing, /<aside class="pod" id="series"[^>]*>\s*<p class="eyebrow">The series<\/p>\s*<h2 id="sr-h">Planned for 2027\.<\/h2>/, 'the filmed series has its own place, beside the podcast, and no date');
   assert.match(writing, /<aside class="pod" id="podcast"[^>]*>\s*<p class="eyebrow">The podcast<\/p>\s*<h2 id="p-h">Coming soon\.<\/h2>/, 'the Writing page holds a place for the podcast (Sam, 13 Dec 2026)');
   const h1 = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
   assert.ok(!/AI conversation/.test(h1), 'not the front page headline');

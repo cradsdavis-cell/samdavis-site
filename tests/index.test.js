@@ -45,7 +45,7 @@ test('the head names Restless Optimism and its own address', () => {
   assert.ok(head.includes('<title>Restless Optimism: putting AI to work, by Dr Sam Davis</title>'), 'title (Sam, 3 Dec 2026: the brand and the byline; 5 Dec: and what we do, between them)');
   assert.ok(head.includes('<link rel="canonical" href="https://restlessoptimism.com">'));
   const desc = head.match(/<meta name="description" content="([^"]*)">/)[1];
-  assert.match(desc, /^We work out where AI can help in your business, and build it with you\./, 'the headline sentence, as on the page (Sam, 6 Dec 2026)');
+  assert.match(desc, /^We help purpose-led businesses get more out of AI\./, 'the first half of the headline, as on the page (Sam, 6 Dec 2026; the headline itself changed 30 Dec 2026)');
   assert.match(desc, /[Oo]ur founder, Dr Sam Davis/, 'the site says "we", and Sam is "our founder" (Sam, 4 Dec 2026)');
   assert.ok(!/coach/i.test(desc), 'no coaching framing in the description');
   assert.ok(!/crads-ai\.com/.test(head), 'nothing in the head points at the old address');
@@ -55,8 +55,13 @@ test('the opening says what we do with a business and what we write, and keeps p
   const start = section('start');
   // Sam, 6 Dec 2026, after Brian Lamy's read: the 4 Dec sentence with its two vague phrases made concrete,
   // and no founder CV on the first screen (it lives on About).
-  assert.match(start, /<h1[^>]*>We work out where AI can help in your business, and build it with you\. For everyone else, we write about where it(?:'|’|&rsquo;)s heading\.<\/h1>/);
-  assert.match(start, /<p class="lede">Start with two short calls and a written report, bring us a project, or just read along\.<\/p>/);
+  // Sam, 30 Dec 2026 (the vision he confirmed that day): the headline names purpose-led businesses, and the line
+  // under it says what we do with an owner and that we think AI is moving too fast, before the three ways in.
+  assert.match(start, /<h1[^>]*>We help purpose-led businesses get more out of AI, and we write about where it(?:'|’|&rsquo;)s all heading\.<\/h1>/);
+  assert.match(text(start), /We also think AI is moving too fast, which is what a lot of the writing is about\. Start with two short calls and a written report, bring us a project, or just read along\./);
+  // 30 Dec 2026: two labels group the doors, the paid work and the writing.
+  assert.match(start, /<p class="grp eyebrow">Using AI in your work<\/p>\s*<article class="door">/);
+  assert.match(start, /<p class="grp grp-b eyebrow">Where it(?:'|’|&rsquo;)s all heading<\/p>\s*<article class="door">\s*<h2>Worried about AI, or just curious\?<\/h2>/);
   assert.ok(!/trained as a scientist/.test(start), 'the founder CV is not on the first screen');
   // The roadmap as it runs (public-copy-claims): everything that's slow or stuck, never one thing.
   assert.match(start, /Start with an hour on everything that's slow or stuck\./);
@@ -92,7 +97,7 @@ test('four doors on the first screen: three boxes that each go to their own page
   // Sam, 13 Dec 2026, the questions: "Not sure where to start?" and "Have a clear project but no time?", then
   // "Keep these questions but be clear underneath who it's for too", then "Maybe 'Not sure where AI can help?'
   // 'Have a clear project?'".
-  const want = [['Not sure where AI can help?', 'For business owners', '/book/roadmap'], ['Have a clear project?', 'For teams and organisations', '/projects'], ['Curious where AI is heading?', 'For everyone', '/writing']];
+  const want = [['Not sure where AI can help?', 'For business owners', '/book/roadmap'], ['Have a clear project?', 'For teams and organisations', '/projects'], ['Worried about AI, or just curious?', 'For everyone', '/writing']];
   doors.forEach((d, i) => {
     assert.ok(d.includes(`<h2>${want[i][0]}</h2>`), `door ${i + 1} is headed by the reader's question`);
     const who = d.indexOf(`<p class="who eyebrow">${want[i][1]}</p>`);

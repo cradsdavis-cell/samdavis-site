@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Restless Optimism: putting AI to work, by Dr Sam Davis</title>
 <link rel="canonical" href="https://restlessoptimism.com">
-<meta name="description" content="We work out where AI can help in your business, and build it with you. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.">
+<meta name="description" content="We help purpose-led businesses get more out of AI. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.">
 <link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -63,7 +63,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 }
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,500px);gap:clamp(40px,6vw,88px);align-items:end;padding-top:clamp(28px,4.5vh,48px)}
 .hero h1{font-size:clamp(34px,3.25vw,47px);line-height:1.08;margin:20px 0 22px;max-width:15.5em;text-wrap:balance}
-.lede{font-size:19.5px;line-height:1.55;color:var(--soft);max-width:31em;margin:0;text-wrap:pretty}
+.lede{font-size:19.5px;line-height:1.55;color:var(--soft);max-width:38em;margin:0;text-wrap:pretty}
 .plate{position:relative;overflow:hidden;aspect-ratio:5/4;background:var(--paper);margin:0}
 .plate img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;object-position:48% 50%;display:block}
 .plate figcaption{position:absolute;left:12px;bottom:10px;font:500 10.5px var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.82);text-shadow:0 1px 6px rgba(0,0,0,.5)}
@@ -71,15 +71,19 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 .branch svg{position:absolute;left:0;top:0;overflow:visible}
 .branch .trace{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .branch .ring{fill:var(--bone);stroke:var(--amb);stroke-width:2}
-.doorset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.doorset{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+/* two labels say which doors are the paid work and which is the writing (Sam, 30 Dec 2026). On a wide screen they sit
+   inside the tree, beside the first and third drops, so they cost no height and the rings still land on the doors */
+.grp{position:absolute;z-index:3;left:41px;bottom:calc(100% + 11px);color:var(--soft);white-space:nowrap}
+.grp-b{left:calc((100% + 22px) * 2 / 3 + 41px)}
 /* each door is one box: who it is for, where it goes, one line, one solid button. The whole box is the link
    (Sam, 13 Dec 2026: "the doors need to be clearer. It needs to be really obvious", then "cleaner and more obvious ... what to do") */
 .door{position:relative;display:flex;flex-direction:column;background:var(--paper);border-top:2px solid var(--ink);padding:24px 26px 26px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 /* the sign is the reader's own question; who it is for sits straight under it (Sam, 13 Dec 2026: "Keep these questions but be clear underneath who it's for too") */
 .door h2{font-family:var(--serif);font-variation-settings:'opsz' 48,'SOFT' 40;font-weight:600;font-size:27px;line-height:1.12;letter-spacing:-.018em;margin:0 0 10px}
 .door .who{margin:0 0 12px}
-/* where a question runs to two lines (narrower laptops) the who-lines still sit level */
-@media (min-width:901px) and (max-width:1359px){.door h2{min-height:2.24em;display:flex;align-items:flex-end}}
+/* the third question runs to two lines at every desktop width (30 Dec 2026), so the who-lines are kept level everywhere */
+@media (min-width:901px){.door h2{min-height:2.24em;display:flex;align-items:flex-end}}
 .door .price{font:15px/1.55 var(--sans);color:var(--soft);margin:0 0 22px}
 .door .price b{font-weight:600;color:var(--ink)}
 .door .btn{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding:14px 18px;background:var(--ink);color:var(--bone);font:600 15.5px/1.2 var(--sans);text-decoration:none}
@@ -98,7 +102,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 .sidedoor .to span{display:inline-block;transition:transform .2s ease}
 @media (hover:hover){.sidedoor:hover .shot{transform:rotate(-1deg) translateY(-8px)} .sidedoor:hover .to span{transform:translateX(4px)}}
 /* on a laptop-height screen the photo and the line give up a little room, so all four doors sit on the first screen */
-@media (min-width:901px) and (max-height:960px){ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,420px)} .branch{height:44px;margin-top:22px} .start{padding-bottom:22px} .door{padding:18px 24px 22px} .door h2{font-size:25px} .door .who{margin-bottom:10px} .door .price{margin-bottom:16px} .door .btn{padding:12px 18px} .sidedoor{height:76px;margin-top:18px} }
+@media (min-width:901px) and (max-height:960px){ .hero{grid-template-columns:minmax(0,1fr) minmax(300px,384px)} .branch{height:44px;margin-top:22px} .start{padding-bottom:20px} .door{padding:16px 24px 20px} .door h2{font-size:25px} .door .who{margin-bottom:10px} .door .price{margin-bottom:14px} .door .btn{padding:12px 18px} .sidedoor{height:76px;margin-top:14px} }
 .nb{white-space:nowrap}
 .letterform{display:flex;max-width:340px;flex-wrap:wrap}
 .letterform input[type=email]{flex:1;min-width:0;font:14px var(--sans);padding:10px 12px;border:1px solid var(--line);border-right:0;background:#fff;color:var(--ink);border-radius:0}
@@ -192,6 +196,8 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   .hero .plate{order:1;margin-top:34px}
   .branch{display:none}
   .doorset{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .grp{position:static;white-space:normal}
+  .grp-b{margin-top:14px}
   .door{padding:20px 20px 20px}
   .door h2{font-size:25px}
   .door .price{margin-bottom:18px}
@@ -221,7 +227,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 <meta property="og:site_name" content="Restless Optimism">
 <meta property="og:url" content="https://restlessoptimism.com">
 <meta property="og:title" content="Restless Optimism: putting AI to work, by Dr Sam Davis">
-<meta property="og:description" content="We work out where AI can help in your business, and build it with you. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.">
+<meta property="og:description" content="We help purpose-led businesses get more out of AI. Our founder, Dr Sam Davis, writes a free letter every Thursday on where AI is heading.">
 <meta property="og:image" content="https://restlessoptimism.com/assets/og-restless-optimism.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -250,7 +256,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   "url": "https://restlessoptimism.com",
   "logo": "https://restlessoptimism.com/assets/leaf-mark.svg",
   "image": "https://restlessoptimism.com/assets/og-restless-optimism.jpg",
-  "description": "We work out where AI can help in your business, and build it with you.",
+  "description": "We help purpose-led businesses get more out of AI.",
   "founder": { "@id": "https://restlessoptimism.com/#sam-davis" },
   "sameAs": [
     "https://www.linkedin.com/company/restless-optimism"
@@ -314,13 +320,14 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   </header>
   <div class="hero">
     <div>
-      <h1 class="h-serif" id="hero-h">We work out where AI can help in your business, and build it with you. For everyone else, we write about where it&rsquo;s heading.</h1>
-      <p class="lede">Start with two short calls and a written report, bring us a project, or just read along.</p>
+      <h1 class="h-serif" id="hero-h">We help purpose-led businesses get more out of AI, and we write about where it&rsquo;s all heading.</h1>
+      <p class="lede">Most of the owners we talk to already use AI, but it doesn&rsquo;t know their business, so we sit down with them and go through what&rsquo;s eating their week. We also think AI is moving too fast, which is what a lot of the writing is about. Start with two short calls and a written report, bring us a project, or just read along.</p>
     </div>
     <figure class="plate"><img data-sc-parallax="-0.5" src="/assets/hero-presenting.jpg" alt="Sam Davis presenting at a lectern" width="650" height="520"></figure>
   </div>
   <div class="branch" aria-hidden="true"><svg id="tree"></svg></div>
   <div class="doorset">
+    <p class="grp eyebrow">Using AI in your work</p>
     <article class="door">
       <h2>Not sure where AI can help?</h2>
       <p class="who eyebrow">For business owners</p>
@@ -333,10 +340,11 @@ p,li,figcaption,blockquote{text-wrap:pretty}
       <p class="price">Tell us what it is and when it has to work. A 30-minute call, then <b>a fixed quote in writing</b> before any work starts.</p>
       <a class="btn" href="/projects">See our projects <span aria-hidden="true">&rarr;</span></a>
     </article>
+    <p class="grp grp-b eyebrow">Where it&rsquo;s all heading</p>
     <article class="door">
-      <h2>Curious where AI is heading?</h2>
+      <h2>Worried about AI, or just curious?</h2>
       <p class="who eyebrow">For everyone</p>
-      <p class="price">Go deep into the AI conversation with us: essays, the <b>free</b> Thursday letter and, soon, a podcast.</p>
+      <p class="price">We write a lot about what happens to jobs, and we want to ask people what they&rsquo;d want from a future where AI goes well. There are essays and a <b>free</b> letter every Thursday. A podcast is on the way, and we&rsquo;re planning a filmed series.</p>
       <a class="btn" href="/writing">Read and subscribe <span aria-hidden="true">&rarr;</span></a>
     </article>
   </div>
