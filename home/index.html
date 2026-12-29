@@ -196,6 +196,9 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   .hero .plate{order:1;margin-top:34px}
   .branch{display:none}
   .doorset{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  /* on a phone the line under the headline is its last sentence only, so the first door stays on the first screen
+     (Sam, 30 Dec 2026: "Fix the phone first"; the rule itself is his, 5 Dec) */
+  .lede .more{display:none}
   .grp{position:static;white-space:normal}
   .grp-b{margin-top:14px}
   .door{padding:20px 20px 20px}
@@ -320,8 +323,8 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   </header>
   <div class="hero">
     <div>
-      <h1 class="h-serif" id="hero-h">We help purpose-led businesses get more out of AI, and we write about where it&rsquo;s all heading.</h1>
-      <p class="lede">Most of the owners we talk to already use AI, but it doesn&rsquo;t know their business, so we sit down with them and go through what&rsquo;s eating their week. We also think AI is moving too fast, which is what a lot of the writing is about. Start with two short calls and a written report, bring us a project, or just read along.</p>
+      <h1 class="h-serif" id="hero-h">We help <span class="nb">purpose-led</span> businesses get more out of AI, and we write about where it&rsquo;s all heading.</h1>
+      <p class="lede"><span class="more">Most of the owners we talk to already use AI, but it doesn&rsquo;t know their business, so we sit down with them and go through what&rsquo;s eating their week. We also think AI is moving too fast, which is what a lot of the writing is about.</span> Start with two short calls and a written report, bring us a project, or just read along.</p>
     </div>
     <figure class="plate"><img data-sc-parallax="-0.5" src="/assets/hero-presenting.jpg" alt="Sam Davis presenting at a lectern" width="650" height="520"></figure>
   </div>

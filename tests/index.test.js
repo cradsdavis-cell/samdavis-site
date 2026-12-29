@@ -57,8 +57,11 @@ test('the opening says what we do with a business and what we write, and keeps p
   // and no founder CV on the first screen (it lives on About).
   // Sam, 30 Dec 2026 (the vision he confirmed that day): the headline names purpose-led businesses, and the line
   // under it says what we do with an owner and that we think AI is moving too fast, before the three ways in.
-  assert.match(start, /<h1[^>]*>We help purpose-led businesses get more out of AI, and we write about where it(?:'|’|&rsquo;)s all heading\.<\/h1>/);
+  assert.match(start, /<h1[^>]*>We help <span class="nb">purpose-led<\/span> businesses get more out of AI, and we write about where it(?:'|’|&rsquo;)s all heading\.<\/h1>/);
   assert.match(text(start), /We also think AI is moving too fast, which is what a lot of the writing is about\. Start with two short calls and a written report, bring us a project, or just read along\./);
+  // 30 Dec 2026 (Sam: "Fix the phone first"): on a phone only the last sentence shows, so the first door is not pushed down.
+  assert.match(start, /<p class="lede"><span class="more">Most of the owners[\s\S]*?<\/span> Start with two short calls/);
+  assert.match(html, /@media \(max-width:900px\)\{[\s\S]*?\.lede \.more\{display:none\}/);
   // 30 Dec 2026: two labels group the doors, the paid work and the writing.
   assert.match(start, /<p class="grp eyebrow">Using AI in your work<\/p>\s*<article class="door">/);
   assert.match(start, /<p class="grp grp-b eyebrow">Where it(?:'|’|&rsquo;)s all heading<\/p>\s*<article class="door">\s*<h2>Worried about AI, or just curious\?<\/h2>/);
