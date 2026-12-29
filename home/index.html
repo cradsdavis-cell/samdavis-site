@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/scrollcraft.css">
-<link rel="stylesheet" href="/range.css">
 <style>
 /* ---------------------------------------------------------------- tokens */
 :root{
@@ -128,7 +127,34 @@ p,li,figcaption,blockquote{text-wrap:pretty}
 
 /* ------------------------------------------------ 3. the doors in full */
 
-/* 4. the range (a deck of full-screen prints): /range.css and /range.js, shared with the Projects page */
+/* 2. why, and the series beside it */
+.why{padding:clamp(64px,10vh,112px) 0;background:var(--bone)}
+.whygrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,6vw,96px);align-items:start}
+.why .say{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:500;font-size:clamp(21px,1.75vw,26px);line-height:1.42;letter-spacing:-.008em;margin:22px 0 28px;max-width:31em;text-wrap:pretty}
+.series{background:var(--paper);border-top:2px solid var(--ink);padding:26px 28px 28px}
+.series .lead{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:21px;line-height:1.3;letter-spacing:-.012em;color:var(--ink);margin:14px 0}
+.series p{font:15.5px/1.6 var(--sans);color:var(--soft);margin:0 0 14px}
+.series p:last-child{margin:0}
+.series p.eyebrow{font:600 11.5px/1.3 var(--sans);color:var(--amb-ink);margin:0}
+/* 4. the range as one strip of eight small prints; the full deck is on the Projects page (/range.css, /range.js) */
+.strip{padding:0 0 clamp(64px,9vh,96px);background:var(--paper)}
+.strip .wrap>.striphead{padding-top:28px;border-top:1px solid var(--line)}
+.striphead{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap}
+.prints{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px}
+.prints a{display:block;text-decoration:none;color:var(--ink)}
+.prints img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--ink)}
+.prints .stop{display:block;margin-top:10px;font:600 10px/1.35 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.prints .stop i{font-style:normal;color:var(--amb-ink);margin-right:6px}
+.prints b{display:block;margin-top:4px;font:600 14.5px/1.25 var(--serif)}
+.prints a:hover b,.prints a:focus-visible b{color:var(--amb-ink)}
+.pcredit{margin:22px 0 0;font:12px/1.5 var(--sans);color:var(--soft)}
+@media (max-width:1100px){.prints{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px}}
+@media (max-width:900px){
+  .whygrid{grid-template-columns:1fr;gap:34px}
+  .series{padding:22px 20px 24px}
+}
+/* on a phone the eight prints are one row you swipe, so the prices are not pushed down another screen */
+@media (max-width:560px){.prints{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;-webkit-overflow-scrolling:touch} .prints li{flex:0 0 44%;scroll-snap-align:start}}
 
 /* ------------------------------------------------------- 5. order form */
 .order{padding:clamp(88px,13vh,132px) 0 0;background:var(--bone)}
@@ -324,7 +350,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   <div class="hero">
     <div>
       <h1 class="h-serif" id="hero-h">We help <span class="nb">purpose-led</span> businesses get more out of AI, and we write about where it&rsquo;s all heading.</h1>
-      <p class="lede"><span class="more">Most of the owners we talk to already use AI, but it doesn&rsquo;t know their business, so we sit down with them and go through what&rsquo;s eating their week. We also think AI is moving too fast, which is what a lot of the writing is about.</span> Start with two short calls and a written report, bring us a project, or just read along.</p>
+      <p class="lede"><span class="more">Most of the owners we talk to already use AI, but it doesn&rsquo;t know their business, so we sit down with them and go through what&rsquo;s eating their week.</span> Start with two short calls and a written report, bring us a project, or just read along.</p>
     </div>
     <figure class="plate"><img data-sc-parallax="-0.5" src="/assets/hero-presenting.jpg" alt="Sam Davis presenting at a lectern" width="650" height="520"></figure>
   </div>
@@ -347,7 +373,7 @@ p,li,figcaption,blockquote{text-wrap:pretty}
     <article class="door">
       <h2>Worried about AI, or just curious?</h2>
       <p class="who eyebrow">For everyone</p>
-      <p class="price">We write a lot about what happens to jobs, and we want to ask people what they&rsquo;d want from a future where AI goes well. There are essays and a <b>free</b> letter every Thursday. A podcast is on the way, and we&rsquo;re planning a filmed series.</p>
+      <p class="price">Essays and a <b>free</b> letter every Thursday on where AI is heading and what happens to jobs. A podcast is on the way.</p>
       <a class="btn" href="/writing">Read and subscribe <span aria-hidden="true">&rarr;</span></a>
     </article>
   </div>
@@ -358,7 +384,28 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   </a>
 </section>
 
-<!-- 2. PROOF: the clients' own words, then the partners -->
+
+
+</main>
+
+<!-- 2. WHY: what Restless Optimism is about, and the series (30 Dec 2026: an outsider could not find either on this page) -->
+<section class="why" id="why" data-sc-act="flow" data-folio="Why Restless Optimism" aria-labelledby="why-h">
+  <div class="wrap whygrid">
+    <div>
+      <h2 class="eyebrow" id="why-h">Why Restless Optimism</h2>
+      <p class="say">Our founder has sat in between tech and impact for the last five years. A lot of purpose-led people really don&rsquo;t trust AI, while the equivalent people in tech are unconsciously barrelling towards the edge of a cliff. He sits in the middle, and that tension is what Restless Optimism is all about.</p>
+      <a class="go" href="/about">More about our founder <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <aside class="series" aria-labelledby="series-h">
+      <p class="eyebrow" id="series-h">The series &middot; planned for 2027</p>
+      <p class="lead">A lot of people feel like they&rsquo;re not being asked what they actually want from AI.</p>
+      <p>Our founder has nine questions about what makes people happy, and what they&rsquo;d want from a future where AI goes well. He&rsquo;ll put them to as many different groups as he can and film each one.</p>
+      <p>The Thursday letter will say when the first episode is out. <a class="go" href="#order">Get the letter <span aria-hidden="true">&rarr;</span></a></p>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. PROOF: the clients' own words, then the partners -->
 <section class="voices" id="voices" data-sc-act="flow" data-folio="In their words" aria-labelledby="voices-h">
   <div class="wrap">
     <h2 class="eyebrow" id="voices-h">In their words</h2>
@@ -385,88 +432,28 @@ p,li,figcaption,blockquote{text-wrap:pretty}
   </div>
 </section>
 
-<!-- 3. THE RANGE: eight photographs as a deck of prints, sifted through one at a time -->
-<section class="range" id="range" data-sc-act="pin" data-sc-span="9.8" data-folio="The range" aria-labelledby="range-h">
-  <div class="rstage" data-sc-stage>
-    <h2 class="sr-only" id="range-h">The range: projects from orbit to a bookshelf</h2>
-
-    <figure class="rf" data-iw="1400" data-ih="1400" data-earth="1">
-      <div class="cam"><img data-src="/assets/f1-earth.webp" alt="The Earth from space, with Australia in daylight" width="1400" height="1400" decoding="async"><canvas class="orbit" aria-hidden="true"></canvas></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>01</i>Orbit &middot; European Space Agency</p>
-        <h3>FLEX satellite</h3>
-        <p class="cap">Summer 2019: our founder, aged 22, at the European Space Agency. The job was to work out how much fuel this satellite would need to last its whole mission.</p>
-      </div><p class="credit">Earth: NASA EPIC</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.55">
-      <div class="cam"><img data-src="/assets/f1b-antenna.webp" alt="A flat antenna panel: small gold squares in curved rows on a dark circuit board" width="2752" height="1536" decoding="async"></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>02</i>One panel &middot; Satellite Catapult</p>
-        <h3>Antenna array optimisation</h3>
-        <p class="cap">2021, six months at the Satellite Applications Catapult. Lots of small antennas can work as one, and where each one sits changes the beam. We taught ourselves the physics, then wrote a genetic algorithm to search the layouts, because trying every one would take ten times the age of the Universe.</p>
-      </div><p class="credit">Generated image</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.36">
-      <div class="cam"><img data-src="/assets/f2-nsw.webp" alt="Eucalyptus forest at dusk in New South Wales, a koala asleep in the fork of a tall gum" width="2752" height="1536" decoding="async"></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>03</i>New South Wales &middot; the PhD</p>
-        <h3>Species distribution modelling</h3>
-        <p class="cap">Half of our founder&rsquo;s PhD came down to one question: how patchy can wildlife records get before a map made from them lies to you? We tested it on more than 400 real datasets.</p>
-      </div><p class="credit">Generated image</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="1200" data-ih="1200" data-ay="0.556" data-plume="0.701 0.653" data-crop-x="0.701">
-      <div class="cam"><img data-src="/assets/f3-reef.webp" alt="The Great Barrier Reef seen from orbit" width="1200" height="1200" decoding="async"><canvas class="plume" aria-hidden="true"></canvas></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>04</i>The sea &middot; the PhD</p>
-        <h3>Marine cloud brightening</h3>
-        <p class="cap">Then the other half. A boat off the Great Barrier Reef, spraying a fine mist of seawater to brighten clouds and shade the coral. The mist spread wider than any of the land-based rules said it would.</p>
-      </div><p class="credit">Reef: NASA/GSFC/LaRC/JPL, MISR Team &middot; plume drawn for illustration</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.73">
-      <div class="cam"><img data-src="/assets/f4-seabed.webp" alt="Sea pens standing in soft mud on the seabed, lit by a survey camera" width="2752" height="1536" decoding="async"></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>05</i>The seabed &middot; Alan Turing Institute</p>
-        <h3>Sea pen detection</h3>
-        <p class="cap">December 2022, one week at the Alan Turing Institute. A team of ten taught a computer to find sea pens in murky seabed video for Cefas, the UK government&rsquo;s marine science agency. Our job was keeping five teams of AI people pointed at what the marine scientists needed.</p>
-      </div><p class="credit">Generated image</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.759">
-      <div class="cam"><img data-src="/assets/f5-vans.webp" alt="Three white vans idling at dawn behind a small commercial kitchen, its back door lit" width="2752" height="1536" decoding="async"></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>06</i>A test business &middot; Greener Edge</p>
-        <h3>Carbon Tracker</h3>
-        <p class="cap">2025, a prototype for Greener Edge, a carbon consultancy in North Wales. You tell it about your day in plain words and it works out the CO&#8322;. One test we gave it: three vans and a kitchen.</p>
-      </div><p class="credit">Generated image</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="2752" data-ih="1536" data-crop-x="0.545">
-      <div class="cam"><img data-src="/assets/f6-box.webp" alt="A small home server on a bookshelf, one green light on, in a lamp-lit living room" width="2752" height="1536" decoding="async"></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>07</i>One machine &middot; now</p>
-        <h3>Crads-AI</h3>
-        <p class="cap">Now. We set up AI assistants for purpose-led businesses, built around the way they already work. Alex Mills: &ldquo;saving myself a good 10 hours a week.&rdquo;</p>
-      </div><p class="credit">Generated image</p></figcaption>
-    </figure>
-
-    <figure class="rf" data-iw="1500" data-ih="1125" data-ay="0.62" data-crop-x="0.62">
-      <div class="cam"><img data-src="/assets/f7-basecamp.webp" alt="Two tents at base camp under a glacier and snow peaks in Kyrgyzstan, evening light" width="1500" height="1125" decoding="async"></div>
-      <figcaption class="rcopy"><div class="scrim"></div><div class="txt">
-        <p class="stop"><i>08</i>The letter &middot; Thursdays</p>
-        <h3>Restless Optimism</h3>
-        <p class="cap">One essay and three bits of AI news, for anyone trying to make sense of where this is going. This photo is from base camp in Kyrgyzstan, in the essay &ldquo;Which love?&rdquo;</p>
-      </div><p class="credit">Photo: Sam Davis</p></figcaption>
-    </figure>
-
-    <div class="rail" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<!-- 4. THE RANGE, as one strip: the eight prints are shown in full on Projects (30 Dec 2026: the deck was 77% of this page) -->
+<section class="strip" id="strip" data-sc-act="flow" data-folio="The range" aria-labelledby="strip-h">
+  <div class="wrap">
+    <div class="striphead">
+      <h2 class="eyebrow" id="strip-h">The range: projects from orbit to a bookshelf</h2>
+      <a class="go" href="/projects#range">See all eight on the Projects page <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <ol class="prints">
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f1-earth.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>01</i>Orbit &middot; European Space Agency</span><b>FLEX satellite</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f1b-antenna.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>02</i>One panel &middot; Satellite Catapult</span><b>Antenna array optimisation</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f2-nsw.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>03</i>New South Wales &middot; the PhD</span><b>Species distribution modelling</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f3-reef.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>04</i>The sea &middot; the PhD</span><b>Marine cloud brightening</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f4-seabed.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>05</i>The seabed &middot; Alan Turing Institute</span><b>Sea pen detection</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f5-vans.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>06</i>A test business &middot; Greener Edge</span><b>Carbon Tracker</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f6-box.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>07</i>One machine &middot; now</span><b>Crads-AI</b></a></li>
+      <li><a href="/projects#range"><img src="/assets/range-thumbs/f7-basecamp.webp" alt="" width="480" height="360" loading="lazy" decoding="async"><span class="stop"><i>08</i>The letter &middot; Thursdays</span><b>Restless Optimism</b></a></li>
+    </ol>
+    <p class="pcredit">Pictures 2, 3, 5, 6 and 7 are generated images. Earth: NASA EPIC. Reef: NASA/GSFC/LaRC/JPL, MISR Team. Base camp: Sam Davis.</p>
   </div>
 </section>
 
-<!-- 4. THE ORDER FORM -->
+<!-- 5. THE ORDER FORM (the footer sits inside it, so it stays last) -->
 <section class="order" id="order" data-sc-act="flow" data-folio="What do you need?" aria-labelledby="order-h">
   <div class="wrap sheet">
     <div>
@@ -515,28 +502,20 @@ p,li,figcaption,blockquote{text-wrap:pretty}
     </div>
   </footer></div>
 </section>
-</main>
 
 <nav class="folio" aria-label="Contents">
   <button type="button" aria-expanded="false" aria-controls="contents"><span class="ftitle">Start here</span></button>
   <ol id="contents" hidden>
     <li><a href="#start">Start here</a></li>
+    <li><a href="#why">Why Restless Optimism</a></li>
     <li><a href="#voices">In their words</a></li>
-    <li><a href="#range">The range</a></li>
+    <li><a href="#strip">The range</a></li>
     <li><a href="#order">What do you need?</a></li>
   </ol>
 </nav>
 
-<script>
-/* Reduced motion: the range does not pin; its eight prints lie one under another, each with its words. */
-(function(){
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var r=document.getElementById('range'); r.setAttribute('data-sc-act','flow'); r.removeAttribute('data-sc-span'); r.classList.add('rm');
-})();
-</script>
 <script src="/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
-<script src="/range.js"></script>
 <script>
 /* ---------------------------------------------------------------------------
    The first screen: one line joins the three doors, drawn from door one across

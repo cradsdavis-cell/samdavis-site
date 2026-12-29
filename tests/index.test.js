@@ -58,7 +58,10 @@ test('the opening says what we do with a business and what we write, and keeps p
   // Sam, 30 Dec 2026 (the vision he confirmed that day): the headline names purpose-led businesses, and the line
   // under it says what we do with an owner and that we think AI is moving too fast, before the three ways in.
   assert.match(start, /<h1[^>]*>We help <span class="nb">purpose-led<\/span> businesses get more out of AI, and we write about where it(?:'|’|&rsquo;)s all heading\.<\/h1>/);
-  assert.match(text(start), /We also think AI is moving too fast, which is what a lot of the writing is about\. Start with two short calls and a written report, bring us a project, or just read along\./);
+  // 30 Dec 2026, later (Sam: "way too wordy", and "Don't say 'We' if it is just me"): the sentence about AI moving too
+  // fast went; it was his own view said as "we".
+  assert.match(text(start), /go through what(?:'|’)s eating their week\. Start with two short calls and a written report, bring us a project, or just read along\./);
+  assert.ok(!/We also think/.test(start), 'no view of our founder\'s said as "we"');
   // 30 Dec 2026 (Sam: "Fix the phone first"): on a phone only the last sentence shows, so the first door is not pushed down.
   assert.match(start, /<p class="lede"><span class="more">Most of the owners[\s\S]*?<\/span> Start with two short calls/);
   assert.match(html, /@media \(max-width:900px\)\{[\s\S]*?\.lede \.more\{display:none\}/);
@@ -118,12 +121,19 @@ test('four doors on the first screen: three boxes that each go to their own page
 });
 
 // "Three ways in" was cut on 5 Dec 2026 (Sam): it repeated the first screen's three doors.
-test('four sections, in order', () => {
-  const ids = ['start', 'voices', 'range', 'order'];
+// 30 Dec 2026 (Sam: "Draft the fixes", after the outsider audit): the deck of eight prints was 77% of the page and the
+// prices sat eleven screens down. Now: why we exist and the series straight under the first screen, the clients' words,
+// the range as one strip that links to Projects, then the order form (last, because the footer sits inside it).
+test('five sections, in order', () => {
+  const ids = ['start', 'why', 'voices', 'strip', 'order'];
   const order = ids.map((id) => body.indexOf(`<section class="${id}`));
   assert.ok(order.every((i) => i > -1), `a section is missing: ${order}`);
   assert.deepStrictEqual([...order].sort((a, b) => a - b), order, 'sections out of order');
-  assert.strictEqual((body.match(/<section\b/g) || []).length, 4, 'four sections, no more');
+  assert.strictEqual((body.match(/<section\b/g) || []).length, 5, 'five sections, no more');
+  const why = section('why');
+  assert.match(why, /He sits in the middle, and that tension is what Restless Optimism is all about\./, 'the About opening, cut down');
+  assert.match(text(why), /nine questions about what makes people happy/, 'the series has its own place');
+  assert.match(why, /planned for 2027/, 'the series is not promised sooner than it is');
   assert.ok(!/id="ways"|href="#ways"/.test(html), 'nothing points at the cut section');
 });
 

@@ -163,7 +163,8 @@ test('the writing side is headed by the AI conversation line, and Home keeps it 
   // 13 Dec 2026 (Sam): the third door is a door to the Writing page, not a sign-up box, so it carries the line in short.
   // 30 Dec 2026 (Sam): the door now says what we write about and that we want to ask people what they'd want; the
   // podcast and the filmed series are both named as not out yet.
-  assert.match(home, /There are essays and a <b>free<\/b> letter every Thursday\. A podcast is on the way, and we(?:'|’|&rsquo;)re planning a filmed series\./);
+  // Later on 30 Dec: the series got its own card under the first screen, so the door went back to one short line.
+  assert.match(home, /<p class="price">Essays and a <b>free<\/b> letter every Thursday on where AI is heading and what happens to jobs\. A podcast is on the way\.<\/p>/);
   assert.match(writing, /<aside class="pod" id="series"[^>]*>\s*<p class="eyebrow">The series<\/p>\s*<h2 id="sr-h">Planned for 2027\.<\/h2>/, 'the filmed series has its own place, beside the podcast, and no date');
   assert.match(writing, /<aside class="pod" id="podcast"[^>]*>\s*<p class="eyebrow">The podcast<\/p>\s*<h2 id="p-h">Coming soon\.<\/h2>/, 'the Writing page holds a place for the podcast (Sam, 13 Dec 2026)');
   const h1 = home.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1];
@@ -239,10 +240,15 @@ test('Projects says "we", never "he"', () => {
 // Sam, 6 Dec 2026: "we" on Home and Websites as on Projects; About stays "he" ("Yes, leave About").
 test('Home and Websites say "we" outside clients\' own words; About keeps "he"', () => {
   const home = read('home/index.html');
-  const deck = home.slice(home.indexOf('<section class="range'), home.indexOf('</section>', home.indexOf('<section class="range')));
-  assert.deepStrictEqual(deck.replace(/<[^>]+>/g, ' ').match(/\b(he|his|him)\b/gi) || [], [], 'the deck captions');
-  assert.match(deck, /We taught ourselves the physics/);
-  assert.match(deck, /Our job was keeping five teams of AI people/);
+  // 30 Dec 2026 (Sam: "Don't say 'We' if it is just me", of "we've sat in between tech and impact"): "we" is for what
+  // the business does with clients; his own history, views and plans are "our founder" and "he". The deck left the home
+  // page the same day (it is on Projects), and the "why" block that took its place is about him, so it says "he".
+  const why = home.slice(home.indexOf('<section class="why'), home.indexOf('</section>', home.indexOf('<section class="why')));
+  assert.deepStrictEqual(why.replace(/<[^>]+>/g, ' ').replace(/&rsquo;/g, '’').match(/\b(we|we’ve|we’re|our(?! founder))\b/gi) || [], [], 'nothing about him alone is said as "we"');
+  assert.match(why, /Our founder has sat in between tech and impact for the last five years\./);
+  const projects = read('projects/index.html');
+  assert.match(projects, /We taught ourselves the physics/);
+  assert.match(projects, /Our job was keeping five teams of AI people/);
   const web = read('websites/index.html');
   const who = web.slice(web.indexOf('id="who"'), web.indexOf('</section>', web.indexOf('id="who"')));
   assert.deepStrictEqual(who.replace(/<[^>]+>/g, ' ').match(/\b(he|his|him)\b/gi) || [], [], 'Websites, who builds it');
