@@ -70,7 +70,10 @@ test('the opening says what we do with a business and what we write, and keeps p
   assert.match(start, /<p class="grp grp-b eyebrow">Where it(?:'|’|&rsquo;)s all heading<\/p>\s*<article class="door">\s*<h2>Worried about AI, or just curious\?<\/h2>/);
   assert.ok(!/trained as a scientist/.test(start), 'the founder CV is not on the first screen');
   // The roadmap as it runs (public-copy-claims): everything that's slow or stuck, never one thing.
-  assert.match(start, /Start with an hour on everything that's slow or stuck\./);
+  // 30 Dec 2026 (outsider audit): "an hour" beside "two 30-minute calls" read as two different things, and nothing on
+  // the first screen said what a roadmap is. The door now names it in one line.
+  assert.match(text(start), /The AI roadmap: two 30-minute calls and a written report on everything that's slow or stuck\./);
+  assert.ok(!/Start with an hour/.test(start), 'no "an hour" beside the two 30-minute calls');
   assert.ok(!/pick one thing/i.test(html), 'never "pick one thing"');
   // 5 Dec 2026 (design loop round 3, Sam's yes): the opening names its reader, the door says what the
   // hour is, and the line under the price is the no-pressure one (it used to announce the next sale).
@@ -81,7 +84,7 @@ test('the opening says what we do with a business and what we write, and keeps p
   // the bar keeps the three stream labels.
   assert.match(start, /<span class="for">If you are curious<\/span>/, 'the bar still says who the writing is for');
   // Sam, 13 Dec 2026: "don't include prices anywhere on these cards". The roadmap's price is in the order form.
-  assert.match(text(start), /Two 30-minute calls and a written report\./);
+  assert.match(start, /<b>two 30-minute calls and a written report<\/b>/);
   const cards = start.slice(start.indexOf('<div class="doorset">'));
   assert.ok(!/A\$|£|&pound;|\$\d/.test(cards), 'no price on any door');
   assert.match(text(section('order')), /A\$250/, 'the price is in plain sight further down');
@@ -196,11 +199,15 @@ test('the order form: prices in plain sight, and the full list one click away', 
 test('three rules we work by, in the safe data wording', () => {
   const order = section('order');
   assert.match(order, /Terms: three rules we work by/, 'Sam, 23 Nov 2026: "Three rules I work by"; "we" since 4 Dec');
-  const rules = [...order.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]).filter((r) => /never hold your|before you hire|sign off/.test(r));
+  const rules = [...order.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]).filter((r) => /never hold its data|before you hire|sign off/.test(r));
   assert.strictEqual(rules.length, 3);
   // 6 Dec 2026 (Sam: "Yes, narrow it"): the rule is about the assistant's data; the roadmap
   // call's transcript, the report and booking details are kept, so "your data" said too much.
-  assert.match(rules[0], /^We never hold your assistant(?:'|’|&rsquo;)s data\./);
+  // 30 Dec 2026 (outsider audit): "your assistant" was the first mention of an assistant on the page, so the rule now
+  // says where one comes from. Still narrowed to the assistant's data, as on 6 Dec.
+  assert.match(rules[0], /^If we set up an AI assistant for you, we never hold its data\./);
+  // The client's line beside the prices is the sentence about the price; her first sentence is in the row of quotes above.
+  assert.strictEqual((html.match(/told him to put his price up/g) || []).length, 1, 'the same quote is not on the page twice');
   assert.match(rules[0], /what you type goes to Claude, on Anthropic's servers\./);
   assert.strictEqual(rules[1], 'AI before you hire, never instead of hiring.');
   assert.strictEqual(rules[2], 'You sign off everything that goes out in your name.');
