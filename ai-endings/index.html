@@ -12,25 +12,26 @@
 <link rel="stylesheet" href="/ro.css">
 <style>
 html{scroll-behavior:smooth;scroll-padding-top:20px}
+@keyframes wave{to{transform:translateX(-120px)}}@keyframes bob{0%,100%{transform:translateY(-2px) rotate(-1deg)}50%{transform:translateY(5px) rotate(1.2deg)}}@keyframes hop{0%,55%,100%{transform:translateY(0)}70%{transform:translateY(-7px)}85%{transform:translateY(0)}93%{transform:translateY(-3px)}}@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}@keyframes huddle{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}@keyframes halo{0%,100%{transform:scale(.94);opacity:.22}50%{transform:scale(1.22);opacity:.5}}@keyframes whl{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}@keyframes oar{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(17deg)}}@keyframes star{0%,100%{opacity:.85}50%{opacity:.2}}@keyframes rain{to{transform:translate(-20px,57px)}}@keyframes bolt{0%,86%{opacity:.12}88%,91%{opacity:1}100%{opacity:.12}}@keyframes sink{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(16px) rotate(-5deg)}}@keyframes raft{0%,100%{transform:translateY(4px) rotate(1.5deg)}50%{transform:translateY(-3px) rotate(-1.5deg)}}@keyframes drift{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}@keyframes sail{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.07)}}@keyframes turn{to{transform:rotate(360deg)}}@keyframes fly{from{transform:translateX(-90px)}to{transform:translateX(520px)}}@keyframes flow{to{stroke-dashoffset:-170}}@keyframes rise{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{overflow-x:clip}
-.next{padding:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,88px)}
-.next h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:0 0 12px}
-.next p{font-size:17px;line-height:1.55;color:var(--soft);margin:0 0 16px;max-width:34em}
-.next p a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
-.next+.foot{margin-top:0}
-@media(max-width:900px){.next{grid-template-columns:1fr}}
+.more{padding:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,88px)}
+.more h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:0 0 12px}
+.more p{font-size:17px;line-height:1.55;color:var(--soft);margin:0 0 16px;max-width:34em}
+.more p a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.more+.foot{margin-top:0}
+@media(max-width:900px){.more{grid-template-columns:1fr}}
 .ae{
 &{color-scheme:light;--bg:light-dark(#FBFAF6,#0c2117);--ink:light-dark(#173D2A,#f1eee4);--soft:light-dark(#4A5D53,#b4c6ba);--line:light-dark(#cfd6cc,#2c4a3a);--panel:light-dark(#F1EEE4,#123021);
 --good:light-dark(#8a5a08,#f4bd55);--mixed:light-dark(#2d6b73,#9fd0d6);--bad:light-dark(#a8391f,#f39278)}
 *{box-sizing:border-box;min-width:0}
-&{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+&{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;}
 .band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:clamp(25px,2.8vw,32px)}
 p{margin:0;max-width:66ch}svg{display:block;width:100%}#river{overflow:visible}a{color:inherit;text-underline-offset:3px}
 a:focus-visible{outline:3px solid #f4bd55;outline-offset:3px}
-.hero{background:#123524;color:#f6f2e6}.hero p{margin-top:14px;font-size:18px;color:#d5e0d3}
+.hero,.title{background:#123524;color:#f6f2e6}.hero p,.title p{margin-top:14px;font-size:18px;color:#d5e0d3}
 #river{margin-top:22px}#river a{text-decoration:none}#river a:hover .nm{text-decoration:underline}
 #qs{display:none;margin:18px 0 0;padding:0;list-style:none;gap:8px}#qs li{display:grid;grid-template-columns:28px 1fr;gap:10px;color:#d5e0d3}#qs b{color:#fff}
 #qs i{font-style:normal;font-weight:700;background:#f6f2e6;color:#123524;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px}
@@ -58,7 +59,7 @@ button:hover{background:#1d4a34}button:focus-visible,input:focus-visible{outline
 button[aria-pressed=true]{background:#f4bd55;border-color:#f4bd55;color:#123524}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.lab{display:block;font-weight:700;margin-top:24px}
 .hero .note{font-size:15px;margin-top:8px}
-.hero{padding-bottom:0}.nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:16px;font-size:15px}.nav a{display:inline-flex;align-items:center;min-height:44px;color:#d5e0d3}.nav a:hover{color:#fff}
+
 .score{position:sticky;bottom:0;z-index:2;background:#123524;color:#f6f2e6;border-top:1px solid #3c6650;padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-top:22px}
 .mix{display:flex;gap:2px;height:10px}.mix i{border-radius:3px;min-width:2px}.score .mix{margin:5px 0 6px}
 .score .n{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,2.5vw,32px)}.score .n>div{font-size:14px;line-height:1.35;color:#d5e0d3}.score .n strong{font-size:15px;color:#d5e0d3}.score .n .cur strong{color:#fff;text-decoration:underline;text-decoration-color:#f4bd55;text-decoration-thickness:3px;text-underline-offset:4px}
@@ -73,7 +74,6 @@ button[aria-pressed=true]{background:#f4bd55;border-color:#f4bd55;color:#123524}
 .evk{list-style:none;margin:10px 0 24px;padding:0;font-size:15px;color:var(--soft)}.evk li{margin-top:8px}.evk .tag{margin:0 8px 0 0}
 .tri{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0 0;font-size:14px;color:var(--soft)}.tri b{display:block;font:600 24px/1.2 Fraunces,Georgia,serif}
 .gb{display:grid;grid-template-columns:68px 1fr;gap:3px 10px;align-items:center;font-size:14px;color:var(--soft);margin:4px 0 14px}.gb i{display:block;height:10px;border-radius:3px;min-width:2px}.bh{font-weight:700;font-size:15px}
-.src .score{margin-inline:calc(50% - 50vw);padding-inline:max(5vw,16px)}.src .score>*{max-width:1180px;margin-inline:auto}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;list-style:none}summary::-webkit-details-marker{display:none}
 summary::before{content:"";width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;transition:transform .15s}details[open]>summary::before{transform:rotate(45deg)}
@@ -98,10 +98,36 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}summary:focus-
 @media(max-width:760px){.twoc,.op{grid-template-columns:minmax(0,1fr)}.prob,.fork{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.l1{display:none}.s1{display:inline}.who .row{width:100%;flex-wrap:nowrap;gap:6px}.who button{flex:1;text-align:center;padding:8px 4px;font-size:14px}.gg{gap:0 14px}.gb{grid-template-columns:58px 1fr;gap:3px 6px}.bh{font-size:14px;line-height:1.3}.score .n strong{font-size:14px}.score .n>div{font-size:13px}.score .k{display:block}.score .k b{display:block;white-space:normal}.score .k .mixed{display:none}.vt thead th:first-child{display:none}.vt tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 12px}.vt tbody th{grid-column:1/-1;padding-bottom:0}.vt td,.vt thead th{padding-right:0;padding-top:6px}.vt td b{font-size:18px}.score{padding-top:9px}#qs{gap:3px;font-size:15px}#qs i{width:22px;height:22px;line-height:22px;font-size:13px}.nav{gap:0 18px;margin-bottom:6px}.hero{padding-top:12px}.hero p{font-size:17px}#lev .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lev button{font-size:14px;padding:8px 10px}.world>div{width:100%}.seg button{flex:1;text-align:center;font-size:14px;padding:8px 6px}}
 @media(prefers-reduced-motion:reduce){summary::before{transition:none}}
-@media(min-width:521px){.hero{padding-top:20px}}
+.title{padding-block:clamp(22px,3vw,36px) 18px}.hero{padding-block:4px 36px}.hero .who{margin-top:16px}.hero .sm a{color:#fff}
+[hidden]{display:none!important}
 
-.band{padding-inline:max(var(--gut),calc(50% - 640px))}.in{max-width:none}
-.src .score{padding-inline:max(var(--gut),calc(50vw - 640px))}.src .score>*{max-width:none}
+.w1{animation:wave 9s linear infinite}.w2{animation:wave 6s linear infinite}.b-none,.b-few,.b-uneven,.b-shared,.b-guardian,.b-kept{transform-origin:240px 240px;animation:bob 5.5s ease-in-out infinite}.b-replaced{animation:drift 16s ease-in-out infinite}
+.hop{animation:hop 2.9s ease-in-out infinite}.sway{animation:sway 4s ease-in-out infinite}.b-kept .sway,.b-few .sway{animation-name:huddle;animation-duration:5s}.halo,.whl{transform-box:fill-box;transform-origin:center}.halo{animation:halo 3.4s ease-in-out infinite}.whl{animation:whl 6s ease-in-out infinite}.oar{animation:oar 2.6s ease-in-out infinite}.star{animation:star 4.5s ease-in-out infinite}.rain{animation:rain .8s linear infinite}.bolt{animation:bolt 7s linear infinite}.sink{transform-origin:190px 240px;animation:sink 9s ease-in-out infinite}.raft{transform-box:fill-box;transform-origin:center;animation:raft 4.2s ease-in-out infinite}.sail{transform-box:fill-box;transform-origin:left;animation:sail 5s ease-in-out infinite}.rays{transform-origin:240px 150px;animation:turn 90s linear infinite}.fly{animation:fly 26s linear infinite}
+.fl{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:14 71;opacity:.5;animation:flow 5s linear infinite}
+.tabs~.band>.in{animation:rise .3s ease-out}.still *,.th *{animation-play-state:paused!important}.th *{animation:none!important}
+.rv{position:relative}#fleet{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.go1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:18px}.go1 .send{background:#f4bd55;border-color:#f4bd55;color:#123524}.go1 .send:hover{background:#ffd27d}.go1>span{flex:1 1 300px;color:#d5e0d3;font-size:15px}#land{min-height:52px;line-height:1.6;margin:10px 0 0;max-width:none;font-size:16px;color:#f6f2e6}#land a{color:#fff;font-weight:700}@media(max-width:520px){#land{min-height:78px}}
+.pz{border:0!important;background:none!important;padding:0;min-height:44px;color:inherit;font-weight:500;font-size:14px;text-decoration:underline;text-underline-offset:3px}.pz:hover{background:none}
+.th{display:none}@media(min-width:901px){#endings #pick a{display:grid;grid-template-columns:1fr auto;padding:0 12px 10px 0;overflow:hidden;gap:8px}#pick a>span{padding-left:12px}.th{display:block;grid-column:1/-1;margin-right:-12px}.th svg{width:100%;height:104px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.pz{display:none}}
+.tabs{position:sticky;top:0;z-index:3;background:#123524;border-bottom:1px solid #3c6650;padding-inline:max(5vw,16px)}.tabs .in,.sub .in{display:flex;gap:6px 10px}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:50px;padding:3px 14px 0;color:#d5e0d3;text-decoration:none;font-weight:600;border-bottom:3px solid transparent}.tabs a:first-child{margin-left:-14px}.tabs a:hover{color:#fff}.tabs a[aria-current]{color:#fff;border-color:#f4bd55}
+.sub{background:var(--panel);padding:20px max(5vw,16px) 0}.sub .in{flex-wrap:wrap}.sub a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--soft);border-radius:10px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}.sub a:hover{background:var(--line)}.sub a[aria-current]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sub~.band{background:var(--panel)}.sub~.hero{background:#123524}#endings,#about{background:var(--bg)}.sub~.next{background:transparent}
+.score{margin:0;padding-inline:max(5vw,16px)}.score>*{max-width:1180px;margin-inline:auto}
+#pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 8px}#pick a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;padding:8px 14px;border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:10px;font-weight:600;font-size:15px;line-height:1.25;text-decoration:none}#pick a:hover{background:var(--panel)}#pick a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink);border-left-color:var(--c)}#pick b{white-space:nowrap}
+.end{border:0;scroll-margin-top:60px;padding-bottom:0}.end h3:focus{outline:none}.pn{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px}.pn a,.next a{display:inline-flex;align-items:center;min-height:44px}
+.next{padding-block:10px}.next a{font-weight:700}
+.fold{margin-top:16px}.fold>summary{font-size:16px}
+#lev details{border-top:1px solid #3c6650}#lev details:last-of-type{border-bottom:1px solid #3c6650}#lev summary{min-height:50px;font-size:16px}#lev summary em{margin-left:auto;font-style:normal;font-weight:500;color:#d5e0d3}#lev .row{margin:0 0 16px}
+details.prob,details.fork{display:block;padding:0}details.prob>summary,details.fork>summary{min-height:64px;padding:12px 0;gap:14px}.prob summary h3,.fork summary h3{font-size:20px;line-height:1.2}.prob summary em,.fork summary .tot{margin:0 0 0 auto;font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--soft);text-align:right;max-width:none}.fork summary .tot{font:600 24px/1 Fraunces,Georgia,serif;color:var(--ink);white-space:nowrap}
+.prob .body,.fork .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(18px,4vw,56px);padding:0 0 26px 25px}.fork .body{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}.prob .body button{margin-top:16px;border-color:var(--ink);color:var(--ink)}.prob .body button:hover{background:var(--line)}.prob .body button[aria-pressed=true]{background:#f4bd55;color:#123524}
+.abt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,72px);margin-top:26px}.abt h3{font-size:22px;margin-bottom:8px}
+@media(max-width:900px){#pick{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.prob .body,.fork .body{grid-template-columns:minmax(0,1fr);padding-left:0}.abt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tabs .in{justify-content:space-between;gap:0}.tabs a,.tabs a:first-child{margin:0;padding:3px 3px 0;font-size:15px}#pick{gap:8px}#pick a{padding:8px;gap:5px;font-size:13px}.prob summary h3,.fork summary h3{font-size:17px}details.fork>summary{gap:10px}.fork summary h3{min-width:0;text-wrap:wrap}.fork summary .tot{font-size:17px;flex:none}.prob summary em{font-size:14px;max-width:96px}.sub a{font-size:14px;padding:8px 11px}.title p{font-size:17px}}
+
+.band,.tabs,.sub,#bar{padding-inline:max(var(--gut),calc(50% - 640px))}.in{max-width:none}.score>*{max-width:none}
 }
 </style>
 <meta property="og:type" content="website">
@@ -127,45 +153,44 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}summary:focus-
 </div>
 
 <div class="ae">
-<div class="band hero"><div class="in" id="top">
-<nav class="nav" aria-label="On this page"><a href="#views">Three views</a><a href="#subs">Sub-forks</a><a href="#problems">Problems</a><a href="#whatif">What if</a><a href="#opinion">Opinion</a><a href="#endings">Endings</a><a href="#evidence">Evidence</a><a href="#method">Method</a></nav>
+<div class="band title"><div class="in">
 <h1>Where AI could take us by 2100, and what would change the odds</h1>
 <p>Superintelligence means AI that outthinks people at almost everything. This is a map of where it could lead. The wider the stream, the likelier the ending, but how likely depends heavily on whose numbers you start from.</p>
+</div></div>
+<nav class="tabs" id="tabs" aria-label="Sections"><div class="in"><a href="#map">Map</a><a href="#endings">Endings</a><a href="#problems">Problems</a><a href="#evidence">Evidence</a><a href="#about">About</a></div></nav>
+<nav class="sub" data-t="problems" aria-label="Problems"><div class="in"><a href="#problems">Fifteen problems</a><a href="#whatif">What if the world changed?</a></div></nav>
+<nav class="sub" data-t="evidence" aria-label="Evidence"><div class="in"><a href="#evidence">The seven forks</a><a href="#subs">Forks within forks</a><a href="#opinion">What people think</a></div></nav>
+<section class="band hero" data-r="map" aria-label="The map"><div class="in" id="top">
 <div class="who"><b id="wl">Whose numbers?</b><div class="row" id="pre" role="group" aria-labelledby="wl"></div></div><p class="note" id="pn"></p>
-<svg id="river" role="group" aria-label="A river forks seven times into eight endings. Stream width shows how likely each ending is. Each ending links to its definition."></svg>
+<div class="go1"><button type="button" class="send" id="s1">Send a boat</button><button type="button" id="s100">Send 100 boats</button><span>Each boat is one possible future. It takes every fork by the odds.</span></div>
+<p id="land" aria-live="polite"></p>
+<div class="rv"><svg id="river" role="group" aria-label="A river forks seven times into eight endings. Stream width shows how likely each ending is. Each ending links to its definition."></svg><svg id="fleet" aria-hidden="true"></svg></div>
+<button type="button" class="pz"></button>
 <ol id="qs"></ol>
 <span class="lab" id="sl">Solve a problem and watch the odds move</span><div id="lev" role="group" aria-labelledby="sl"></div>
-<div class="score"></div><p class="vh" id="say" aria-live="polite"></p>
-</div></div>
-
-<section class="band" id="views" style="background:var(--panel)"><div class="in">
-<h2>Three views, side by side</h2>
-<p style="margin-top:12px">Bad endings take up about 6% of the futures in the sceptical view, 21% in the middle one and 50% in the worried one. About half of that gap comes from one question: if superintelligence is built, will AI take control against our wishes? The sceptical view says 2%. The worried one says 62%. We found nothing that settles it.</p>
-<div id="vt"></div>
-<p class="sm">Neither group has published odds for every step, so we filled the gaps ourselves. The smaller figures under the middle view show how far it moves when we vary all ten steps across the ranges we’d believe: eight in ten results land inside them. The table follows any problems you switch on above.</p>
+<p class="sm" style="color:#d5e0d3">Each problem is explained under <a href="#problems">Problems</a>.</p>
 </div></section>
 
-<section class="band" id="subs"><div class="in">
+<section class="band" id="views" data-r="map" style="background:var(--panel)"><div class="in">
+<h2>Three views, side by side</h2>
+<p style="margin-top:12px">Bad endings take up about 6% of the futures in the sceptical view, 21% in the middle one and 50% in the worried one. About half of that gap comes from one question: if superintelligence is built, will AI take control against our wishes? The sceptical view says 2%. The worried one says 62%. We found nothing that settles it.</p>
+<details class="fold"><summary>See every ending in a table</summary><div id="vt"></div>
+<p class="sm">Neither group has published odds for every step, so we filled the gaps ourselves. The smaller figures under the middle view show how far it moves when we vary all ten steps across the ranges we’d believe: eight in ten results land inside them. The table follows any problems you switch on above.</p></details>
+</div></section>
+
+<section class="band" id="subs" data-r="subs"><div class="in">
 <h2>Forks within the forks</h2>
-<p style="margin-top:12px">Each ending is a bundle of different stories. These splits show what’s inside some of them. They don’t change the odds above.</p>
+<p style="margin-top:12px">Each ending is a bundle of different stories. These splits show what’s inside some of them. They don’t change the main odds.</p>
 <div id="sub" style="margin-top:24px"></div>
 </div></section>
 
-<section class="band" id="problems" style="background:var(--panel)"><div class="in">
+<section class="band" id="problems" data-r="problems" style="background:var(--panel)"><div class="in">
 <h2>Fifteen problems that would shift the odds</h2>
 <p style="margin:12px 0 26px">Each bar shows how far solving that one problem, on its own, would move the odds in each view, all on the same scale. Sizes are in percentage points, so “6 pts” could mean 21% falling to 15%. They’re rough. Eleven of the fifteen are our own judgement, and the other four borrow an effect measured on something else. Some of them overlap, so the bars can’t be added together. Bad endings are collapse first, rule by a few, kept or sidelined, and replaced.</p>
 <div id="probs"></div>
 </div></section>
 
-<section class="band"><div class="in two">
-<div><h2>A good life and a free one aren’t the same</h2>
-<p>Higher means people live better. Further right means we could still change course if we got it wrong. Bigger circles are likelier, in the view you picked at the top.</p>
-<p>The good guardian is the hard case: life is wonderful, and nobody can ever take the wheel back.</p>
-<p style="color:var(--soft);font-size:15px">Positions are a judgement, not a measurement.</p></div>
-<svg id="map" role="img" aria-label="Chart of the eight endings by how well people live and whether the outcome can be undone. Shared flourishing is high on both. Good guardian is high on life but locked in."></svg>
-</div></section>
-
-<section class="band" id="whatif" style="background:var(--panel)"><div class="in wi">
+<section class="band" id="whatif" data-r="whatif" style="background:var(--panel)"><div class="in wi">
 <span class="tag jud">What if: an illustration</span>
 <h2>What if the world were calmer, or more reckless?</h2>
 <p style="margin-top:12px">Risks rarely move alone. A reckless race could make a takeover likelier and sharing harder at the same time. This section links them, but we chose how strongly, and no study backs the sizes. Use it to see which way things push. It doesn’t change anything else on the page.</p>
@@ -174,36 +199,42 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}summary:focus-
 <div class="three"><div><h4>Timing</h4>The earlier superintelligence arrives, the less time there is to prepare. In half of our runs where it’s built this century, it comes by the mid-2060s.</div><div><h4>One thing leading to another</h4>A very unequal world can slide into rule by a few. We also assume AI is likelier to look after us if we handed it control than if it took it.</div></div>
 </div></section>
 
-<section class="band" id="opinion"><div class="in">
+<section class="band" id="opinion" data-r="opinion"><div class="in">
 <h2>What people think</h2>
 <p style="margin-top:12px">Opinion tells us what people expect or want. It isn’t evidence of what will happen, so none of this feeds into the odds.</p>
 <div id="ops"></div>
 <div class="three"><div><h4>Most people want to slow down</h4>Across six countries, 54 to 61% support slowing AI development and 22 to 28% oppose it. Experts give a joint US-China slowdown by 2030 a 5% chance. <a href="https://ygo-assets-websites-editorial-emea.yougov.net/documents/Eurotrack__US_AI_regulation_Nov_2026.pdf">YouGov, November 2026</a>, <a href="https://leap.forecastingresearch.org/reports/wave12">LEAP</a></div><div><h4>The mood online</h4>Among the 212 comments that addressed a question, 37% sounded worried, 19% thought AI was overhyped, 10% were angry and 5% were hopeful. These are mostly technical people on Hacker News, so they don’t stand for the public.</div><div><h4>How we scored the comments</h4>We drew 468 comments posted between January 2026 and January 2027 on Hacker News, Lemmy and Mastodon, chosen at random from keyword searches. Two AI models scored each one separately. They agreed 81% of the time (kappa 0.72, where 1 is perfect), and never took opposite sides. Dashed gaps in the poll bars are answers the figures don’t cover.</div></div>
 </div></section>
 
-<div class="band" id="endings"><div class="in">
-<h2 style="margin-bottom:10px">Who’s at the wheel?</h2>
-<p style="margin-bottom:28px">Each boat is a civilisation. Look for who is steering and how everyone else is doing.</p>
+<div class="band" id="endings" data-r="endings"><div class="in">
+<h2>Eight endings</h2>
+<p style="margin-top:10px">Pick one. Each boat is a civilisation: look for who is steering, and how everyone else is doing. The odds here are the middle view.</p>
+<div id="pick"></div><button type="button" class="pz"></button>
 <div id="ends"></div>
 </div></div>
+<section class="band" data-r="endings" style="background:var(--panel)"><div class="in two">
+<div><h2>A good life and a free one aren’t the same</h2>
+<p>Higher means people live better. Further right means we could still change course if we got it wrong. Bigger circles are likelier, in the view you picked on the map.</p>
+<p>The good guardian is the hard case: life is wonderful, and nobody can ever take the wheel back.</p>
+<p style="color:var(--soft);font-size:15px">Positions are a judgement, not a measurement.</p></div>
+<svg id="map" role="img" aria-label="Chart of the eight endings by how well people live and whether the outcome can be undone. Shared flourishing is high on both. Good guardian is high on life but locked in."></svg>
+</div></section>
 
-<section class="band src" id="evidence"><div class="in">
+
+<section class="band src" id="evidence" data-r="evidence"><div class="in">
 <h2>The evidence behind each fork</h2>
 <p>Each fork has a test, so two people can tell whether they agree. Drag a slider if you don’t, and your own view joins the others at the bottom of the screen.</p>
 <p style="margin-top:12px">Nobody has published a forecast for any of these ten steps exactly as we define them. Six rest on indirect evidence and four on our judgement:</p>
-<ul class="evk"><li><span class="tag">Indirect evidence</span> There are figures for something close, and we stretched them to fit.</li><li><span class="tag jud">Our judgement</span> We found nothing to base a number on, or moved a long way from the one figure we found.</li><li><span class="tag pub">Published forecasts</span> Experts were asked this directly. Only two of the sub-forks above have this, and they don’t feed the odds.</li></ul>
+<ul class="evk"><li><span class="tag">Indirect evidence</span> There are figures for something close, and we stretched them to fit.</li><li><span class="tag jud">Our judgement</span> We found nothing to base a number on, or moved a long way from the one figure we found.</li><li><span class="tag pub">Published forecasts</span> Experts were asked this directly. Only two of the forks within forks have this, and they don’t feed the odds.</li></ul>
 <div id="forks"></div>
 <div class="row"><button id="reset" type="button">Reset to our middle view</button></div>
-<div class="score"></div>
 </div></section>
-<section class="band" id="method"><div class="in">
-<h2>How to read these odds</h2>
-<p>Each ending’s odds come from multiplying the chances along its route. They’re rounded to whole numbers, so they may not add up exactly. That makes them look more precise than they are: our middle view says 21% for bad endings, but anything from about 1 in 8 to 2 in 5 fits our own doubts. Those ranges treat each step’s doubt as separate. If we’re wrong in the same direction on several, the truth could fall outside them.</p>
-<p style="margin-top:12px">Every ending is judged by the state of the world on 31 December 2100. Superintelligence could arrive in 2090 and leave little time for the later forks to play out, so the map may overstate how settled things will be by then. It also has no separate place for a disaster that strikes after superintelligence while people are still in charge. Those futures fall under unequal gains, which makes that ending look a little better than it should.</p>
-<p style="margin-top:12px">No published forecast covers these eight endings, so don’t quote a figure here as a research finding. The real uncertainty is wider than the gap between our three views. Published effects of solving a problem were measured on other outcomes, such as AI killing over 10% of people by 2050, and we carried them over as proportional cuts. Solving every problem that bears on takeover can cut that risk by 70% at most. AI 2040’s five authors expect the best plan they considered, a verified slowdown, to cut their own overall risk by 42 to 71%.</p>
-<p style="margin-top:12px">The what-if section is separate. It averages 2,000 simulated runs in which the steps are linked through the race, the strength of institutions and the year superintelligence arrives.</p>
-<p style="margin-top:12px">The endings, questions and steps are our own, built from the research linked here. Max Tegmark’s list of futures in <i>Life 3.0</i> (2017) was an influence (<a href="https://futureoflife.org/ai/ai-aftermath-scenarios/">summary</a>). Last checked on 3 January 2027. Made with Claude, which is built by Anthropic. Two of the problems cite outside assessments of Anthropic’s own systems.</p>
+<section class="band" id="about" data-r="about"><div class="in">
+<h2>About this map</h2>
+<div class="abt"><div><h3>How the odds are worked out</h3><p>Each ending’s odds come from multiplying the chances along its route. They’re rounded to whole numbers, so they may not add up exactly.</p></div><div><h3>How sure we are</h3><p>Whole numbers look more precise than they are: our middle view says 21% for bad endings, but anything from about 1 in 8 to 2 in 5 fits our own doubts. Those ranges treat each step’s doubt as separate. If we’re wrong in the same direction on several, the truth could fall outside them.</p></div><div><h3>Weak spots</h3><p>Every ending is judged by the state of the world on 31 December 2100. Superintelligence could arrive in 2090 and leave little time for the later forks to play out, so the map may overstate how settled things will be by then. It also has no separate place for a disaster that strikes after superintelligence while people are still in charge. Those futures fall under unequal gains, which makes that ending look a little better than it should.</p></div><div><h3>What it isn’t</h3><p>No published forecast covers these eight endings, so don’t quote a figure here as a research finding. The real uncertainty is wider than the gap between our three views. </p></div><div><h3>How solving a problem works</h3><p>Published effects of solving a problem were measured on other outcomes, such as AI killing over 10% of people by 2050, and we carried them over as proportional cuts. Solving every problem that bears on takeover can cut that risk by 70% at most. AI 2040’s five authors expect the best plan they considered, a verified slowdown, to cut their own overall risk by 42 to 71%.</p></div><div><h3>The what-if section</h3><p>It’s separate from the main odds. It averages 2,000 simulated runs in which the steps are linked through the race, the strength of institutions and the year superintelligence arrives.</p></div><div><h3>Who made it</h3><p>The endings, questions and steps are our own, built from the research linked here. Max Tegmark’s list of futures in <i>Life 3.0</i> (2017) was an influence (<a href="https://futureoflife.org/ai/ai-aftermath-scenarios/">summary</a>). Last checked on 3 January 2027. Made with Claude, which is built by Anthropic. Two of the problems cite outside assessments of Anthropic’s own systems.</p></div></div>
 </div></section>
+<div class="band next"><div class="in"><a id="nx" href="#endings"></a></div></div>
+<div class="score" id="bar"></div><p class="vh" id="say" aria-live="polite"></p>
 
 <script>
 {
@@ -288,7 +319,7 @@ const FK=[
  s:[[0,'Chance of a collapse first','i','Experts put a catastrophe that kills over 10% of people by 2100 at 10%, and superforecasters at 9%. Experts think about half of that risk comes from AI itself. Of the rest, we guess superintelligence would fail to arrive a bit more than half the time, which gives 3%. The two groups nearly agree, so it’s the same in all three views.',[['LEAP panel, 2026','https://leap.forecastingresearch.org/forecasts/total-catastrophic-risk']]]]},
 {big:1,q:'Do we build superintelligence?',tot:f=>f[1],w:'yes',test:'By 2100, most of an expert panel agrees that AI beats the best people at nearly all thinking work, by a wide margin.',
  s:[[1,'Chance it’s built by 2100','i','One panel gives 80% for human-level AI by 2100, with even odds of it coming by 2050 if it does. In another survey, AI researchers gave a 10% chance of vastly superhuman AI within 2 years of that, and 60% within 30. Nobody was asked our question, so we put the two together. Depending on how the gaps are filled, that gives 43 to 54%, and we use 50%. The worried view uses 70%, which assumes human-level AI is close to certain.',[['LEAP panel','https://leap.forecastingresearch.org/reports/wave8'],['AI Impacts survey','https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf']]]]},
-{big:1,q:'Who steers?',tot:f=>1-f[2],w:'people',test:'People steer if some person or group could still switch off or overrule the most powerful AI systems. It doesn’t have to be a good group. The next fork deals with that.',
+{big:1,q:'Who steers?',tot:f=>(1-f[2])*(1-f[3])*(1-f[4]),w:'people',test:'People steer if some person or group could still switch off or overrule the most powerful AI systems. It doesn’t have to be a good group. The next fork deals with that.',
  s:[[2,'AI takes control against our wishes','i','Only Toby Ord’s 20% answers nearly our question: what happens if superintelligence is built. The others measure something else. AI researchers gave 10% in the middle and 18% on average, for extinction or permanent loss of control, whether or not superintelligence arrives. Paul Christiano says 22%, and Ryan Greenblatt’s numbers imply 38%. The middle of AI 2040’s five authors is 62%. Reading the survey as “if superintelligence is built” would push it up. Most of these people worry about AI for a living, which pulls the other way. We use 20%.',[['Survey','https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf'],['Ord','https://80000hours.org/podcast/episodes/toby-ord-the-precipice-existential-risk-future-humanity/'],['Christiano','https://www.alignmentforum.org/posts/xWMqsvHapP3nwdSW8/my-views-on-doom'],['Greenblatt','https://www.alignmentforum.org/posts/E8n93nnEaFeXTbHn5/plans-a-b-c-and-d-for-misalignment-risk'],['AI 2040','https://www.ai-2040.com/supplements/comparing-possible-plans']]],
  [3,'If not, we hand it over for good','j','We found no published odds. In a 2026 survey of Californians, 7% said government should use AI for decisions that directly affect them, and 37% said only if it made the decisions better. Superintelligence might meet that condition.',[['Carnegie, 2026','https://carnegieendowment.org/research/2026/09/2026-carnegie-california-ai-survey']]],
  [4,'If not, it slips away bit by bit','j','We found no published odds here either. One researcher guesses this is ten times less likely than a power grab or a takeover. Others think it could happen even if AI does what it’s told. We sit between them.',[['Davidson, 2025','https://www.lesswrong.com/posts/ct6SMDuexe9uBwDoL/thoughts-on-gradual-disempowerment'],['Kulveit and others','https://arxiv.org/abs/2501.16946']]]]},
@@ -349,6 +380,20 @@ const sum3=x=>[x[4],x[1]+x[3]+x[5],badOf(x)],CL=['good','mixed','bad'];
 const seven=o=>{const b=1-o[0]-o[1],h=o[2]+o[3]+o[4],g=o[3]+o[4],i=o[5]+o[6]+o[7];return[1-o[0],b/(1-o[0]),h/b,g/h,o[4]/g,o[5]/i,o[6]/(o[6]+o[7])]};
 
 /* river */
+let RV=null,trip=0;
+function dock(){cancelAnimationFrame(trip);trip=0;const f=document.getElementById('fleet');f.innerHTML='';document.querySelectorAll('#river .bt').forEach(x=>x.remove());document.getElementById('land').innerHTML=''}
+/* one boat: walk the forks, and turn the route into points */
+function route(){const pts=[];let f=0;for(;;){const pair=RV.Pp.filter(p=>p.f0==f),yes=Math.random()<RV.z7[f],p=pair.find(q=>/Yes|People/.test(q.a)==yes),m=(p.x0+p.x1)/2,j=(Math.random()-.5)*Math.max(0,p.h-8);
+  for(let i=0;i<=24;i++){const t=i/24,u=1-t;pts.push([p.x0*u**3+3*m*u*u*t+3*m*u*t*t+p.x1*t**3,p.c0+(p.c1-p.c0)*(3*t*t-2*t**3)+j])}
+  if(p.k=='l'){pts.push([RV.end-6-Math.random()*26,p.c1+j]);return{pts,e:p.to-1}}f=p.to}}
+function launch(n){dock();if(!RV)return;const s=document.getElementById('fleet'),land=document.getElementById('land'),big=n==1,quick=matchMedia('(prefers-reduced-motion:reduce)').matches;s.setAttribute('viewBox',`0 0 ${RV.w} ${RV.H}`);s.style.height=RV.H+'px';
+ const B=Array.from({length:n},(_,i)=>{const b=route();b.at=i*28;b.L=[0];for(let j=1;j<b.pts.length;j++)b.L.push(b.L[j-1]+Math.hypot(b.pts[j][0]-b.pts[j-1][0],b.pts[j][1]-b.pts[j-1][1]));b.y=b.pts[0][1];return b});
+ s.innerHTML=B.map(b=>big?'<g opacity="0"><path d="M-15 0H15L9 9H-9Z" fill="#8b4f28" stroke="#fff" stroke-width="1.5"/><path d="M-1 -2V-23L13 -4H-1Z" fill="#fffaf0"/><path d="M-4 -2V-17L-12 -4Z" fill="#f4bd55"/></g>':`<circle r="3.6" opacity="0" fill="#fffaf0" stroke="#123524" stroke-width="1"/>`).join('');const el=[...s.children],speed=(big?RV.w/3600:RV.w/2600),who=st.pre=='mine'?'your view':`the ${PRE[st.pre].k.toLowerCase()} view`,wh=st.on.size?', with what you’ve solved,':'';
+ const done=()=>{trip=0;if(big){const i=B[0].e;land.innerHTML=`This future ends in <a href="${'#'+IDS[i]}">${E[i].n}</a>. In ${who}${wh} that’s ${bd(RV.o[i])} of them.`}
+  else{const c=E.map((e,i)=>B.filter(b=>b.e==i).length),k=q=>c.reduce((a,v,i)=>a+(E[i].t==q?v:0),0)||'none';E.forEach((e,i)=>{const x=document.querySelectorAll(`#river a[href="${'#'+e.id}"] text`)[1];x.querySelectorAll('tspan').forEach(y=>y.remove());x.insertAdjacentHTML('beforeend',`<tspan class="bt" dx="8" font-family="Inter,sans-serif" font-size="13" font-weight="500" fill="#d5e0d3">${c[i]} boat${c[i]==1?'':'s'}</tspan>`)});land.textContent=`Out of 100 boats, ${k('good')} reached the best ending, ${k('mixed')} a mixed one and ${k('bad')} a bad one. Send them again and it shifts a little.`}};
+ let t0=0;const step=t=>{t0=t0||t;let left=0;B.forEach((b,i)=>{if(b.ok)return;const T=b.L[b.L.length-1],d=quick?T:Math.max(0,(t-t0-b.at)*speed),go=Math.min(d,T);if(!d){left++;return}let j=1;while(j<b.L.length-1&&b.L[j]<go)j++;const q=(go-b.L[j-1])/(b.L[j]-b.L[j-1]||1),x=b.pts[j-1][0]+(b.pts[j][0]-b.pts[j-1][0])*q,y=b.pts[j-1][1]+(b.pts[j][1]-b.pts[j-1][1])*q,old=b.y;b.y=quick||go>=T?y:b.y+(y-b.y)*(big?.4:.8);
+   const under=RV.box.some(k=>x>k[0]+4&&x<k[1]-4&&b.y>k[2]&&b.y<k[3]);el[i].setAttribute('opacity',under?0:1);el[i].setAttribute('transform',`translate(${x} ${b.y-(big?4:0)})${big&&!quick?` rotate(${Math.max(-16,Math.min(16,(b.y-old)*5))+Math.sin(t/240)*4})`:''}`);if(go>=T){b.ok=1;if(!big)el[i].setAttribute('fill',C[E[b.e].t])}else left++});
+  if(left)trip=requestAnimationFrame(step);else done()};trip=requestAnimationFrame(step)}
 const F=[[0,4.1],[1,4.45],[2,4.95],[3,3.85],[4,4.5],[3,6.8],[4,7.5]];
 const B=[[0,'l',1,'No'],[0,'f',1,'Yes'],[1,'l',2,'No'],[1,'f',2,'Yes'],[2,'f',3,'People'],[2,'f',5,'AI'],[3,'l',3,'No'],[3,'f',4,'Yes'],[4,'l',4,'No'],[4,'l',5,'Yes'],[5,'l',6,'Yes'],[5,'f',6,'No'],[6,'l',7,'Yes'],[6,'l',8,'No']];
 function river(o,was){const s=document.getElementById('river'),w=s.clientWidth;if(!w)return;const big=w>=1020,sm=w<560;
@@ -360,16 +405,17 @@ function river(o,was){const s=document.getElementById('river'),w=s.clientWidth;i
  g+=`<rect x="-600" y="${cur[0]}" width="${600+X(0)+1}" height="${wd(1)}" fill="#4f9aa8"/>`;
  const Pp=B.map(([f,k,to,a])=>{const v=k=='l'?o[to-1]:flow[to],h=wd(v),x0=X(f),y0=cur[f],x1=k=='l'?Math.min(x0+step,end-8):X(to),y1=(k=='l'?Y(to):Y(F[to][1]))-h/2,m=(x0+x1)/2;cur[f]+=v*K;
   const d=`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}${k=='l'?`H${end}V${y1+h}H${x1}`:`V${y1+h}`}C${m} ${y1+h} ${m} ${y0+h} ${x0} ${y0+h}Z`;
-  return{k,a,x0,x1,c0:y0+h/2,c1:y1+h/2,d,f:k=='l'?C[E[to-1].t]:'#4f9aa8'}});
+  return{k,a,x0,x1,c0:y0+h/2,c1:y1+h/2,h,f0:f,to,d,f:k=='l'?C[E[to-1].t]:'#4f9aa8'}});
  [...Pp].sort((a,b)=>(a.k=='f')-(b.k=='f')).forEach(p=>g+=`<path d="${p.d}" fill="${p.f}"/>`);
+ g+=Pp.filter(p=>p.h>5).map(p=>{const m=(p.x0+p.x1)/2;return`<path class="fl" d="M${p.x0} ${p.c0}C${m} ${p.c0} ${m} ${p.c1} ${p.x1} ${p.c1}${p.k=='l'?'H'+end:''}"/>`}).join('');RV={Pp,end,w,H,z7,o,box:[]};
  if(!sm)Pp.forEach((p,j)=>{if(big&&(j==1||j==3))return;const u=p.k=='f'?(j==4?.47:.5):.62,e=3*u*u-2*u*u*u;t+=`<text x="${p.x0+(p.x1-p.x0)*u+(big&&p.k=='l'?(j>7?24:10):0)}" y="${p.c0+(p.c1-p.c0)*e+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" stroke="#123524" stroke-width="5" paint-order="stroke">${p.a}</text>`});
  const say=FK.map((k,i)=>(k.w=='people'?'People: ':'Yes: ')+bd(z7[i]));
  Q.forEach((z,i)=>{const x=X(i),y=Y(F[i][1]);
   if(big){const ev=FE[i],a=z.split(' '),h=z.startsWith('Do we')?3:Math.ceil(a.length/2),l=a.length>2?[a.slice(0,h).join(' '),a.slice(h).join(' ')]:[z],bw=Math.max(...l.map(n=>n.length),say[i].length,ev.length)*7.3+16,n=l.length+2;
-   t+=`<rect x="${x-bw/2}" y="${y-n*9.5-5}" width="${bw}" height="${n*19+10}" rx="9" fill="#f6f2e6"/>`+[...l,say[i],ev].map((v,j)=>`<text x="${x}" y="${y+5+(j-(n-1)/2)*18}" text-anchor="middle" font-size="13.5" font-weight="${j==n-2?700:j==n-1?500:600}" fill="${j==n-2?'#1f6b7a':j==n-1?'#4a5d53':'#123524'}">${v}</text>`).join('')}
+   RV.box.push([x-bw/2,x+bw/2,y-n*9.5-5,y+n*9.5+5]);t+=`<rect x="${x-bw/2}" y="${y-n*9.5-5}" width="${bw}" height="${n*19+10}" rx="9" fill="#f6f2e6"/>`+[...l,say[i],ev].map((v,j)=>`<text x="${x}" y="${y+5+(j-(n-1)/2)*18}" text-anchor="middle" font-size="13.5" font-weight="${j==n-2?700:j==n-1?500:600}" fill="${j==n-2?'#1f6b7a':j==n-1?'#4a5d53':'#123524'}">${v}</text>`).join('')}
   else t+=`<circle cx="${x}" cy="${y}" r="12" fill="#f6f2e6"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#123524">${i+1}</text>`});
  E.forEach((e,i)=>{const y=Y(i+1),v=bd(o[i]),ch=was&&bd(was[i])!=v?'was '+bd(was[i]):'',fs=big?21:sm?17:19;
-  t+=`<a href="${'#' + e.id}" aria-label="${e.n}, ${v}${ch?', '+ch:''}"><rect x="${end}" y="${y-26}" width="${lab}" height="52" fill="transparent"/><text class="nm" x="${end+10}" y="${y-3}" font-size="${sm?14:16}" font-weight="700" fill="#fff">${e.n}</text><text x="${end+10}" y="${y+18}" font-family="Fraunces,Georgia,serif" font-size="${v[0]=='u'?fs-3:fs}" font-weight="600" fill="${C[e.t]}">${v}${ch?`<tspan dx="8" font-family="Inter,sans-serif" font-size="13" font-weight="500" fill="#d5e0d3">${ch}</tspan>`:''}</text></a>`});
+  t+=`<a href="${'#'+e.id}" aria-label="${e.n}, ${v}${ch?', '+ch:''}"><rect x="${end}" y="${y-26}" width="${lab}" height="52" fill="transparent"/><text class="nm" x="${end+10}" y="${y-3}" font-size="${sm?14:16}" font-weight="700" fill="#fff">${e.n}</text><text x="${end+10}" y="${y+18}" font-family="Fraunces,Georgia,serif" font-size="${v[0]=='u'?fs-3:fs}" font-weight="600" fill="${C[e.t]}">${v}${ch?`<tspan dx="8" font-family="Inter,sans-serif" font-size="13" font-weight="500" fill="#d5e0d3">${ch}</tspan>`:''}</text></a>`});
  s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';s.innerHTML=g+t;
  document.getElementById('qs').innerHTML=Q.map((z,i)=>`<li><i>${i+1}</i><span><b>${z}</b> ${say[i]}. ${FE[i]}.</span></li>`).join('');
 }
@@ -391,49 +437,52 @@ function map(ob){const s=document.getElementById('map'),w=s.clientWidth;if(!w)re
  s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';s.innerHTML=o}
 
 /* boats */
-const P=(x,y,k=1,c='#e9a03a',arm='')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0V-17Q-9 -27 0 -27T9 -17V0Z" fill="${c}"/><path d="M2 0V-27Q9 -26 9 -17V0Z" fill="#000" opacity=".13"/><circle cy="-36" r="8.5" fill="#f3cfa6"/>${arm}</g>`;
+const P=(x,y,k=1,c='#e9a03a',arm='')=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="${arm==cheer?'hop':'sway'}" style="animation-delay:${-(x*37%29)/10}s"><path d="M-9 0V-17Q-9 -27 0 -27T9 -17V0Z" fill="${c}"/><path d="M2 0V-27Q9 -26 9 -17V0Z" fill="#000" opacity=".13"/><circle cy="-36" r="8.5" fill="#f3cfa6"/>${arm}</g></g>`;
 const reach=(dx)=>`<path d="M0 -18L${dx} -16" stroke="#f3cfa6" stroke-width="5" stroke-linecap="round"/>`;
 const cheer=`<path d="M-7 -20L-16 -38M7 -20L16 -38" stroke="#f3cfa6" stroke-width="5" stroke-linecap="round"/>`;
-const AI=(x,y,r=22)=>`<circle cx="${x}" cy="${y}" r="${r+7}" fill="#c9f1ff" opacity=".3"/><circle cx="${x}" cy="${y}" r="${r}" fill="#d8f4ff"/><path d="M${x} ${y+r}A${r} ${r} 0 0 0 ${x+r} ${y}A${r*1.3} ${r*1.3} 0 0 1 ${x} ${y+r}Z" fill="#7cc4dc"/><text x="${x}" y="${y+r*.3}" text-anchor="middle" font-size="${r*.85}" font-weight="700" fill="#123b52">AI</text>`;
-const wheel=(x,y)=>`<path d="M${x} ${y}V${y+30}" stroke="#4b2d16" stroke-width="6"/><g stroke="#5f3a1c" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x-20} ${y}H${x+20}M${x} ${y-20}V${y+20}M${x-14} ${y-14}L${x+14} ${y+14}M${x+14} ${y-14}L${x-14} ${y+14}"/></g>`;
+const AI=(x,y,r=22)=>`<circle class="halo" cx="${x}" cy="${y}" r="${r+7}" fill="#c9f1ff" opacity=".3" style="animation-delay:${-x/90}s"/><circle cx="${x}" cy="${y}" r="${r}" fill="#d8f4ff"/><path d="M${x} ${y+r}A${r} ${r} 0 0 0 ${x+r} ${y}A${r*1.3} ${r*1.3} 0 0 1 ${x} ${y+r}Z" fill="#7cc4dc"/><text x="${x}" y="${y+r*.3}" text-anchor="middle" font-size="${r*.85}" font-weight="700" fill="#123b52">AI</text>`;
+const wheel=(x,y)=>`<path d="M${x} ${y}V${y+30}" stroke="#4b2d16" stroke-width="6"/><g class="whl" stroke="#5f3a1c" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x-20} ${y}H${x+20}M${x} ${y-20}V${y+20}M${x-14} ${y-14}L${x+14} ${y+14}M${x+14} ${y-14}L${x-14} ${y+14}"/></g>`;
 const hull=(x,y,w,h,c='#8b4f28')=>`<path d="M${x} ${y}H${x+w}Q${x+w-8} ${y+h} ${x+w-46} ${y+h}H${x+38}Q${x+8} ${y+h} ${x} ${y}Z" fill="${c}"/><path d="M${x+4} ${y+h*.45}Q${x+14} ${y+h} ${x+38} ${y+h}H${x+w-46}Q${x+w-16} ${y+h} ${x+w-5} ${y+h*.45}Z" fill="#000" opacity=".18"/><path d="M${x-3} ${y}H${x+w+3}" stroke="#f0dcb4" stroke-width="6" stroke-linecap="round"/>`;
-const sea=(a,b)=>`<path d="M0 236Q30 226 60 236T120 236T180 236T240 236T300 236T360 236T420 236T480 236T540 236V300H0Z" fill="${a}"/><path d="M-30 262Q0 252 30 262T90 262T150 262T210 262T270 262T330 262T390 262T450 262T510 262V300H-30Z" fill="${b}"/>`;
-const wrap=(id,e,sky,sun,far,w1,w2,x)=>`<svg viewBox="0 0 480 300" role="img" aria-label="${e}"><defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="480" height="300" fill="url(#g-${id})"/>${sun}<rect y="184" width="480" height="116" fill="${far}"/>${x}${sea(w1,w2)}</svg>`;
+const sea=(a,b)=>`<path class="w1" d="M-120 236Q-90 226 -60 236${Array.from({length:12},(_,i)=>'T'+i*60+' 236').join('')}V300H-120Z" fill="${a}"/><path class="w2" d="M-150 262Q-120 252 -90 262${Array.from({length:13},(_,i)=>'T'+(i*60-30)+' 262').join('')}V300H-150Z" fill="${b}"/>`;
+const wrap=(id,e,sky,sun,far,w1,w2,x)=>`<svg viewBox="0 0 480 300" role="img" aria-label="${e}"><defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="480" height="300" fill="url(#g-${id})"/>${sun}<rect y="184" width="480" height="116" fill="${far}"/><g class="b-${id}">${x}</g>${sea(w1,w2)}</svg>`;
 const sunAt=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const hills=(c,d)=>`<path d="M0 186V150Q50 110 100 148T200 142T300 160T380 186Z" fill="${c}"/><path d="M240 186Q320 128 380 152T480 134V186Z" fill="${d}"/>`;
 const clouds=`<path d="M-10 0H490V48Q450 76 410 54Q370 86 320 58Q270 92 220 60Q170 88 120 56Q70 82 30 54Q0 66 -10 50Z" fill="#232c36"/>`;
-const stars=Array.from({length:34},(_,i)=>`<circle cx="${(i*137)%480}" cy="${(i*53)%165}" r="${1+i%3*.6}" fill="#fff" opacity=".8"/>`).join('');
+const stars=Array.from({length:34},(_,i)=>`<circle cx="${(i*137)%480}" cy="${(i*53)%165}" r="${1+i%3*.6}" fill="#fff" opacity=".8" class="star" style="animation-delay:${-i*.7}s"/>`).join('');
 const bars=(x,y,w,h,n)=>`<g stroke="#26313a" stroke-width="5" fill="none"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><path d="${Array.from({length:n},(_,i)=>`M${x+w*(i+1)/(n+1)} ${y}v${h}`).join('')}"/></g>`;
-const oar=(x)=>`<path d="M${x} 188L${x-34} 246" stroke="#e7c58c" stroke-width="5" stroke-linecap="round"/>`;
+const oar=(x)=>`<path class="oar" style="transform-origin:${x}px 188px" d="M${x} 188L${x-34} 246" stroke="#e7c58c" stroke-width="5" stroke-linecap="round"/>`;
+const birds='<g class="fly" stroke="#5d4a3a" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M0 46q7 -8 12 0q6 -8 13 0M34 62q6 -7 10 0q5 -7 11 0M52 36q5 -6 9 0q4 -6 9 0"/></g>';
 const S={
 none:()=>wrap('none','People rowing and steering their own boat, with no AI aboard',['#a9d6de','#e9f0dc'],sunAt(390,64,24,'#fff3c4')+hills('#8fb59a','#6f9c84'),'#5f9fa8','#3f7f8b','#2f6a77',
  P(150,206,1.05,'#c8862a')+P(205,206,1.05,'#3f7d5c')+P(260,206,1.05,'#b5523a')+P(322,206,1.12,'#e9a03a',reach(26))+wheel(356,182)+hull(100,204,290,46)+oar(168)+oar(223)+oar(278)),
-collapse:()=>wrap('collapse','A broken boat sinking in a storm while two people cling to wreckage',['#3b4653','#8a7d78'],clouds+'<path d="M352 58L330 104H350L334 146L378 92H356L370 58Z" fill="#f6dd7c"/>','#3f5560','#2c414c','#203440',
- `<g transform="rotate(-27 190 210)">${hull(90,196,210,58,'#6b3d22')}<path d="M190 196V92" stroke="#4b2d16" stroke-width="8"/><path d="M194 98L262 128L240 142L258 168L194 182Z" fill="#d9d2c0"/></g>`+`<g transform="rotate(5 370 232)">${P(350,232,1,'#b5523a',cheer)}${P(392,232,1,'#c8862a')}<rect x="318" y="230" width="106" height="11" rx="4" fill="#9a6336"/></g>`),
+collapse:()=>wrap('collapse','A broken boat sinking in a storm while two people cling to wreckage',['#3b4653','#8a7d78'],clouds+'<path class="rain" d="'+Array.from({length:70},(_,i)=>`M${(i*89)%560} ${(i*47)%330-60}l-7 20`).join('')+'" stroke="#b9c8d2" stroke-width="2" opacity=".45"/><path class="bolt" d="M352 58L330 104H350L334 146L378 92H356L370 58Z" fill="#f6dd7c"/>','#3f5560','#2c414c','#203440',
+ `<g class="sink"><g transform="rotate(-27 190 210)">${hull(90,196,210,58,'#6b3d22')}<path d="M190 196V92" stroke="#4b2d16" stroke-width="8"/><path d="M194 98L262 128L240 142L258 168L194 182Z" fill="#d9d2c0"/></g></g>`+`<g class="raft"><g transform="rotate(5 370 232)">${P(350,232,1,'#b5523a',cheer)}${P(392,232,1,'#c8862a')}<rect x="318" y="230" width="106" height="11" rx="4" fill="#9a6336"/></g></g>`),
 few:()=>wrap('few','One ruler at the wheel with a chained AI, and everyone else locked below deck',['#5d4a5e','#c98a6b'],sunAt(70,120,26,'#f2a071'),'#4a5670','#37435c','#28334a',
  `<rect x="250" y="112" width="160" height="60" fill="#3a2430"/>`+P(300,112,1.35,'#8c1f2c',reach(24)+'<path d="M-9 -44H9L12 -56L5 -50L0 -59L-5 -50L-12 -56Z" fill="#f4bd55"/>')+wheel(346,84)+AI(394,82,20)+'<path d="M394 104V112M374 92Q362 106 356 110" stroke="#1f2430" stroke-width="5" stroke-dasharray="6 4" fill="none"/>'+hull(50,170,390,82,'#54303a')+`<rect x="84" y="182" width="230" height="44" rx="6" fill="#1d1620"/>`+[108,146,184,222,260,294].map((x,i)=>P(x,228,.85,['#8a7a6a','#6f7d78','#85706f'][i%3])).join('')+bars(84,182,230,44,9)),
 uneven:()=>wrap('uneven','A large yacht with a few people and an AI, towing a crowded raft',['#9cc7d6','#f3dfbd'],sunAt(408,56,22,'#fff0b8')+hills('#9db9a6','#7fa18f'),'#5c97a5','#3e7b8b','#2c6575',
- '<path d="M218 222Q190 244 158 232" stroke="#f0dcb4" stroke-width="4" fill="none"/>'+`<rect x="276" y="126" width="140" height="46" rx="6" fill="#fffaf0"/><path d="M290 140H402" stroke="#8fb9c6" stroke-width="12" stroke-dasharray="20 8"/>`+P(296,126,1,'#173D2A',cheer)+P(338,126,1.02,'#e9a03a',reach(24))+wheel(370,104)+AI(404,102,17)+hull(214,170,246,76,'#f7f1e2')+[36,62,88,114,140].map((x,i)=>P(x,i%2?230:234,.95,['#8a6b4d','#6c7f74','#a0664b'][i%3])).join('')+'<rect x="16" y="230" width="146" height="12" rx="4" fill="#9a6336"/>'),
-shared:()=>wrap('shared','Many people celebrating on a sailing boat, one of them steering while an AI helps drive it',['#f6c56a','#fdeecb'],sunAt(240,150,48,'#fff6d6')+hills('#c9a860','#a9a465'),'#4f9aa8','#36808f','#256a7a',
- '<path d="M226 200V34" stroke="#5f3a1c" stroke-width="8"/><path d="M234 40Q330 92 322 158H234Z" fill="#fffaf0"/><path d="M234 104Q286 120 324 142L322 158H234Z" fill="#000" opacity=".07"/><path d="M218 54Q150 104 146 158H218Z" fill="#f1e3c2"/>'+P(112,206,1,'#3f7d5c',cheer)+P(146,206,1,'#b5523a')+P(180,206,1,'#c8862a',cheer)+AI(226,178,20)+P(276,206,1,'#2d6b73')+P(308,206,1,'#8c5a9e',cheer)+P(354,206,1.12,'#e9a03a',reach(25))+wheel(388,182)+hull(78,204,346,52)),
-guardian:()=>wrap('guardian','An AI steering while people relax on deck',['#f2b6a0','#fde6cf'],sunAt(96,128,34,'#fff1d6'),'#6aa3ae','#4a8897','#367384',
+ '<path d="M218 222Q190 244 158 232" stroke="#f0dcb4" stroke-width="4" fill="none"/>'+`<rect x="276" y="126" width="140" height="46" rx="6" fill="#fffaf0"/><path d="M290 140H402" stroke="#8fb9c6" stroke-width="12" stroke-dasharray="20 8"/>`+P(296,126,1,'#173D2A',cheer)+P(338,126,1.02,'#e9a03a',reach(24))+wheel(370,104)+AI(404,102,17)+hull(214,170,246,76,'#f7f1e2')+'<g class="raft">'+[36,62,88,114,140].map((x,i)=>P(x,i%2?230:234,.95,['#8a6b4d','#6c7f74','#a0664b'][i%3])).join('')+'<rect x="16" y="230" width="146" height="12" rx="4" fill="#9a6336"/></g>'),
+shared:()=>wrap('shared','Many people celebrating on a sailing boat, one of them steering while an AI helps drive it',['#f6c56a','#fdeecb'],'<g class="rays" stroke="#fff6d6" stroke-width="16" opacity=".3">'+Array.from({length:12},(_,i)=>`<path d="M240 150L${240+330*Math.cos(i*Math.PI/6)} ${150+330*Math.sin(i*Math.PI/6)}"/>`).join('')+'</g>'+sunAt(240,150,48,'#fff6d6')+birds+hills('#c9a860','#a9a465'),'#4f9aa8','#36808f','#256a7a',
+ '<path d="M226 200V34" stroke="#5f3a1c" stroke-width="8"/><path class="sail" d="M234 40Q330 92 322 158H234Z" fill="#fffaf0"/><path d="M234 104Q286 120 324 142L322 158H234Z" fill="#000" opacity=".07"/><path d="M218 54Q150 104 146 158H218Z" fill="#f1e3c2"/>'+P(112,206,1,'#3f7d5c',cheer)+P(146,206,1,'#b5523a')+P(180,206,1,'#c8862a',cheer)+AI(226,178,20)+P(276,206,1,'#2d6b73')+P(308,206,1,'#8c5a9e',cheer)+P(354,206,1.12,'#e9a03a',reach(25))+wheel(388,182)+hull(78,204,346,52)),
+guardian:()=>wrap('guardian','An AI steering while people relax on deck',['#f2b6a0','#fde6cf'],sunAt(96,128,34,'#fff1d6')+birds,'#6aa3ae','#4a8897','#367384',
  '<path d="M150 204V122" stroke="#5f3a1c" stroke-width="5"/><path d="M92 128Q150 70 208 128Z" fill="#e2684a"/><path d="M131 128Q150 62 169 128Z" fill="#fffaf0"/>'+[[116,'#3f7d5c'],[206,'#8c5a9e'],[276,'#c8862a']].map(([x,c])=>`<path d="M${x-26} 202L${x-16} 178" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M${x-26} 200H${x+34}" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M${x-10} 181L${x+4} 193H${x+30}" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${x-16}" cy="167" r="8.5" fill="#f3cfa6"/>`).join('')+AI(338,172,25)+wheel(382,178)+hull(66,204,356,52)),
 kept:()=>wrap('kept','An AI steering with people shut in a cage on deck',['#6f8791','#c4c6b8'],sunAt(400,62,20,'#e6e6d2'),'#55747e','#415e69','#304b56',
  '<rect x="98" y="128" width="176" height="76" fill="#35434b" opacity=".45"/>'+[124,160,198,238].map((x,i)=>P(x,204,1,['#8a7a6a','#7b8a84','#96766a','#80788c'][i])).join('')+bars(98,128,176,76,7)+AI(334,172,25)+wheel(378,178)+hull(66,204,356,52,'#5c5148')),
 replaced:()=>wrap('replaced','AI sailing at night with nobody aboard',['#0b1230','#3a3f6b'],stars+sunAt(92,62,22,'#f1ecd2'),'#232c55','#1a2246','#121938',
- '<path d="M206 200V44" stroke="#3a3146" stroke-width="8"/><path d="M214 50Q300 98 294 160H214Z" fill="#8d93bd"/>'+AI(140,178,17)+AI(256,178,17)+AI(334,172,25)+wheel(378,178)+hull(66,204,356,52,'#3c2f4a'))};
+ '<path d="M206 200V44" stroke="#3a3146" stroke-width="8"/><path class="sail" d="M214 50Q300 98 294 160H214Z" fill="#8d93bd"/>'+AI(140,178,17)+AI(256,178,17)+AI(334,172,25)+wheel(378,178)+hull(66,204,356,52,'#3c2f4a'))};
 const K={"collapse": ["Some, perhaps", "Nobody, really", "Badly"], "none": ["Yes", "People", "Much as now"], "few": ["Yes", "A handful of people", "As the rulers allow"], "uneven": ["Yes", "People, unequally", "Often better, but far from equally"], "shared": ["Yes", "People, together", "Well, nearly everyone"], "guardian": ["Yes", "AI", "Very well"], "kept": ["Yes", "AI", "Badly, or ignored"], "replaced": ["No", "AI", "Nobody is left"]};
 const ONE=LV.map(v=>calc(C0,new Set([v.id])));
 const how=(a,b)=>{const k=b/a;return k>=1.5?'much likelier':k>=1.1?'likelier':k>1?'slightly likelier':k<=.67?'much less likely':k<=.9?'less likely':'slightly less likely'};
 const top=i=>LV.map((v,j)=>({n:v.n,a:ONE[j][i]})).sort((a,b)=>Math.abs(b.a-OB[i])-Math.abs(a.a-OB[i])).slice(0,3).filter(v=>Math.abs(v.a/OB[i]-1)>.05).map(v=>`<li>${v.n} <b>${how(OB[i],v.a)}</b></li>`).join('')||'<li>None of these. It turns on whether progress stalls, or a ban holds.</li>';
 const ORDER=['shared','uneven','none','guardian','collapse','few','kept','replaced'];
-document.getElementById('ends').innerHTML=ORDER.map(k=>{const e=E.find(z=>z.id==k);return`<article class="end" id="${k}">${S[k]()}<div><h3>${e.n}</h3><div class="tri">${V3.map(q=>`<span>${PRE[q].k}<b class="${e.t}">${bd(BV[q][E.indexOf(e)])}</b></span>`).join('')}</div><p class="v ${e.t}">${e.v}</p><p class="def">${e.d}</p><dl>${['People still here?','Who steers?','How do people live?'].map((q,i)=>`<div><dt>${q}</dt><dd>${K[k][i]}</dd></div>`).join('')}</dl><div class="pc"><p><b class="good">What’s good</b>${e.g}</p><p><b class="bad">What’s bad</b>${e.b}</p></div></div><details class="more" style="grid-column:1/-1"><summary>What would have to happen, and what would change it</summary><ol class="path">${e.p.map((z,i)=>`<li><b>${i+1}.</b> ${z}</li>`).join('')}</ol><div class="three"><div><h4>What would change this most, in our middle view</h4><ul>${top(E.indexOf(e))}</ul></div><div><h4>Point of no return</h4>${e.x}</div><div><h4>What we know today</h4>${e.s[0]} <a href="${e.s[1]}">${e.s[2]}</a></div></div></details></article>`}).join('');
+document.getElementById('pick').innerHTML=ORDER.map(k=>{const e=E.find(z=>z.id==k);return`<a data-e="${k}" href="${'#'+e.id}" style="--c:var(--${e.t})"><i class="th" aria-hidden="true">${S[k]().replace('viewBox="0 0 480 300"',`viewBox="0 ${k=='few'?26:60} 480 190" preserveAspectRatio="xMidYMid slice"`).replace(/g-(\w+)/g,'t-$1')}</i><span>${e.n}</span><b>${bd(OB[E.indexOf(e)])}</b></a>`}).join('');
+document.getElementById('ends').innerHTML=ORDER.map((k,at)=>{const e=E.find(z=>z.id==k);return`<article class="end" id="${k}">${S[k]()}<div><h3 tabindex="-1">${e.n}</h3><div class="tri">${V3.map(q=>`<span>${PRE[q].k}<b class="${e.t}">${bd(BV[q][E.indexOf(e)])}</b></span>`).join('')}</div><p class="v ${e.t}">${e.v}</p><p class="def">${e.d}</p><dl>${['People still here?','Who steers?','How do people live?'].map((q,i)=>`<div><dt>${q}</dt><dd>${K[k][i]}</dd></div>`).join('')}</dl><div class="pc"><p><b class="good">What’s good</b>${e.g}</p><p><b class="bad">What’s bad</b>${e.b}</p></div></div><details class="more" style="grid-column:1/-1"><summary>What would have to happen, and what would change it</summary><ol class="path">${e.p.map((z,i)=>`<li><b>${i+1}.</b> ${z}</li>`).join('')}</ol><div class="three"><div><h4>What would change this most, in our middle view</h4><ul>${top(E.indexOf(e))}</ul></div><div><h4>Point of no return</h4>${e.x}</div><div><h4>What we know today</h4>${e.s[0]} <a href="${e.s[1]}">${e.s[2]}</a></div></div></details><div class="pn">${[[7,'← '],[1,'']].map(([d,a])=>{const z=E.find(q=>q.id==ORDER[(at+d)%8]);return`<a href="${'#'+z.id}">${a}${z.n}${a?'':' →'}</a>`}).join('')}</div></article>`}).join('');
 const PR=LV.map(v=>({v,e:V3.map(k=>{const o=calc(PRE[k].f,new Set([v.id]));return{k,d:badOf(BV[k])-badOf(o),u:o[4]-BV[k][4]}})})).sort((a,b)=>{const t=x=>x.e.reduce((q,z)=>q+z.d+z.u,0);return t(b)-t(a)}),MX=Math.max(...PR.flatMap(x=>x.e.flatMap(z=>[z.d,z.u])));
-document.getElementById('probs').innerHTML=GR.map(([gn,a])=>`<div class="gh">${gn}</div>`+PR.filter(x=>a.includes(x.v.id)).map(({v,e})=>`<article class="prob"><div><h3>${v.n}</h3><p><b>Solved looks like:</b> ${v.ok}</p><details><summary>Where it stands today, and how we sized it</summary><p style="margin-top:0"><b>Today:</b> ${v.now} <a href="${v.u}">${v.l}</a></p><p><b>Size of effect:</b> ${v.e}</p></details><span class="tag ${v.pub?'':'jud'}">${v.pub?'Indirect evidence':'Our judgement'}</span></div><div class="gg">${[['Fewer bad endings','d','var(--bad)'],['More of the best ending','u','#d9952a']].map(([n,f,c])=>`<div><div class="bh">${n}</div><div class="gb">${e.map(z=>`<span>${PRE[z.k].k}</span>${z[f]>=.005?`<span class="gv"><i style="width:calc((100% - 48px)*${z[f]/MX});background:${c}"></i>${Math.round(z[f]*100)} pt${Math.round(z[f]*100)>1?'s':''}</span>`:z[f]<=-.005?`<span>${Math.round(-z[f]*100)} pt${Math.round(-z[f]*100)>1?'s':''} ${f=='u'?'less':'more'}</span>`:'<span>under 1 pt</span>'}`).join('')}</div></div>`).join('')}</div></article>`).join('')).join('');
-document.getElementById('forks').innerHTML=FK.map((k,j)=>`<article class="fork"><div><h3>${k.q}</h3><p class="tot" id="ft${j}"></p><p class="test"><b>The test:</b> ${k.test}</p></div><div>${k.s.map(([i,n,g,w,l])=>`<div class="step"><div class="top"><label for="fk${i}">${n}</label><output id="fo${i}" for="fk${i}"></output></div><input id="fk${i}" type="range" min="1" max="95"><div class="rng" aria-hidden="true"><i style="left:${(LO[i]*100-1)/.94}%;right:${100-(HI[i]*100-1)/.94}%"></i></div><p style="margin-top:8px">${tag(g).replace('class="tag','style="margin:0 8px 0 0" class="tag')} Our middle view is ${bd(C0[i])}. We’d believe anything from ${bd(LO[i])} to ${bd(HI[i])}.</p><details ${k.big?'open':''}><summary>Why this number</summary><p style="margin-top:0">${w} ${l.map(z=>`<a href="${z[1]}">${z[0]}</a>`).join(', ')}</p></details></div>`).join('')}</div></article>`).join('');
+const ef=z=>{const n=x=>Math.round(Math.abs(x)*100),[v,w]=Math.abs(z.d)>=Math.abs(z.u)?[z.d,'fewer bad endings']:[z.u,'more of the best'];return n(v)?`${n(v)} pt${n(v)>1?'s':''} ${w}`:'under 1 pt'};
+document.getElementById('probs').innerHTML=GR.map(([gn,a])=>`<div class="gh">${gn}</div>`+PR.filter(x=>a.includes(x.v.id)).map(({v,e})=>`<details class="prob"><summary><h3>${v.n}</h3><em>${ef(e[1])}</em></summary><div class="body"><div><p><b>Solved looks like:</b> ${v.ok}</p><p><b>Today:</b> ${v.now} <a href="${v.u}">${v.l}</a></p><p><b>Size of effect:</b> ${v.e}</p><span class="tag ${v.pub?'':'jud'}">${v.pub?'Indirect evidence':'Our judgement'}</span><br><button type="button" data-l="${v.id}"></button></div><div class="gg">${[['Fewer bad endings','d','var(--bad)'],['More of the best ending','u','#d9952a']].map(([n,f,c])=>`<div><div class="bh">${n}</div><div class="gb">${e.map(z=>`<span>${PRE[z.k].k}</span>${z[f]>=.005?`<span class="gv"><i style="width:calc((100% - 48px)*${z[f]/MX});background:${c}"></i>${Math.round(z[f]*100)} pt${Math.round(z[f]*100)>1?'s':''}</span>`:z[f]<=-.005?`<span>${Math.round(-z[f]*100)} pt${Math.round(-z[f]*100)>1?'s':''} ${f=='u'?'less':'more'}</span>`:'<span>under 1 pt</span>'}`).join('')}</div></div>`).join('')}</div></div></details>`).join('')).join('');
+document.getElementById('forks').innerHTML=FK.map((k,j)=>`<details class="fork" ${j?'':'open'}><summary><h3>${k.q}</h3><span class="tot" id="ft${j}"></span></summary><div class="body"><div><p class="test"><b>The test:</b> ${k.test}</p></div><div>${k.s.map(([i,n,g,w,l])=>`<div class="step"><div class="top"><label for="fk${i}">${n}</label><output id="fo${i}" for="fk${i}"></output></div><input id="fk${i}" type="range" min="1" max="95"><div class="rng" aria-hidden="true"><i style="left:${(LO[i]*100-1)/.94}%;right:${100-(HI[i]*100-1)/.94}%"></i></div><p style="margin-top:8px">${tag(g).replace('class="tag','style="margin:0 8px 0 0" class="tag')} Our middle view is ${bd(C0[i])}. We’d believe anything from ${bd(LO[i])} to ${bd(HI[i])}.</p><details ><summary>Why this number</summary><p style="margin-top:0">${w} ${l.map(z=>`<a href="${z[1]}">${z[0]}</a>`).join(', ')}</p></details></div>`).join('')}</div></div></details>`).join('');
 if(innerWidth>=760)document.querySelectorAll('.more').forEach(d=>d.open=true);else document.querySelectorAll('.fork details').forEach(d=>d.open=false);
 const nm=k=>`<span class="l1">${k=='mine'?'Your numbers':PRE[k].n}</span><span class="s1">${vn(k)}</span>`;document.getElementById('pre').innerHTML=[...V3,'mine'].map(k=>`<button type="button" id="p-${k}">${nm(k)}</button>`).join('');
-document.getElementById('lev').innerHTML=GR.map(([n,a])=>`<div class="grp"><span>${n}</span><div class="row">${a.map(k=>`<button type="button" id="l-${k}">${LV.find(v=>v.id==k).n}</button>`).join('')}</div></div>`).join('')+'<button type="button" id="all" style="border-style:dashed"></button>';
+document.getElementById('lev').innerHTML=GR.map(([n,a],j)=>`<details ${j?'':'open'}><summary>${n}<em id="gc${j}"></em></summary><div class="row">${a.map(k=>`<button type="button" id="l-${k}">${LV.find(v=>v.id==k).n}</button>`).join('')}</div></details>`).join('')+'<button type="button" id="all" style="border-style:dashed"></button>';
 /* what-if section */
 function whatif(){const t=(x,y,z,a='start',f='var(--soft)',k=500,sz=14)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${k}" fill="${f}">${z}</text>`;
  let s,w,o;const H=300,R=V3.map(k=>[k,sim(PRE[k].f,undefined,st.r,st.i)]),c=R[1][1];
@@ -463,29 +512,46 @@ document.getElementById('ops').innerHTML=OP.map((o,j)=>{const c=[o.nt?'#2d6b73':
 document.getElementById('race').innerHTML=[['Calmer',-1],['As it stands',0],['More reckless',1]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join('');
 document.getElementById('inst').innerHTML=[['Weaker',-1],['As they stand',0],['Stronger',1]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join('');
 let vis=null,raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)');
-const draw=fast=>{const ks=keys(),q=Object.fromEntries(ks.map(k=>[k,calc(vf(k),st.on)])),cu=q[st.pre],b=st.on.size?calc(st.f):null,a=vis||cu,t0=performance.now();cancelAnimationFrame(raf);
+const draw=fast=>{dock();const ks=keys(),q=Object.fromEntries(ks.map(k=>[k,calc(vf(k),st.on)])),cu=q[st.pre],b=st.on.size?calc(st.f):null,a=vis||cu,t0=performance.now();cancelAnimationFrame(raf);
  const go=t=>{const u=fast||still.matches||!vis?1:Math.min(1,Math.max(0,(t-t0)/350)),e=1-(1-u)**3,p=a.map((x,i)=>x+(cu[i]-x)*e);river(p,b);map(p);vis=p;if(u<1)raf=requestAnimationFrame(go)};go(t0);views(q);
- [...V3,'mine'].forEach(k=>document.getElementById('p-'+k).setAttribute('aria-pressed',st.pre==k));document.getElementById('p-mine').hidden=!st.mine;LV.forEach(v=>document.getElementById('l-'+v.id).setAttribute('aria-pressed',st.on.has(v.id)));
+ [...V3,'mine'].forEach(k=>document.getElementById('p-'+k).setAttribute('aria-pressed',st.pre==k));document.getElementById('p-mine').hidden=!st.mine;LV.forEach(v=>{const on=st.on.has(v.id),b=document.querySelector(`[data-l=${v.id}]`);document.getElementById('l-'+v.id).setAttribute('aria-pressed',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Solved. Undo':'Solve this and watch the odds'});
+ GR.forEach(([,a],j)=>{const n=a.filter(k=>st.on.has(k)).length;document.getElementById('gc'+j).textContent=n?`${n} of ${a.length} solved`:`${a.length} problems`});
  document.getElementById('all').textContent=st.on.size?'Clear all':'Solve all fifteen';
- document.getElementById('pn').textContent=st.pre=='mine'?'Your own numbers, from the sliders further down.':PRE[st.pre].t+(st.pre=='central'?` Allowing for how unsure we are, we’d expect bad endings to land in the range ${rg(spread(st.f,st.on)[8])}.`:'');
+ document.getElementById('pn').textContent=st.pre=='mine'?'Your own numbers, from the sliders under Evidence.':PRE[st.pre].t+(st.pre=='central'?` Allowing for how unsure we are, we’d expect bad endings to land in the range ${rg(spread(st.f,st.on)[8])}.`:'');
  st.f.forEach((v,i)=>{const s=document.getElementById('fk'+i);s.value=Math.round(v*100);s.setAttribute('aria-valuetext',bd(v));document.getElementById('fo'+i).textContent=bd(v)});
  FK.forEach((k,j)=>document.getElementById('ft'+j).textContent=(k.w=='people'?'People: ':'Yes: ')+bd(k.tot(st.f)))};
 let sayT,sl;const tell=()=>{clearTimeout(sayT);sayT=setTimeout(()=>{document.getElementById('say').textContent=keys().map(k=>{const o=calc(vf(k),st.on);return`${vn(k)}: best ending ${bd(o[4])}, bad endings ${bd(badOf(o))}.`}).join(' ')},600)};
 const keep=()=>{tell();window.claude?.hot?.snapshot?.(()=>({v:5,on:[...st.on],pre:st.pre,mine:st.mine,r:st.r,i:st.i}))};
 [...V3,'mine'].forEach(k=>document.getElementById('p-'+k).addEventListener('click',()=>{st.pre=k;st.f=[...vf(k)];draw();keep()}));
-LV.forEach(v=>document.getElementById('l-'+v.id).addEventListener('click',()=>{st.on.has(v.id)?st.on.delete(v.id):st.on.add(v.id);draw();keep()}));
+LV.forEach(v=>[document.getElementById('l-'+v.id),document.querySelector(`[data-l=${v.id}]`)].forEach(b=>b.addEventListener('click',()=>{st.on.has(v.id)?st.on.delete(v.id):st.on.add(v.id);draw();keep()})));
 FK.forEach((_,i)=>document.getElementById('fk'+i).addEventListener('input',e=>{st.f=[...st.f];st.f[i]=e.target.value/100;st.mine=st.f;st.pre='mine';cancelAnimationFrame(sl);sl=requestAnimationFrame(()=>draw(true));keep()}));
 [['race','r'],['inst','i']].forEach(([d,k])=>document.getElementById(d).addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[k]=+b.dataset.v;whatif();keep()}}));
+document.getElementById('s1').addEventListener('click',()=>launch(1));document.getElementById('s100').addEventListener('click',()=>launch(100));
+let pz=false;const PZ=document.querySelectorAll('.pz'),setPz=()=>{PZ.forEach(b=>{b.textContent=pz?'Play the animations':'Pause the animations'});document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('still',pz))};setPz();PZ.forEach(b=>b.addEventListener('click',()=>{pz=!pz;setPz()}));
 document.getElementById('all').addEventListener('click',()=>{st.on=st.on.size?new Set():new Set(LV.map(v=>v.id));draw();keep()});
 document.getElementById('reset').addEventListener('click',()=>{const{r,i}=st;st={...fresh(),r,i};draw();keep()});
 window.claude?.hot?.ready?.(d=>{if(d?.v==5&&(d.mine||V3.includes(d.pre))){st={...fresh(),on:new Set(d.on),pre:d.pre,mine:d.mine,r:d.r||0,i:d.i||0};st.f=[...vf(st.pre)];draw();whatif()}});
-draw(true);whatif();let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!=lw||!document.getElementById('river').innerHTML){lw=innerWidth;draw(true);whatif()}});ro.observe(document.body);
+/* tabs: one part at a time. Every part and every ending has its own address. */
+const TAB={map:'map',views:'map',endings:'endings',problems:'problems',whatif:'problems',evidence:'evidence',subs:'evidence',opinion:'evidence',about:'about'},NX={map:['endings','The eight endings'],endings:['problems','The problems that would shift the odds'],problems:['whatif','What if the world were calmer, or more reckless?'],whatif:['evidence','The evidence behind the odds'],evidence:['subs','Forks within the forks'],subs:['opinion','What people think'],opinion:['about','About this map'],about:['map','Back to the map']};
+let at='map',en='shared';const tabs=document.getElementById('tabs'),$$=q=>[...document.querySelectorAll(q)],cur=(a,on)=>on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');
+function show(h,move){const isE=ORDER.includes(h);if(!isE&&!TAB[h])return false;const was=at;if(isE)en=h;at=isE?'endings':h=='views'?'map':h;const t=TAB[at];
+ $$('[data-r]').forEach(x=>x.hidden=x.dataset.r!=at);$$('.sub').forEach(x=>x.hidden=x.dataset.t!=t);$$('.end').forEach(x=>x.hidden=x.id!=en);
+ tabs.querySelectorAll('a').forEach(a=>cur(a,a.hash=='#'+t));$$('.sub a').forEach(a=>cur(a,a.hash=='#'+at));$$('#pick a').forEach(a=>cur(a,a.dataset.e==en));
+ document.getElementById('bar').hidden=!['map','problems','evidence'].includes(at);const n=document.getElementById('nx');n.href='#'+NX[at][0];n.textContent=NX[at][1]+(at=='about'?'':' →');
+ draw(true);whatif();
+ if(move){const top=tabs.previousElementSibling.getBoundingClientRect().bottom+scrollY,go=y=>scrollTo({top:y,behavior:'instant'});
+  if(isE){const a=document.getElementById(en),y=a.getBoundingClientRect().top;if(was!='endings'||y<50||y>innerHeight*.45)go(y+scrollY-60);a.querySelector('h3').focus({preventScroll:true})}
+  else if(h=='views')document.getElementById('views').scrollIntoView();else if(scrollY>top||was!=at&&tabs.getBoundingClientRect().top>innerHeight*.6)go(top)}
+ return true}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;const h=a.getAttribute('href').slice(1);if(show(h,true)){e.preventDefault();try{history.pushState(null,'','#'+h)}catch{}}});
+addEventListener('popstate',()=>show(location.hash.slice(1)||'map',true));
+show(location.hash.slice(1),true)||show('map');let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!=lw||!document.getElementById('river').innerHTML){lw=innerWidth;draw(true);whatif()}});ro.observe(document.body);
 }
 </script>
 </div>
 
 <section class="wrap" aria-label="More on this">
-  <div class="next">
+  <div class="more">
     <div>
       <h2 class="h-serif">Read more on this</h2>
       <p><a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a> is about what odds like these mean. <a href="/writing/what-comes-after-agents">What Comes After Agents?</a> is about the steps on the way.</p>

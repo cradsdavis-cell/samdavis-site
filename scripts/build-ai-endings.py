@@ -33,22 +33,27 @@ css = once(css, ':root[data-theme=light]{color-scheme:light}:root[data-theme=dar
 css = once(css, 'html{scroll-behavior:smooth;scroll-padding-top:20px}\n', '')
 css = once(css, '@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}\n', '')
 css = once(css, 'body{margin:0;background', '&{background')
+css = once(css, 'overflow-x:clip}', '}')  # the page's own body already clips, and the tabs need to stick
+# keyframes can't be nested, so they go in beside .ae
+KF = r'@keyframes [\w-]+\{(?:[^{}]*\{[^{}]*\})+\}'
+keyframes = ''.join(re.findall(KF, css))
+css = re.sub(KF, '', css)
+assert '@keyframes' not in css
 assert not re.search(r'(^|[},])\s*(html|body|:root)\b', css), 'a page-level rule would leak'
 
 body = tool[tool.index('<body>') + 6:tool.index('</body>')].strip()
-body = once(body, '<main class="band" id="endings">', '<div class="band" id="endings">')
+body = once(body, '<main class="band" id="endings"', '<div class="band" id="endings"')
 body = once(body, '</main>', '</div>')
-body = once(body, '<header class="band hero">', '<div class="band hero">')
+body = once(body, '<header class="band title">', '<div class="band title">')
 body = once(body, '</header>', '</div>')
-body = once(body, '<footer class="band" id="method">', '<section class="band" id="method">')
+body = once(body, '<footer class="band" id="about"', '<section class="band" id="about"')
 body = once(body, '</footer>', '</section>')
 body = body.replace('https://restlessoptimism.com/writing/', '/writing/')
-# tests/deadLinks.test.js reads href="#..." literally, so the link the script builds is spelled another way
-body = once(body, 'href="#${e.id}"', "href=\"${'#' + e.id}\"")
+# tests/deadLinks.test.js reads href="#..." literally, so links the script builds are spelled another way
+body = re.sub(r'href="#\$\{([^}]+)\}"', r'''href="${'#'+\1}"''', body)
 # the tool lines up with the masthead's margins
 css += '''
-.band{padding-inline:max(var(--gut),calc(50% - 640px))}.in{max-width:none}
-.src .score{padding-inline:max(var(--gut),calc(50vw - 640px))}.src .score>*{max-width:none}'''
+.band,.tabs,.sub,#bar{padding-inline:max(var(--gut),calc(50% - 640px))}.in{max-width:none}.score>*{max-width:none}'''
 
 mast = cut(writing, '<header class="mast">', '</header>').replace(' aria-current="page"', '')
 foot = cut(writing, '<footer class="foot">', '</footer>').replace(' aria-current="page"', '')
@@ -73,14 +78,15 @@ page = f'''<!doctype html>
 <link rel="stylesheet" href="/ro.css">
 <style>
 html{{scroll-behavior:smooth;scroll-padding-top:20px}}
+{keyframes}
 @media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}
 body{{overflow-x:clip}}
-.next{{padding:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,88px)}}
-.next h2{{font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:0 0 12px}}
-.next p{{font-size:17px;line-height:1.55;color:var(--soft);margin:0 0 16px;max-width:34em}}
-.next p a{{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}}
-.next+.foot{{margin-top:0}}
-@media(max-width:900px){{.next{{grid-template-columns:1fr}}}}
+.more{{padding:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,88px)}}
+.more h2{{font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:0 0 12px}}
+.more p{{font-size:17px;line-height:1.55;color:var(--soft);margin:0 0 16px;max-width:34em}}
+.more p a{{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}}
+.more+.foot{{margin-top:0}}
+@media(max-width:900px){{.more{{grid-template-columns:1fr}}}}
 .ae{{
 {css.strip()}
 }}
@@ -109,7 +115,7 @@ body{{overflow-x:clip}}
 </div>
 
 <section class="wrap" aria-label="More on this">
-  <div class="next">
+  <div class="more">
     <div>
       <h2 class="h-serif">Read more on this</h2>
       <p><a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a> is about what odds like these mean. <a href="/writing/what-comes-after-agents">What Comes After Agents?</a> is about the steps on the way.</p>
