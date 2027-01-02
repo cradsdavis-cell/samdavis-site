@@ -13,6 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/scrollcraft.css">
 <link rel="stylesheet" href="/ro.css">
+<link rel="stylesheet" href="/mapcard.css">
 <style>
 /* ---------------------------------------------- head: essays, and the letter */
 .whead{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,440px);gap:clamp(40px,6vw,88px);align-items:start}
@@ -20,6 +21,7 @@
 .whead .meta{font:14px/1.6 var(--sans);color:var(--soft);margin:0}
 .whead .meta a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
 .whead .meta a:hover{color:var(--amb-ink)}
+.whead .mapcard{margin-top:clamp(26px,3vw,36px)}
 .letter{background:var(--paper);padding:28px 28px 24px;border-top:2px solid var(--ink);position:relative}
 .letter::before{content:"";position:absolute;left:28px;top:-7px;width:10px;height:10px;border-radius:50%;background:var(--bone);border:2px solid var(--amb)}
 .letter h2{font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:24px;line-height:1.2;letter-spacing:-.012em;margin:12px 0 10px}
@@ -176,6 +178,15 @@
       <p class="eyebrow">Writing</p>
       <h1 class="h-serif" id="w-h">Let&rsquo;s go deep into the AI conversation: technically, economically, politically and philosophically.</h1>
       <p class="meta"><a href="/writing/feed.xml">Follow by RSS</a> &middot; Each essay says under its byline how it was written.</p>
+      <a class="mapcard" href="/ai-endings">
+        <picture><source media="(max-width:900px)" srcset="/assets/ai-endings/four.svg" width="976" height="556"><img src="/assets/ai-endings/eight.svg" alt="" width="1968" height="556"></picture>
+        <div class="mc">
+          <span class="eyebrow">An interactive map</span>
+          <h2 class="mt">Where could AI take us by 2100?</h2>
+          <span class="ml">Eight ways it could turn out, from nearly everyone better off to no humans left, with rough odds on each. Solve a problem and watch the odds change, or send 100 boats down the river and see where they end up.</span>
+          <span class="go">Open the map <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
     </div>
     <div class="wside">
     <aside class="letter" aria-labelledby="l-h">
@@ -226,7 +237,8 @@
     <li><h3>Will AI end us?</h3>
       <p>In the biggest survey of AI researchers, half of those who answered put the chance of AI causing human extinction, or something as permanent, at 10% or more. I wouldn&rsquo;t climb a route with a 1% chance of falling to my death.</p>
       <p class="first">Start with <a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a> <span class="min">&middot; 6 min</span></p>
-      <p class="then">Then <a href="/writing/what-comes-after-agents">What Comes After Agents?</a>, and a map of <a href="/ai-endings">eight ways it could go</a></p></li>
+      <p class="then">Then <a href="/writing/what-comes-after-agents">What Comes After Agents?</a></p>
+      <p class="then">Or see the odds: <a href="/ai-endings">a map of eight ways it could go</a></p></li>
     <li><h3>Can it be conscious?</h3>
       <p>For a few seconds inside a wave in Hawaii I was totally aware, and I wasn&rsquo;t analysing any of it. Maybe being intelligent and being conscious are two different things.</p>
       <p class="first">Start with <a href="/writing/what-was-steering">What Was Steering?</a> <span class="min">&middot; 10 min</span></p>

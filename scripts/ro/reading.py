@@ -494,6 +494,12 @@ NEXT = {
 }
 
 
+# The essays about where this all ends up lead to the map of it first (Sam, 3 Jan 2027: "Make the leads to this page clearer")
+MAP = ('\n        <li><a href="/ai-endings"><b>Where could AI take us by 2100?</b><span>An interactive map of eight ways it could turn out, '
+       'with rough odds on each.</span></a></li>')
+TO_MAP = ('is-ten-percent-a-lot', 'what-comes-after-agents', 'which-love')
+
+
 def listed(slug):
     """An essay's title and line, as the Writing page prints them."""
     m = re.search(rf'<a href="/writing/{slug}">.*?<h[23][^>]*>(.*?)</h[23]>\s*<p[^>]*>(.*?)</p>', index, re.S)
@@ -505,6 +511,8 @@ def read_next(slug):
     i = SLUGS.index(slug)
     picks = NEXT.get(slug) or [s for s in SLUGS[i + 1:] + SLUGS[:i]][:3]
     rows = ''.join('\n        <li><a href="/writing/{0}"><b>{1}</b><span>{2}</span></a></li>'.format(s, *listed(s)) for s in picks)
+    if slug in TO_MAP:
+        rows = MAP + rows
     return f'<nav class="next" aria-labelledby="next-h">\n      <h2 id="next-h">Read next</h2>\n      <ul>{rows}\n      </ul>\n    </nav>\n    '
 
 

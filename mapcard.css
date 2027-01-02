@@ -1,0 +1,13 @@
+/* ------------------------- the lead to the AI endings map: one picture card, on the home page (which
+   carries its own styles, not ro.css) and on Writing. Pictures: scripts/build-ai-endings-picture.js */
+.mapcard{display:grid;background:#123524;color:var(--bone);text-decoration:none;overflow:hidden;transition:box-shadow .25s ease}
+.mapcard picture{display:block;overflow:hidden;background:#123524}
+.mapcard img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mapcard .mc{display:block;padding:22px 26px 26px}
+.mapcard .eyebrow{display:block;color:#E9BC74}
+.mapcard .mt{display:block;font-family:var(--serif);font-variation-settings:'opsz' 36,'SOFT' 40;font-weight:600;font-size:26px;line-height:1.15;letter-spacing:-.012em;color:var(--bone);margin:10px 0 10px}
+.mapcard .ml{display:block;font:15.5px/1.55 var(--sans);color:#d5e0d3;margin:0 0 18px;max-width:38em}
+.mapcard .go{color:var(--bone)}
+.mapcard:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
+@media (hover:hover){.mapcard:hover{box-shadow:0 14px 30px rgba(23,61,42,.22)} .mapcard:hover img{transform:scale(1.025)} .mapcard:hover .go{color:#E9BC74}}
+@media (prefers-reduced-motion:reduce){.mapcard img{transition:none} .mapcard:hover img{transform:none}}
