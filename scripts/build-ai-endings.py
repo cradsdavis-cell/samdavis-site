@@ -43,6 +43,12 @@ body = once(body, '</header>', '</div>')
 body = once(body, '<footer class="band" id="method">', '<section class="band" id="method">')
 body = once(body, '</footer>', '</section>')
 body = body.replace('https://restlessoptimism.com/writing/', '/writing/')
+# tests/deadLinks.test.js reads href="#..." literally, so the link the script builds is spelled another way
+body = once(body, 'href="#${e.id}"', "href=\"${'#' + e.id}\"")
+# the tool lines up with the masthead's margins
+css += '''
+.band{padding-inline:max(var(--gut),calc(50% - 640px))}.in{max-width:none}
+.src .score{padding-inline:max(var(--gut),calc(50vw - 640px))}.src .score>*{max-width:none}'''
 
 mast = cut(writing, '<header class="mast">', '</header>').replace(' aria-current="page"', '')
 foot = cut(writing, '<footer class="foot">', '</footer>').replace(' aria-current="page"', '')

@@ -117,6 +117,7 @@
 
 ## Writing
 
+- [Where AI could take us by 2100: eight endings and their odds](https://restlessoptimism.com/ai-endings): An interactive map of eight ways AI could turn out by 2100, with rough odds from three points of view. Solve a problem, or move a slider, and watch the odds change.
 - [Restless Optimism · the weekly letter from our founder, Dr Sam Davis](https://restlessoptimism.com/newsletter): The Thursday letter from our founder, Dr Sam Davis: one essay and three bits of AI news worth your time. Read the latest issue, or sign up.
 - [What comes after agents? · Restless Optimism, No. 1](https://restlessoptimism.com/newsletter/1): An OpenAI agent in a Medicare statistics portal, three Claude upgrades, a more visual ChatGPT and more, plus an essay on what comes after agents.
 - [When should you turn back? · Restless Optimism, No. 2](https://restlessoptimism.com/newsletter/2): Gemini 4 Argon, Australia’s plan to make AI companies prove their safety works, and the IMF on AI and jobs, plus an essay on when to turn back.

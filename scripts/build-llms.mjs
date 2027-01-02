@@ -78,7 +78,7 @@ const SECTIONS = [
   ['Setup and support', 'ro', (u) => u === '/offer' || u.startsWith('/book') || u === '/certificates'],
   ['Guides', 'ro', (u) => u === '/guides' || u.startsWith('/guides/')],
   ['About', 'ro', (u) => ['/', '/about', '/projects', '/charities', '/websites', '/gwefannau'].includes(u)],
-  ['Writing', 'ro', (u) => u.startsWith('/writing') || u.startsWith('/newsletter')],
+  ['Writing', 'ro', (u) => u.startsWith('/writing') || u.startsWith('/newsletter') || u === '/ai-endings'],
 ];
 
 const MANUAL = {
