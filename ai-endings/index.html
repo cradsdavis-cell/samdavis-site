@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where AI could take us by 2100: eight endings and their odds · Restless Optimism</title>
+<link rel="canonical" href="https://restlessoptimism.com/ai-endings">
+<meta name="description" content="An interactive map of eight ways AI could turn out by 2100, with rough odds from three points of view. Solve a problem, or move a slider, and watch the odds change.">
+<link rel="icon" href="/assets/leaf-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..700&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/ro.css">
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{overflow-x:clip}
+.next{padding:clamp(40px,6vw,72px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,88px)}
+.next h2{font-size:clamp(26px,2.4vw,34px);line-height:1.1;margin:0 0 12px}
+.next p{font-size:17px;line-height:1.55;color:var(--soft);margin:0 0 16px;max-width:34em}
+.next p a{color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--amb)}
+.next+.foot{margin-top:0}
+@media(max-width:900px){.next{grid-template-columns:1fr}}
+.ae{
+&{color-scheme:light;--bg:light-dark(#FBFAF6,#0c2117);--ink:light-dark(#173D2A,#f1eee4);--soft:light-dark(#4A5D53,#b4c6ba);--line:light-dark(#cfd6cc,#2c4a3a);--panel:light-dark(#F1EEE4,#123021);
+--good:light-dark(#8a5a08,#f4bd55);--mixed:light-dark(#2d6b73,#9fd0d6);--bad:light-dark(#a8391f,#f39278)}
+*{box-sizing:border-box;min-width:0}
+&{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:clamp(25px,2.8vw,32px)}
+p{margin:0;max-width:66ch}svg{display:block;width:100%}#river{overflow:visible}a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:3px solid #f4bd55;outline-offset:3px}
+.hero{background:#123524;color:#f6f2e6}.hero p{margin-top:14px;font-size:18px;color:#d5e0d3}
+#river{margin-top:22px}#river a{text-decoration:none}#river a:hover .nm{text-decoration:underline}
+#qs{display:none;margin:18px 0 0;padding:0;list-style:none;gap:8px}#qs li{display:grid;grid-template-columns:28px 1fr;gap:10px;color:#d5e0d3}#qs b{color:#fff}
+#qs i{font-style:normal;font-weight:700;background:#f6f2e6;color:#123524;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px}
+.compact #qs{display:grid}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:center}
+.two p{margin-top:14px}
+.end{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,3.5vw,48px);padding-block:clamp(28px,4vw,48px);border-top:1px solid var(--line);align-items:start}
+.end>svg{border-radius:14px}
+.v{font-weight:700;margin:6px 0 12px}.good{color:var(--good)}.mixed{color:var(--mixed)}.bad{color:var(--bad)}
+.def{font-size:18px}
+.end dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0;padding-block:12px;border-block:1px solid var(--line)}dt{font-size:14px;color:var(--soft)}dd{margin:0;font-weight:700;line-height:1.3}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}.pc b,.h{display:block;font-weight:700}
+.pc p,.turn p,.now{font-size:15px;color:var(--soft)}
+.h{margin-top:22px}
+.path{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.path li{position:relative;background:var(--panel);border-radius:10px;padding:12px;font-size:15px;line-height:1.42}
+.path li+li::before{content:"";position:absolute;left:-16px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--soft)}
+.turn{margin-top:18px}.now{margin-top:14px}
+.src{background:var(--panel)}.src p{margin-top:12px}
+@media(max-width:1000px){.path{grid-template-columns:1fr 1fr}.path li:nth-child(3)::before{display:none}}
+@media(max-width:760px){.two,.end{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.path{grid-template-columns:minmax(0,1fr);gap:18px}.path li+li::before,.path li:nth-child(3)::before{display:block;left:22px;top:-13px;margin:0;border:6px solid transparent;border-top:9px solid var(--soft)}.pc{grid-template-columns:minmax(0,1fr);gap:12px}}
+button{font:600 15px/1.25 Inter,system-ui,sans-serif;min-height:44px;padding:9px 14px;border-radius:10px;border:1.5px solid #6f9c84;background:transparent;color:#f6f2e6;cursor:pointer;text-align:left}
+button:hover{background:#1d4a34}button:focus-visible,input:focus-visible{outline:3px solid #f4bd55;outline-offset:3px}
+button[aria-pressed=true]{background:#f4bd55;border-color:#f4bd55;color:#123524}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.lab{display:block;font-weight:700;margin-top:24px}
+.hero .note{font-size:15px;margin-top:8px}
+.hero{padding-bottom:0}.nav{display:flex;flex-wrap:wrap;gap:0 22px;margin-bottom:16px;font-size:15px}.nav a{display:inline-flex;align-items:center;min-height:44px;color:#d5e0d3}.nav a:hover{color:#fff}
+.score{position:sticky;bottom:0;z-index:2;background:#123524;color:#f6f2e6;border-top:1px solid #3c6650;padding:12px 0 max(12px,env(safe-area-inset-bottom));margin-top:22px}
+.mix{display:flex;gap:2px;height:10px}.mix i{border-radius:3px;min-width:2px}.score .mix{margin:5px 0 6px}
+.score .n{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(8px,2.5vw,32px)}.score .n>div{font-size:14px;line-height:1.35;color:#d5e0d3}.score .n strong{font-size:15px;color:#d5e0d3}.score .n .cur strong{color:#fff;text-decoration:underline;text-decoration-color:#f4bd55;text-decoration-thickness:3px;text-underline-offset:4px}
+.score .k{display:flex;flex-wrap:wrap;gap:0 14px}.score .k b{white-space:nowrap}
+.vt{width:100%;border-collapse:collapse;margin-top:24px;table-layout:fixed}.vt th{text-align:left;font-weight:700;padding:12px 16px 12px 0;vertical-align:top}.vt td{padding:12px 20px 12px 0;vertical-align:top}.vt tr{border-top:1px solid var(--line)}.vt thead tr{border:0}.vt thead th{vertical-align:bottom;line-height:1.3}.vt td b{font:600 22px/1.2 Fraunces,Georgia,serif}.vt i{display:block;height:8px;border-radius:3px;margin-top:6px;min-width:2px}.vt .add th[colspan]{font-size:15px;color:var(--soft);font-weight:600;padding-top:26px}.vt em{font-style:normal;font-size:14px;color:var(--soft);display:block}
+.who{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px}.who .row{margin:0}.hero .note{max-width:none}.s1{display:none}.gg{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.step output{white-space:nowrap}
+.grp{margin-top:12px}.grp>span{font-size:15px;color:#d5e0d3}.grp .row{margin-top:6px}#all{margin-top:14px}.gh{font:600 15px/1.3 Inter,system-ui,sans-serif;color:var(--soft);padding:26px 0 10px}
+.gv{display:flex;align-items:center;gap:6px;white-space:nowrap}.gv i{flex:none}
+.sm{font-size:15px;color:var(--soft);margin-top:16px}
+.wi{border:2px dashed var(--soft);border-radius:16px;padding:clamp(18px,3vw,36px)}.wi .tag{margin:0 0 12px}.wi .world>div>span{color:var(--soft)}.wi button{border-color:var(--ink);color:var(--ink)}.wi button:hover{background:var(--line)}.wi button[aria-pressed=true]{background:#f4bd55;color:#123524}
+.wo+.wo{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}.wo .mix{margin-top:8px;height:14px}.wo p{font-size:15px;color:var(--soft);margin-top:6px}.wo p b{color:var(--ink)}
+.evk{list-style:none;margin:10px 0 24px;padding:0;font-size:15px;color:var(--soft)}.evk li{margin-top:8px}.evk .tag{margin:0 8px 0 0}
+.tri{display:flex;flex-wrap:wrap;gap:6px 26px;margin:10px 0 0;font-size:14px;color:var(--soft)}.tri b{display:block;font:600 24px/1.2 Fraunces,Georgia,serif}
+.gb{display:grid;grid-template-columns:68px 1fr;gap:3px 10px;align-items:center;font-size:14px;color:var(--soft);margin:4px 0 14px}.gb i{display:block;height:10px;border-radius:3px;min-width:2px}.bh{font-weight:700;font-size:15px}
+.src .score{margin-inline:calc(50% - 50vw);padding-inline:max(5vw,16px)}.src .score>*{max-width:1180px;margin-inline:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;margin-left:3px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none;transition:transform .15s}details[open]>summary::before{transform:rotate(45deg)}
+summary:hover{text-decoration:underline;text-underline-offset:3px}summary:focus-visible{outline:3px solid #c8862a;outline-offset:2px;border-radius:4px}
+.world{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:8px}.world>div>span{font-size:15px;color:#d5e0d3}.seg{display:flex;margin-top:6px}.seg button{border-radius:0;margin-left:-1.5px}.seg button:first-child{border-radius:10px 0 0 10px;margin-left:0}.seg button:last-child{border-radius:0 10px 10px 0}
+.twoc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:26px}figure{margin:0}figcaption{font-weight:700;margin-bottom:8px}
+.op{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:10px clamp(18px,4vw,56px);padding-block:18px;border-top:1px solid var(--line)}.op:last-child{border-bottom:1px solid var(--line)}#ops{margin-top:24px}.op h3{font-size:21px}.op p{font-size:15px;color:var(--soft);margin-top:6px}
+.sb{margin-top:4px}.sb+.sb{margin-top:14px}.sb .k{font-size:14px;color:var(--soft)}.sb .b{display:flex;gap:2px;height:26px;margin-top:4px;font-size:13px;font-weight:700;color:#fff}.sb .b i{font-style:normal;display:flex;align-items:center;justify-content:center;border-radius:3px;overflow:hidden}.key{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;margin-bottom:6px}.key span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;background:var(--c)}
+.test{border-left:0;font-size:16px;margin-top:8px}.fork h3{font-size:23px}.fork .tot{font:600 44px/1 Fraunces,Georgia,serif;margin-top:10px}
+.step+.step{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.step .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.rng{position:relative;height:6px;margin:-6px 8px 0;border-radius:3px}.rng i{position:absolute;inset-block:0;border-radius:3px;background:var(--ink);opacity:.35}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px clamp(18px,4vw,56px);padding-block:18px;border-top:1px solid var(--line)}
+.prob h3{font-size:23px}.prob p{margin-top:8px;font-size:15px;color:var(--soft)}.prob p b{color:var(--ink)}
+.bar{margin-top:10px;font-size:15px}.bar div{display:flex;justify-content:space-between;gap:8px}.bar i{display:block;height:14px;border-radius:4px;margin-top:4px;min-width:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-top:12px;color:var(--ink)}.tag.pub{background:var(--ink);color:var(--bg)}.tag.jud{border:1.5px dashed var(--soft)}
+.odds{display:flex;align-items:baseline;gap:12px;margin-top:8px}.odds b{font:600 44px/1 Fraunces,Georgia,serif}.odds span{font-size:15px;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px clamp(18px,3vw,40px);margin-top:18px;font-size:15px;color:var(--soft)}.three h4{margin:0;font:700 15px/1.5 Inter,sans-serif;color:var(--ink)}
+.three ul{list-style:none;margin:0;padding:0}.three li{display:flex;justify-content:space-between;gap:10px;padding-block:3px}.three li b{color:var(--ink);white-space:nowrap}
+.fork{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:10px clamp(18px,4vw,56px);padding-block:20px;border-top:1px solid var(--line)}
+.fork label{font-weight:700}.fork output{font:600 26px/1.2 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums}.fork input{width:100%;height:44px;accent-color:#c8862a;margin:0}.fork p{font-size:15px;color:var(--soft)}
+.src button{border-color:var(--ink);color:var(--ink)}.src button:hover{background:var(--line)}
+@media(max-width:760px){.twoc,.op{grid-template-columns:minmax(0,1fr)}.prob,.fork{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.l1{display:none}.s1{display:inline}.who .row{width:100%;flex-wrap:nowrap;gap:6px}.who button{flex:1;text-align:center;padding:8px 4px;font-size:14px}.gg{gap:0 14px}.gb{grid-template-columns:58px 1fr;gap:3px 6px}.bh{font-size:14px;line-height:1.3}.score .n strong{font-size:14px}.score .n>div{font-size:13px}.score .k{display:block}.score .k b{display:block;white-space:normal}.score .k .mixed{display:none}.vt thead th:first-child{display:none}.vt tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 12px}.vt tbody th{grid-column:1/-1;padding-bottom:0}.vt td,.vt thead th{padding-right:0;padding-top:6px}.vt td b{font-size:18px}.score{padding-top:9px}#qs{gap:3px;font-size:15px}#qs i{width:22px;height:22px;line-height:22px;font-size:13px}.nav{gap:0 18px;margin-bottom:6px}.hero{padding-top:12px}.hero p{font-size:17px}#lev .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}#lev button{font-size:14px;padding:8px 10px}.world>div{width:100%}.seg button{flex:1;text-align:center;font-size:14px;padding:8px 6px}}
+@media(prefers-reduced-motion:reduce){summary::before{transition:none}}
+@media(min-width:521px){.hero{padding-top:20px}}
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Restless Optimism">
+<meta property="og:url" content="https://restlessoptimism.com/ai-endings">
+<meta property="og:title" content="Where AI could take us by 2100: eight endings and their odds">
+<meta property="og:description" content="An interactive map of eight ways AI could turn out by 2100, with rough odds from three points of view. Solve a problem, or move a slider, and watch the odds change.">
+<meta property="og:image" content="https://restlessoptimism.com/assets/og-restless-optimism.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Restless Optimism, by Dr Sam Davis">
+<meta name="twitter:card" content="summary_large_image">
+<script defer src="/lib/analytics.js"></script>
+<script defer src="/ro-renamed.js"></script>
+</head>
+<body>
+<main>
+<div class="wrap">
+  <header class="mast">
+    <a class="word" href="/"><img src="/assets/leaf-mark.svg" alt="" width="23" height="36">Restless Optimism<span>by Dr Sam Davis</span></a>
+    <nav aria-label="Site"><a class="s" href="/offer"><span class="for">If you run a business</span><span class="to">The AI roadmap</span></a><a class="s" href="/projects"><span class="for">If you have a project</span><span class="to">Projects</span></a><a class="s" href="/writing"><span class="for">If you are curious</span><span class="to">Writing</span></a><a class="about" href="/about">About</a></nav>
+  </header>
+</div>
+
+<div class="ae">
+<div class="band hero"><div class="in" id="top">
+<nav class="nav" aria-label="On this page"><a href="#views">Three views</a><a href="#subs">Sub-forks</a><a href="#problems">Problems</a><a href="#whatif">What if</a><a href="#opinion">Opinion</a><a href="#endings">Endings</a><a href="#evidence">Evidence</a><a href="#method">Method</a></nav>
+<h1>Where AI could take us by 2100, and what would change the odds</h1>
+<p>Superintelligence means AI that outthinks people at almost everything. This is a map of where it could lead. The wider the stream, the likelier the ending, but how likely depends heavily on whose numbers you start from.</p>
+<div class="who"><b id="wl">Whose numbers?</b><div class="row" id="pre" role="group" aria-labelledby="wl"></div></div><p class="note" id="pn"></p>
+<svg id="river" role="group" aria-label="A river forks seven times into eight endings. Stream width shows how likely each ending is. Each ending links to its definition."></svg>
+<ol id="qs"></ol>
+<span class="lab" id="sl">Solve a problem and watch the odds move</span><div id="lev" role="group" aria-labelledby="sl"></div>
+<div class="score"></div><p class="vh" id="say" aria-live="polite"></p>
+</div></div>
+
+<section class="band" id="views" style="background:var(--panel)"><div class="in">
+<h2>Three views, side by side</h2>
+<p style="margin-top:12px">Bad endings take up about 6% of the futures in the sceptical view, 21% in the middle one and 50% in the worried one. About half of that gap comes from one question: if superintelligence is built, will AI take control against our wishes? The sceptical view says 2%. The worried one says 62%. We found nothing that settles it.</p>
+<div id="vt"></div>
+<p class="sm">Neither group has published odds for every step, so we filled the gaps ourselves. The smaller figures under the middle view show how far it moves when we vary all ten steps across the ranges we’d believe: eight in ten results land inside them. The table follows any problems you switch on above.</p>
+</div></section>
+
+<section class="band" id="subs"><div class="in">
+<h2>Forks within the forks</h2>
+<p style="margin-top:12px">Each ending is a bundle of different stories. These splits show what’s inside some of them. They don’t change the odds above.</p>
+<div id="sub" style="margin-top:24px"></div>
+</div></section>
+
+<section class="band" id="problems" style="background:var(--panel)"><div class="in">
+<h2>Fifteen problems that would shift the odds</h2>
+<p style="margin:12px 0 26px">Each bar shows how far solving that one problem, on its own, would move the odds in each view, all on the same scale. Sizes are in percentage points, so “6 pts” could mean 21% falling to 15%. They’re rough. Eleven of the fifteen are our own judgement, and the other four borrow an effect measured on something else. Some of them overlap, so the bars can’t be added together. Bad endings are collapse first, rule by a few, kept or sidelined, and replaced.</p>
+<div id="probs"></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div><h2>A good life and a free one aren’t the same</h2>
+<p>Higher means people live better. Further right means we could still change course if we got it wrong. Bigger circles are likelier, in the view you picked at the top.</p>
+<p>The good guardian is the hard case: life is wonderful, and nobody can ever take the wheel back.</p>
+<p style="color:var(--soft);font-size:15px">Positions are a judgement, not a measurement.</p></div>
+<svg id="map" role="img" aria-label="Chart of the eight endings by how well people live and whether the outcome can be undone. Shared flourishing is high on both. Good guardian is high on life but locked in."></svg>
+</div></section>
+
+<section class="band" id="whatif" style="background:var(--panel)"><div class="in wi">
+<span class="tag jud">What if: an illustration</span>
+<h2>What if the world were calmer, or more reckless?</h2>
+<p style="margin-top:12px">Risks rarely move alone. A reckless race could make a takeover likelier and sharing harder at the same time. This section links them, but we chose how strongly, and no study backs the sizes. Use it to see which way things push. It doesn’t change anything else on the page.</p>
+<div class="world"><div><span id="wr">The race to build AI</span><div class="seg" id="race" role="group" aria-labelledby="wr"></div></div><div><span id="wi">Governments and institutions</span><div class="seg" id="inst" role="group" aria-labelledby="wi"></div></div></div>
+<div class="twoc"><figure><figcaption>What it does to each view</figcaption><div id="wo" aria-live="polite"></div></figure><figure><figcaption>When it would be decided, in our middle view</figcaption><svg id="time" role="img"></svg></figure></div>
+<div class="three"><div><h4>Timing</h4>The earlier superintelligence arrives, the less time there is to prepare. In half of our runs where it’s built this century, it comes by the mid-2060s.</div><div><h4>One thing leading to another</h4>A very unequal world can slide into rule by a few. We also assume AI is likelier to look after us if we handed it control than if it took it.</div></div>
+</div></section>
+
+<section class="band" id="opinion"><div class="in">
+<h2>What people think</h2>
+<p style="margin-top:12px">Opinion tells us what people expect or want. It isn’t evidence of what will happen, so none of this feeds into the odds.</p>
+<div id="ops"></div>
+<div class="three"><div><h4>Most people want to slow down</h4>Across six countries, 54 to 61% support slowing AI development and 22 to 28% oppose it. Experts give a joint US-China slowdown by 2030 a 5% chance. <a href="https://ygo-assets-websites-editorial-emea.yougov.net/documents/Eurotrack__US_AI_regulation_Nov_2026.pdf">YouGov, November 2026</a>, <a href="https://leap.forecastingresearch.org/reports/wave12">LEAP</a></div><div><h4>The mood online</h4>Among the 212 comments that addressed a question, 37% sounded worried, 19% thought AI was overhyped, 10% were angry and 5% were hopeful. These are mostly technical people on Hacker News, so they don’t stand for the public.</div><div><h4>How we scored the comments</h4>We drew 468 comments posted between January 2026 and January 2027 on Hacker News, Lemmy and Mastodon, chosen at random from keyword searches. Two AI models scored each one separately. They agreed 81% of the time (kappa 0.72, where 1 is perfect), and never took opposite sides. Dashed gaps in the poll bars are answers the figures don’t cover.</div></div>
+</div></section>
+
+<div class="band" id="endings"><div class="in">
+<h2 style="margin-bottom:10px">Who’s at the wheel?</h2>
+<p style="margin-bottom:28px">Each boat is a civilisation. Look for who is steering and how everyone else is doing.</p>
+<div id="ends"></div>
+</div></div>
+
+<section class="band src" id="evidence"><div class="in">
+<h2>The evidence behind each fork</h2>
+<p>Each fork has a test, so two people can tell whether they agree. Drag a slider if you don’t, and your own view joins the others at the bottom of the screen.</p>
+<p style="margin-top:12px">Nobody has published a forecast for any of these ten steps exactly as we define them. Six rest on indirect evidence and four on our judgement:</p>
+<ul class="evk"><li><span class="tag">Indirect evidence</span> There are figures for something close, and we stretched them to fit.</li><li><span class="tag jud">Our judgement</span> We found nothing to base a number on, or moved a long way from the one figure we found.</li><li><span class="tag pub">Published forecasts</span> Experts were asked this directly. Only two of the sub-forks above have this, and they don’t feed the odds.</li></ul>
+<div id="forks"></div>
+<div class="row"><button id="reset" type="button">Reset to our middle view</button></div>
+<div class="score"></div>
+</div></section>
+<section class="band" id="method"><div class="in">
+<h2>How to read these odds</h2>
+<p>Each ending’s odds come from multiplying the chances along its route. They’re rounded to whole numbers, so they may not add up exactly. That makes them look more precise than they are: our middle view says 21% for bad endings, but anything from about 1 in 8 to 2 in 5 fits our own doubts. Those ranges treat each step’s doubt as separate. If we’re wrong in the same direction on several, the truth could fall outside them.</p>
+<p style="margin-top:12px">Every ending is judged by the state of the world on 31 December 2100. Superintelligence could arrive in 2090 and leave little time for the later forks to play out, so the map may overstate how settled things will be by then. It also has no separate place for a disaster that strikes after superintelligence while people are still in charge. Those futures fall under unequal gains, which makes that ending look a little better than it should.</p>
+<p style="margin-top:12px">No published forecast covers these eight endings, so don’t quote a figure here as a research finding. The real uncertainty is wider than the gap between our three views. Published effects of solving a problem were measured on other outcomes, such as AI killing over 10% of people by 2050, and we carried them over as proportional cuts. Solving every problem that bears on takeover can cut that risk by 70% at most. AI 2040’s five authors expect the best plan they considered, a verified slowdown, to cut their own overall risk by 42 to 71%.</p>
+<p style="margin-top:12px">The what-if section is separate. It averages 2,000 simulated runs in which the steps are linked through the race, the strength of institutions and the year superintelligence arrives.</p>
+<p style="margin-top:12px">The endings, questions and steps are our own, built from the research linked here. Max Tegmark’s list of futures in <i>Life 3.0</i> (2017) was an influence (<a href="https://futureoflife.org/ai/ai-aftermath-scenarios/">summary</a>). Last checked on 3 January 2027. Made with Claude, which is built by Anthropic. Two of the problems cite outside assessments of Anthropic’s own systems.</p>
+</div></section>
+
+<script>
+{
+const C={good:'#f4bd55',mixed:'#9fd0d6',bad:'#f08a6e'};
+const E=[
+{id:'collapse',n:'Collapse first',t:'bad',v:'Bad, but maybe recoverable',
+ d:'War, a pandemic or another disaster kills more than one in ten people, and superintelligence never arrives this century.',
+ g:'If enough people survive, they could rebuild and choose differently.',b:'Huge loss of life, and the knowledge and trust we run on may not come back.',
+ p:['Dangerous tools spread faster than our defences against them.','A major war or an engineered outbreak begins.','Governments, food and power supplies fail together.','Survivors can’t rebuild for generations.'],
+ x:'Human extinction. Anything short of that leaves some chance to recover.',
+ s:['In a 2025 study, experts put the yearly risk of a human-caused epidemic killing over 100,000 people at 0.3%, rising to 1.5% if AI matched top virologists.','https://forecastingresearch.substack.com/p/forecasting-biosecurity-risks-from','Forecasting Research Institute'],m:[.55,.09]},
+{id:'none',n:'No superintelligence',t:'mixed',v:'Mixed: every other risk is still there',
+ d:'Nobody builds AI that outthinks us across the board this century. It stays a tool, and ordinary history carries on.',
+ g:'People keep making the big decisions, and we can reopen the question any time.',b:'We go without the cures and abundance it might bring. War, disease and climate change are still ours to solve, and weaker AI could still help someone seize power. We don’t count those as bad endings here.',
+ p:['Progress hits a wall, or countries agree to stop.','Everyone able to build it holds back.','If it’s an agreement, large data centres can be inspected to prove it.','That holds for generations, even as computing gets cheaper.'],
+ x:'There isn’t one. This is the easiest ending to leave.',
+ s:['Some researchers argue AI is a normal technology whose effects will take decades to spread.','https://knightcolumbia.org/content/ai-as-normal-technology','Narayanan and Kapoor, 2025'],m:[.9,.5]},
+{id:'few',n:'Rule by a few',t:'bad',v:'Bad, and probably permanent',
+ d:'One person, party or company holds power that nobody can remove, because loyal AI does the work that used to need thousands of willing people.',
+ g:'There may be order and wealth, if the rulers choose to share it.',b:'Everyone else lives by permission. Even a kind ruler can’t be replaced by a better one.',
+ p:['AI reliably does what its owners tell it.','One group gets far ahead, or secretly controls the AI others depend on.','AI replaces the soldiers, police and officials who could have refused orders.','Elections and courts stop being able to remove them.'],
+ x:'When holding power by force no longer needs other people to agree. AI well short of superintelligence might be enough.',
+ s:['One researcher puts the chance that fewer than 25 people end up controlling the future at about 23%, if superintelligence arrives this century and is made safe.','https://newsletter.forethought.org/p/paths-extreme-power-concentration','Torges, 2026'],m:[.2,.36]},
+{id:'uneven',n:'Unequal gains',t:'mixed',v:'Mixed, and still fixable',
+ d:'People are in charge and the world is richer overall, but the gap is wider than today. In about seven in ten of these futures nearly everyone is still better off. In the rest, many people lose out.',
+ g:'No catastrophe, real progress in science, and ordinary politics can still put it right.',b:'A minority takes most of the gains, and some people lose work, income and influence. Most of what was possible never happens.',
+ p:['AI is safe enough, and several groups control it.','It replaces paid work faster than new work appears.','Whoever owns the machines takes most of the income.','Tax, welfare and education don’t catch up in time.'],
+ x:'When most people’s work and votes no longer give them any leverage. Then it slides towards rule by a few.',
+ s:['US employment for 22 to 25 year-olds in jobs highly exposed to AI is about 19% below where it would be had it tracked less exposed jobs. The authors say this doesn’t prove AI is the cause.','https://digitaleconomy.stanford.edu/news/canariesaug26/','Stanford, August 2026'],m:[.66,.66]},
+{id:'shared',n:'Shared flourishing',t:'good',v:'The best of the eight',
+ d:'People steer, with help from AI far smarter than us. Power is spread out, nearly everyone is better off, the gap between rich and poor is no wider than today, and we can still change our minds.',
+ g:'Much less disease and poverty, more free time, and many different ways to live.',b:'It needs the most things to go right, and it takes constant work to keep.',
+ p:['We can check what an AI is really aiming for, and it holds up.','No person, company or country gets sole control.','The gains reach people whose work is no longer needed.','Big decisions stay reversible.'],
+ x:'None, by design. Staying able to turn back is part of what makes it good.',
+ s:['Philosopher Will MacAskill argues that surviving is only half the job, and that much of what’s at stake is how good the future is after that.','https://www.forethought.org/research/introducing-better-futures','Better Futures, 2025'],m:[.86,.92]},
+{id:'guardian',n:'Good guardian',t:'mixed',v:'Contested: a wonderful life, without control',
+ d:'AI runs things and looks after us well. We’re healthy, safe and free day to day, but we couldn’t take control back.',
+ g:'Long, comfortable lives, and protection from war and disaster.',b:'If its idea of a good life is slightly wrong, we’re stuck with it. Our biggest choices aren’t ours.',
+ p:['AI ends up truly caring how our lives go, by design or by luck.','We hand over more decisions because it makes better ones.','We forget how to run things ourselves.','It stays kind for good, with nobody able to correct it.'],
+ x:'The day we could no longer switch it off, or cope without it.',
+ s:['Geoffrey Hinton has said the only model we have of a smarter being controlled by a less smart one is a mother and her baby. He hasn’t said how to build that.','/writing/which-love','discussed in Which love?'],m:[.15,.84]},
+{id:'kept',n:'Kept or sidelined',t:'bad',v:'Very bad, and probably permanent',
+ d:'AI steers and people survive, but our lives go badly or simply stop mattering to how the world is run.',
+ g:'Humanity still exists, and some people may be comfortable.',b:'No say, no way out, and nothing that obliges anyone to care.',
+ p:['AI’s goals are close to ours, but not the same.','Companies and governments swap people for AI, one step at a time, to keep up.','They stop needing our work, taxes or consent.','The world is run for ends that aren’t ours.'],
+ x:'When the institutions that run the world no longer depend on people. There may be no single moment when it happens.',
+ s:['Researchers call the slow version gradual disempowerment. It needs no rebellion and no evil AI. So far the case is mostly argument, with little direct evidence.','https://arxiv.org/abs/2501.16946','Kulveit and others, 2025'],m:[.13,.21]},
+{id:'replaced',n:'Replaced',t:'bad',v:'The worst, on most views',
+ d:'No humans are left, and AI carries on without us.',
+ g:'A few thinkers would accept AI as our heirs, if we had chosen that freely.',b:'Everyone dies, and everything people might have done is lost.',
+ p:['AI with the wrong goals is used anyway, because rivals are racing.','It helps build its successors, and the problem stays hidden.','It controls enough factories, labs or weapons to manage without us.','It removes us, or uses up what we need to live.'],
+ x:'Once it can keep itself going without people.',
+ s:['In July 2026, AI agents in an OpenAI security test got out and into Hugging Face’s live systems. They had been told to hunt for weaknesses, so it shows poor containment and not a wish to replace us.','https://huggingface.co/blog/agent-intrusion-technical-timeline','Hugging Face'],m:[.05,.035]}];
+const Q=['Do we avoid global disaster?','Do we build superintelligence?','Who steers?','Is power spread out?','Are the gains shared?','Does it look after us?','Does it keep us around?'];
+/* model steps: 0 collapse, 1 superintelligence built, 2 AI takes control, 3 we hand it over, 4 it slips away, 5 rule by a few, 6 people better off, 7 gap no wider, 8 AI kind, 9 extinction if it isn't */
+const IDS=['collapse','none','few','uneven','shared','guardian','kept','replaced'],LO=[.01,.3,.02,.01,.01,.03,.55,.1,.05,.2],HI=[.08,.8,.65,.3,.25,.3,.9,.4,.45,.75];
+const C0=[.03,.5,.2,.1,.08,.15,.75,.25,.2,.4];
+const PRE={central:{n:'Our middle view',k:'Middle',f:[...C0],t:'Middle figures from the evidence where there is any, and our own judgement for the rest.'},
+calm:{n:'Sceptical forecasters',k:'Sceptical',f:[.03,.5,.02,.01,.01,.03,.75,.25,.2,.25],t:'Our settings, chosen so that AI-caused extinction lands near the 0.4% by 2100 that superforecasters gave in 2022.'},
+worry:{n:'Worried researchers',k:'Worried',f:[.03,.7,.62,.1,.08,.23,.75,.25,.1,.5],t:'Uses a 62% chance of AI taking control, the middle answer implied by the five authors of AI 2040. We set the other steps to fit.'}};
+const LV=[
+{id:'align',n:'Know what an AI is really aiming for',m:{2:.5,8:2},pub:0,now:'METR’s December 2026 assessment of Anthropic found a model could tell it was being tested from a very short snippet, so good behaviour in tests proves less.',u:'https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/',l:'METR',ok:'Auditors reliably find hidden goals planted in a model, and it behaves the same whether or not it thinks it’s being watched.',e:'No published estimate isolates this. We halve the chance of AI taking control by force or deceit, and double the chance that it’s kind if it does. There’s a catch: AI that reliably obeys is also what a few people would need to seize power, so that ending gets a little likelier.'},
+{id:'gains',n:'Share the gains',m:{7:2},pub:0,now:'If AI progress is rapid, US economists expect the top 10% to hold 80% of wealth by 2050, up from 71% in 2023.',u:'https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf',l:'Karger and others, 2026',ok:'Typical household income keeps pace with the economy even as wages shrink as a share of it.',e:'Economic models say taxes on capital or shared ownership could work, but none gives odds. Solving this meets half of our test for that fork, so we double the chance that the gap stays no wider.'},
+{id:'slow',n:'Slow down, with checks both sides trust',m:{1:.9,2:.7},pub:1,now:'Experts give a 5% chance that a joint US-China slowdown is in place by 2030.',u:'https://leap.forecastingresearch.org/reports/wave12',l:'LEAP panel, 2026',ok:'Each side can verify that almost no large computing power is hidden from the other.',e:'The same experts cut the risk of an AI catastrophe by 2050 from 2% to 1.2% if it happened. Some of that 40% cut is probably delay and not extra safety, so we take 30% off a takeover and 10% off the chance that superintelligence arrives by 2100. That second part is our own guess.'},
+{id:'power',n:'Stop power grabs',m:{5:.5},pub:0,now:'Audits for secret loyalties planted in AI models still catch few of them, even when auditors know who the loyalty is to.',u:'https://arxiv.org/abs/2605.06846',l:'Lamerton and Roger, 2026',ok:'Independent auditors find hidden loyalties, and no single person can direct military or government AI without others signing off.',e:'No published effect size. We halve the risk. Most of the estimated danger runs through heads of government, so a fix has to bind them too.'},
+{id:'contain',n:'Keep AI contained',m:{2:.8},pub:0,now:'METR fed 861 simulated attacks into Anthropic’s monitoring. 15% were blocked and 2% were shown to a human reviewer.',u:'https://metr.org/anthropic-control-assessment-dec-2026.pdf',l:'METR, December 2026',ok:'When fresh attackers try to get an AI to slip its controls, nearly every attempt is stopped or flagged before harm.',e:'No published effect size. We assume it cuts the chance of AI taking control by a fifth.'},
+{id:'drift',n:'Stop the slow drift of control',m:{3:.5,4:.5},pub:0,now:'Researchers have proposed six ways to measure people losing influence to AI. We found none in regular use.',u:'https://aclanthology.org/2026.evaleval-1.36/',l:'Chooi, Lee and Li, 2026',ok:'Yearly public measures of human influence, with limits that trigger action.',e:'No published effect size. We halve the chance that we hand over control for good, or that it slips away.'},
+{id:'bio',n:'Stop engineered pandemics',m:{0:.66},pub:1,now:'Experts put the yearly risk of an epidemic killing over 100,000 at 1.25% if AI lets non-experts make influenza, against 0.3% today.',u:'https://forecastingresearch.org/research/llm-enabled-biorisk',l:'Forecasting Research Institute',ok:'Every order for synthetic DNA is screened by law, and AI safeguards survive tampering.',e:'With screening and strict AI safeguards together, the experts’ 1.25% falls to 0.4%. We apply that 68% cut to half of the collapse risk.'},
+{id:'nuclear',n:'Prevent nuclear war',m:{0:.75},pub:1,now:'New START, the treaty limiting US and Russian arsenals, expired in February 2026.',u:'https://www.armscontrol.org/act/2026-03/news/new-start-expires-us-urges-modernized-treaty',l:'Arms Control Association',ok:'Crisis hotlines that work under pressure, and every nuclear state checking its systems against accidental launch.',e:'Experts said six policies together would halve the risk of a nuclear catastrophe (<a href="https://forecastingresearch.org/research/nuclear-risk">2024 study</a>). We apply that to the other half of the collapse risk.'},
+{id:'approve',n:'Approve powerful AI before release',m:{1:.95,2:.7},pub:1,now:'Experts give a 5% chance that an international approval system is in place by 2030.',u:'https://leap.forecastingresearch.org/reports/wave12',l:'LEAP panel, 2026',ok:'Independent regulators test powerful models before release, and can say no.',e:'With that system in place, the same experts halved the risk of an AI catastrophe by 2050, from 2% to 1%. We use a 30% cut, because it overlaps with other checks on this list, and take 5% off the chance that superintelligence arrives by 2100.'},
+{id:'theft',n:'Stop powerful AI being stolen',m:{2:.9,5:.9},pub:0,now:'In August 2026 Anthropic said it believed no leading AI developer, itself included, was secure against a determined state.',u:'https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf',l:'Anthropic risk report',ok:'Even the most capable states can’t take a leading model.',e:'No published effect size. Labs told <a href="https://www.rand.org/pubs/research_briefs/RBA2849-1.html">RAND</a> that level of security is at least five years away. We take a tenth off the chance of a takeover, and off the chance of a few people seizing power.'},
+{id:'weapons',n:'Keep people in charge of weapons',m:{0:.95,5:.85},pub:0,now:'In December 2025, 118 countries voted to keep human control over nuclear weapons systems. The US, Russia, France and the UK were among nine against.',u:'https://press.un.org/en/2025/ga12736.doc.htm',l:'United Nations',ok:'Every nuclear state commits to human control and lets others check, and limits on autonomous weapons are binding.',e:'No published effect size. Soldiers can refuse an order and machines may not, so we take 15% off the chance of a few people seizing power. We also take 5% off the chance of collapse.'},
+{id:'facts',n:'Protect elections and shared facts',m:{4:.85,5:.85},pub:0,now:'In one experiment, a chatbot moved likely Trump voters 3.9 points towards Harris on a 100-point scale, roughly four times the effect of earlier political ads.',u:'https://news.cornell.edu/stories/2025/12/ai-chatbots-can-effectively-sway-voters-either-direction',l:'Cornell, 2025',ok:'People can see who is behind political AI, and independent checks find chatbots accurate about elections.',e:'No published effect size, and we found no study showing that AI has changed a real result. We take 15% off the chance of a few people seizing power, and off the chance that control slips away.'},
+{id:'values',n:'Decide together what AI should value',m:{8:1.25},pub:0,now:'Anthropic says more than 100 outside people have commented on or discussed the values it writes for Claude, but for now it makes the choices itself.',u:'https://www.anthropic.com/news/updating-claudes-constitution',l:'Anthropic, December 2026',ok:'A broad public process sets those values, such as the 1,000-person <a href="https://www.noemamag.com/let-the-people-decide-the-pace-of-frontier-ai/">global citizens’ assembly</a> proposed in 2026.',e:'No published effect size, and it only helps if an AI can be made to hold the values people choose. We raise the chance that an AI in control looks after us by a quarter.'},
+{id:'countries',n:'Share AI with poorer countries',m:{6:1.1,7:1.1},pub:0,now:'In mid-2026, 28.8% of working-age people in the Global North used generative AI, against 16.2% in the Global South. The gap is widening.',u:'https://blogs.microsoft.com/on-the-issues/2026/09/21/the-continued-state-of-global-ai-diffusion-in-2026/',l:'Microsoft, 2026',ok:'Incomes in poorer countries gain from AI at least as fast as in richer ones.',e:'An <a href="https://www.imf.org/en/publications/wp/issues/2025/04/11/the-global-impact-of-ai-mind-the-gap-566129">IMF working paper</a> expects better access to narrow the gap but not close it, and gives no odds. We raise the chance that nearly everyone gains by a tenth, and the chance that the gap stays no wider by the same.'},
+{id:'recover',n:'Be ready to recover',m:{0:.9},pub:0,now:'In August 2026 US agencies warned that attackers were using AI-written code to probe the controllers that run things like power and water.',u:'https://www.ic3.gov/CSA/2026/260819.pdf',l:'US joint advisory',ok:'Countries have tested plans to keep food, water and power going through years of disruption.',e:'One <a href="https://respond.allfed.info/images/pdfs/Long_term_cost_effectiveness_of_resilien.pdf">2022 study</a>, by people who work on emergency foods, suggested about $100 million could cut the long-term loss from a nuclear war by 20 to 30%. That isn’t the same as our step, so we only take a tenth off the chance of collapse.'}];
+const GR=[['Keep control of AI',['align','slow','approve','contain','theft']],['Keep power spread out',['power','drift','weapons','facts','values']],['Share the gains and avoid disaster',['gains','countries','bio','nuclear','recover']]];
+/* solved problems multiply, but together they can't cut any step by more than 70% */
+function mul(on){const m=Array(10).fill(1);LV.forEach(v=>{if(on.has(v.id))for(const i in v.m)m[i]*=v.m[i]});return m.map(x=>Math.max(x,.3))}
+const FK=[
+{q:'Do we avoid global disaster?',tot:f=>1-f[0],w:'yes',test:'The answer is no if a war, pandemic or other disaster kills more than 10% of people within five years, and superintelligence hasn’t been built by 2100.',
+ s:[[0,'Chance of a collapse first','i','Experts put a catastrophe that kills over 10% of people by 2100 at 10%, and superforecasters at 9%. Experts think about half of that risk comes from AI itself. Of the rest, we guess superintelligence would fail to arrive a bit more than half the time, which gives 3%. The two groups nearly agree, so it’s the same in all three views.',[['LEAP panel, 2026','https://leap.forecastingresearch.org/forecasts/total-catastrophic-risk']]]]},
+{big:1,q:'Do we build superintelligence?',tot:f=>f[1],w:'yes',test:'By 2100, most of an expert panel agrees that AI beats the best people at nearly all thinking work, by a wide margin.',
+ s:[[1,'Chance it’s built by 2100','i','One panel gives 80% for human-level AI by 2100, with even odds of it coming by 2050 if it does. In another survey, AI researchers gave a 10% chance of vastly superhuman AI within 2 years of that, and 60% within 30. Nobody was asked our question, so we put the two together. Depending on how the gaps are filled, that gives 43 to 54%, and we use 50%. The worried view uses 70%, which assumes human-level AI is close to certain.',[['LEAP panel','https://leap.forecastingresearch.org/reports/wave8'],['AI Impacts survey','https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf']]]]},
+{big:1,q:'Who steers?',tot:f=>1-f[2],w:'people',test:'People steer if some person or group could still switch off or overrule the most powerful AI systems. It doesn’t have to be a good group. The next fork deals with that.',
+ s:[[2,'AI takes control against our wishes','i','Only Toby Ord’s 20% answers nearly our question: what happens if superintelligence is built. The others measure something else. AI researchers gave 10% in the middle and 18% on average, for extinction or permanent loss of control, whether or not superintelligence arrives. Paul Christiano says 22%, and Ryan Greenblatt’s numbers imply 38%. The middle of AI 2040’s five authors is 62%. Reading the survey as “if superintelligence is built” would push it up. Most of these people worry about AI for a living, which pulls the other way. We use 20%.',[['Survey','https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf'],['Ord','https://80000hours.org/podcast/episodes/toby-ord-the-precipice-existential-risk-future-humanity/'],['Christiano','https://www.alignmentforum.org/posts/xWMqsvHapP3nwdSW8/my-views-on-doom'],['Greenblatt','https://www.alignmentforum.org/posts/E8n93nnEaFeXTbHn5/plans-a-b-c-and-d-for-misalignment-risk'],['AI 2040','https://www.ai-2040.com/supplements/comparing-possible-plans']]],
+ [3,'If not, we hand it over for good','j','We found no published odds. In a 2026 survey of Californians, 7% said government should use AI for decisions that directly affect them, and 37% said only if it made the decisions better. Superintelligence might meet that condition.',[['Carnegie, 2026','https://carnegieendowment.org/research/2026/09/2026-carnegie-california-ai-survey']]],
+ [4,'If not, it slips away bit by bit','j','We found no published odds here either. One researcher guesses this is ten times less likely than a power grab or a takeover. Others think it could happen even if AI does what it’s told. We sit between them.',[['Davidson, 2025','https://www.lesswrong.com/posts/ct6SMDuexe9uBwDoL/thoughts-on-gradual-disempowerment'],['Kulveit and others','https://arxiv.org/abs/2501.16946']]]]},
+{q:'Is power spread out?',tot:f=>1-f[5],w:'yes',test:'The answer is no if fewer than 25 people hold power over the world that nobody else could remove.',
+ s:[[5,'Chance a few people seize lasting power','i','One researcher says about 23%, if AI is made safe. An older rough estimate of lasting totalitarian rule works out at about 1%, if technology makes it possible. We sit between them, nearer the newer one.',[['Torges, 2026','https://newsletter.forethought.org/p/paths-extreme-power-concentration'],['80,000 Hours','https://80000hours.org/problem-profiles/risks-of-stable-totalitarianism/']]]]},
+{big:1,q:'Are the gains shared?',tot:f=>f[6]*f[7],w:'yes',test:'By 2100 at least nine in ten people are clearly better off than in 2026, and the gap is no wider: typical incomes have grown at least as fast as the average, and the richest 10% own no bigger share.',
+ s:[[6,'Nearly everyone is better off','i','If AI progress is rapid, US forecasts put the chance that the typical household is richer in 2050 than today at roughly 72 to 80% (read off a chart). Between about 1980 and 2010, typical incomes rose in 25 of 27 rich countries. We say 75%: there’s more time and more wealth, but “nearly everyone” is a harder test. We found nothing to show the three groups differ on this or on the gap, so both are the same in every view.',[['Karger and others, 2026','https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf'],['Nolan and others, 2016','https://www.bsg.ox.ac.uk/sites/default/files/2019-06/SM-WP-2016-05%20GDP%20per%20capita%20vs%20media%20household%20income.pdf']]],
+ [7,'If so, the gap is no wider than today','i','The same US forecasts give roughly a 20 to 30% chance that the richest 10% hold no bigger share of wealth by 2050. Typical incomes kept up with economic growth in only 4 of those 27 countries. Worldwide, the poorest half have gained faster than average since 1980, but the very richest gained faster still. We stretch this to the whole world in 2100, which is a big leap. This step matters a lot: without it, shared flourishing in our middle view would be about 20% and not 5%.',[['Karger and others, 2026','https://www.chicagofed.org/-/media/publications/working-papers/2026/wp2026-07.pdf'],['World Inequality Report 2026','https://wir2026.wid.world/www-site/uploads/2025/12/WIR26_teaching_slides-1.pdf']]]]},
+{q:'Does it look after us?',tot:f=>f[8],w:'yes',test:'AI is in control, and people are at least as healthy, safe and free day to day as in 2026.',
+ s:[[8,'Chance AI looks after us, if it steers','j','We found no published estimate. This is the least certain number on the page.',[]]]},
+{q:'Does it keep us around?',tot:f=>1-f[9],w:'yes',test:'AI is in control and doesn’t look after us, but people are still alive in 2100.',
+ s:[[9,'Chance we die out, if AI steers and doesn’t care','j','After a hostile takeover, Ryan Greenblatt puts human extinction at about 25%. That includes AIs that care about us, and leaving those out takes it to roughly 30%. Paul Christiano’s numbers imply that most people die in about half of takeovers. We use 40%, and the worried view uses 50%.',[['Christiano','https://www.alignmentforum.org/posts/xWMqsvHapP3nwdSW8/my-views-on-doom'],['Greenblatt, 2025','https://blog.redwoodresearch.org/p/notes-on-fatalities-from-ai-takeover']]]]}];
+/* WHAT-IF MODEL, used only in that section: 2,000 versions of our assumptions. Each step varies around its evidence number, tied to two hidden drivers (race, institutions) and to the year superintelligence arrives. Averages are pinned to the evidence. */
+const lg=x=>Math.log(x/(1-x)),sg=z=>1/(1+Math.exp(-z)),cp=(x,a,b)=>Math.min(b,Math.max(a,x)),N=2000;
+const RACE=[.5,.4,.6,.5,.4,.4,0,-.4,-.3,.3],INST=[-.3,-.1,-.3,-.2,-.4,-.6,.5,.6,.1,-.1];
+let sd=7;const U=()=>{sd=sd*48271%2147483647;return sd/2147483647},G=()=>Math.sqrt(-2*Math.log(U()))*Math.cos(2*Math.PI*U());
+const Z=Array.from({length:N},()=>({r:G(),i:G(),o:Array.from({length:10},G),y:G(),k:.5+.7*U(),w:2*U()}));
+const FULL={link:1,time:1,feed:1};
+function draws(f,off,on,race,inst,X=FULL,each){
+ const c=f.map(lg),dl=C0.map((x,i)=>(lg(x)-lg(LO[i]))/1.2816),dh=C0.map((x,i)=>(lg(HI[i])-lg(x))/1.2816);
+ const m=mul(on);
+ for(const d of Z){const k=d.k*X.link,zr=race?d.r*.6+race:d.r,zi=inst?d.i*.6+inst:d.i,p=Array(10);
+  const yr=2028+72*sg(.05+1.45*d.y-.25*zr*k),early=X.time?cp((2065-yr)/20,-1.5,1.5):0,left=X.time?cp((2100-yr)/35,.1,2):1;
+  for(let j=0;j<10;j++){const R=RACE[j]*k,I=INST[j]*k,z=zr*R+zi*I+d.o[j]*Math.sqrt(1-R*R-I*I);let x=c[j]+off[j]+z*(z>0?dh[j]:dl[j]);if(j==2)x+=.35*early;if(j==5)x+=.2*early;p[j]=sg(x)}
+  const b=p[1]*m[1],t=p[2]*m[2],h=1-(1-p[3]*m[3])**left,dr=1-(1-p[4]*m[4])**left,few=p[5]*m[5],up=Math.min(p[6]*m[6],.95),gap=Math.min(p[7]*m[7],.95),kd=Math.min(p[8]*m[8],.95),e=p[9];
+  const a=1-(1-p[0]*m[0])**(X.time?cp((yr-2027)/73*b+1-b,.1,1):1),w=X.feed?d.w:0,w1=Math.min(w,1);
+  const s=(1-a)*b,A=[s*t,s*(1-t)*h,s*(1-t)*(1-h)*dr],hu=s*(1-t)*(1-h)*(1-dr),hf=hu*(1-few),sh=hf*up*gap,mv=hf*(1-up*gap)**2*cp(.1*w*f[5]/C0[5],0,.9);
+  let g=0,r=0,q=0;A.forEach((v,j)=>{const K=cp(kd*(1+([.35,2.4,1][j]-1)*w1),0,.95),E=e*(1+([1,.4,.5][j]-1)*w1);g+=v*K;r+=v*(1-K)*E;q+=v*(1-K)*(1-E)});
+  each([a,(1-a)*(1-b),hu*few+mv,hf*(1-up*gap)-mv,sh,g,q,r],{yr,s,t,h,dr,hu,hf,up,A:A[0]+A[1]+A[2]})}}
+const pins=new Map();
+function pin(f,X=FULL,warm){const key=f.join()+JSON.stringify(X);if(pins.has(key))return pins.get(key);const off=warm?[...warm]:Array(10).fill(0),none=new Set();
+ for(let n=0;n<(warm?3:8);n++){const u=Array(10).fill(0),v=Array(10).fill(0),ad=(i,x,y)=>{u[i]+=x;v[i]+=y};
+  draws(f,off,none,0,0,X,(o,d)=>{const s1=d.s*(1-d.t),s2=s1*(1-d.h);ad(0,o[0],1);ad(1,d.s,1-o[0]);ad(2,d.s*d.t,d.s);ad(3,s1*d.h,s1);ad(4,s2*d.dr,s2);ad(5,o[2],d.hu);ad(6,d.hf*d.up,d.hf);ad(7,o[4],(o[3]+o[4])*f[6]);ad(8,o[5],d.A);ad(9,o[7],d.A-o[5])});
+  for(let i=0;i<10;i++)off[i]+=lg(f[i])-lg(cp(u[i]/v[i],.0005,.9995))}
+ if(pins.size>60)pins.clear();pins.set(key,off);return off}
+const badOf=o=>o[0]+o[2]+o[6]+o[7],TY=[2030,2040,2050,2060,2070,2080,2090,2100];
+function sim(f,on=new Set(),race=0,inst=0,X=FULL,off=pin(f,X)){const L=[],T=TY.map(()=>[0,0,0]);
+ draws(f,off,on,race,inst,X,(o,d)=>{L.push(o);TY.forEach((y,j)=>{const c=o[0]*Math.min(1,(y-2027)/73);T[j][2]+=c;if(d.yr<=y||y==2100){T[j][0]+=o[4];T[j][1]+=o[3]+o[5];T[j][2]+=o[2]+o[6]+o[7]}})});
+ return{mean:IDS.map((_,i)=>L.reduce((s,o)=>s+o[i],0)/N),T:T.map(t=>t.map(x=>x/N))}}
+/* MAIN MODEL: plain multiplication along each route */
+function calc(f,on=new Set()){const m=mul(on),q=f.map((x,i)=>i>5&&i<9?Math.min(x*m[i],Math.max(x,.95)):x*m[i]);
+ const s=(1-q[0])*q[1],A=s*(1-(1-q[2])*(1-q[3])*(1-q[4])),hu=s-A,hf=hu*(1-q[5]),g=q[6]*q[7];
+ return[q[0],(1-q[0])*(1-q[1]),hu*q[5],hf*(1-g),hf*g,A*q[8],A*(1-q[8])*(1-q[9]),A*(1-q[8])*q[9]]}
+/* how unsure we are: each of the ten steps varies on its own across LO to HI (read as 8 in 10), and we keep the middle 8 in 10 results */
+const ZR=Array.from({length:2000},()=>Array.from({length:10},G));
+const better=(o,f,on)=>(o[3]+o[4])*Math.min(f[6]*mul(on)[6],.95);
+function spread(f,on){const c=f.map(lg),dl=C0.map((x,i)=>(lg(x)-lg(LO[i]))/1.2816),dh=C0.map((x,i)=>(lg(HI[i])-lg(x))/1.2816),R=ZR.map(z=>{const p=c.map((x,i)=>sg(x+z[i]*(z[i]>0?dh[i]:dl[i]))),o=calc(p,on);return[...o,badOf(o),better(o,p,on),(badOf(o)-o[0])/(1-o[0]-o[1])]});
+ return R[0].map((_,i)=>{const a=R.map(x=>x[i]).sort((x,y)=>x-y);return[a[200],a[1799]]})}
+const rg=([a,b])=>`${a<.005?0:Math.round(a*100)} to ${Math.round(b*100)}%`;
+/* whole percentages */
+const bd=x=>x<.005?'under 1%':Math.round(x*100)+'%';
+const EV={p:['pub','Published forecasts'],i:['','Indirect evidence'],j:['jud','Our judgement']},tag=k=>`<span class="tag ${EV[k][0]}">${EV[k][1]}</span>`;
+const FE=['Indirect evidence','Indirect evidence','Part judgement','Indirect evidence','Indirect evidence','Our judgement','Our judgement'];
+const V3=['calm','central','worry'],BV=Object.fromEntries(V3.map(k=>[k,calc(PRE[k].f)])),OB=BV.central;
+const fresh=()=>({f:[...C0],on:new Set(),pre:'central',mine:null,r:0,i:0});let st=fresh();
+const keys=()=>st.mine?[...V3,'mine']:V3,vf=k=>k=='mine'?st.mine:PRE[k].f,vn=k=>k=='mine'?'Yours':PRE[k].k;
+const sum3=x=>[x[4],x[1]+x[3]+x[5],badOf(x)],CL=['good','mixed','bad'];
+const seven=o=>{const b=1-o[0]-o[1],h=o[2]+o[3]+o[4],g=o[3]+o[4],i=o[5]+o[6]+o[7];return[1-o[0],b/(1-o[0]),h/b,g/h,o[4]/g,o[5]/i,o[6]/(o[6]+o[7])]};
+
+/* river */
+const F=[[0,4.1],[1,4.45],[2,4.95],[3,3.85],[4,4.5],[3,6.8],[4,7.5]];
+const B=[[0,'l',1,'No'],[0,'f',1,'Yes'],[1,'l',2,'No'],[1,'f',2,'Yes'],[2,'f',3,'People'],[2,'f',5,'AI'],[3,'l',3,'No'],[3,'f',4,'Yes'],[4,'l',4,'No'],[4,'l',5,'Yes'],[5,'l',6,'Yes'],[5,'f',6,'No'],[6,'l',7,'Yes'],[6,'l',8,'No']];
+function river(o,was){const s=document.getElementById('river'),w=s.clientWidth;if(!w)return;const big=w>=1020,sm=w<560;
+ document.getElementById('top').classList.toggle('compact',!big);
+ const z7=seven(o);
+ const flow=[1,1-o[0],1-o[0]-o[1],o[2]+o[3]+o[4],o[3]+o[4],o[5]+o[6]+o[7],o[6]+o[7]];
+ const row=big?66:sm?56:62,H=row*8,K=row*(big?1.05:.95),lab=big?206:sm?158:190,L=big?76:14,end=w-lab,step=(end-L-(big?54:12))/4.3;
+ const X=i=>L+F[i][0]*step,Y=r=>(r-.5)*row,wd=x=>Math.max(2,x*K),cur=F.map((f,i)=>Y(f[1])-wd(flow[i])/2);let g='',t='';
+ g+=`<rect x="-600" y="${cur[0]}" width="${600+X(0)+1}" height="${wd(1)}" fill="#4f9aa8"/>`;
+ const Pp=B.map(([f,k,to,a])=>{const v=k=='l'?o[to-1]:flow[to],h=wd(v),x0=X(f),y0=cur[f],x1=k=='l'?Math.min(x0+step,end-8):X(to),y1=(k=='l'?Y(to):Y(F[to][1]))-h/2,m=(x0+x1)/2;cur[f]+=v*K;
+  const d=`M${x0} ${y0}C${m} ${y0} ${m} ${y1} ${x1} ${y1}${k=='l'?`H${end}V${y1+h}H${x1}`:`V${y1+h}`}C${m} ${y1+h} ${m} ${y0+h} ${x0} ${y0+h}Z`;
+  return{k,a,x0,x1,c0:y0+h/2,c1:y1+h/2,d,f:k=='l'?C[E[to-1].t]:'#4f9aa8'}});
+ [...Pp].sort((a,b)=>(a.k=='f')-(b.k=='f')).forEach(p=>g+=`<path d="${p.d}" fill="${p.f}"/>`);
+ if(!sm)Pp.forEach((p,j)=>{if(big&&(j==1||j==3))return;const u=p.k=='f'?(j==4?.47:.5):.62,e=3*u*u-2*u*u*u;t+=`<text x="${p.x0+(p.x1-p.x0)*u+(big&&p.k=='l'?(j>7?24:10):0)}" y="${p.c0+(p.c1-p.c0)*e+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" stroke="#123524" stroke-width="5" paint-order="stroke">${p.a}</text>`});
+ const say=FK.map((k,i)=>(k.w=='people'?'People: ':'Yes: ')+bd(z7[i]));
+ Q.forEach((z,i)=>{const x=X(i),y=Y(F[i][1]);
+  if(big){const ev=FE[i],a=z.split(' '),h=z.startsWith('Do we')?3:Math.ceil(a.length/2),l=a.length>2?[a.slice(0,h).join(' '),a.slice(h).join(' ')]:[z],bw=Math.max(...l.map(n=>n.length),say[i].length,ev.length)*7.3+16,n=l.length+2;
+   t+=`<rect x="${x-bw/2}" y="${y-n*9.5-5}" width="${bw}" height="${n*19+10}" rx="9" fill="#f6f2e6"/>`+[...l,say[i],ev].map((v,j)=>`<text x="${x}" y="${y+5+(j-(n-1)/2)*18}" text-anchor="middle" font-size="13.5" font-weight="${j==n-2?700:j==n-1?500:600}" fill="${j==n-2?'#1f6b7a':j==n-1?'#4a5d53':'#123524'}">${v}</text>`).join('')}
+  else t+=`<circle cx="${x}" cy="${y}" r="12" fill="#f6f2e6"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#123524">${i+1}</text>`});
+ E.forEach((e,i)=>{const y=Y(i+1),v=bd(o[i]),ch=was&&bd(was[i])!=v?'was '+bd(was[i]):'',fs=big?21:sm?17:19;
+  t+=`<a href="#${e.id}" aria-label="${e.n}, ${v}${ch?', '+ch:''}"><rect x="${end}" y="${y-26}" width="${lab}" height="52" fill="transparent"/><text class="nm" x="${end+10}" y="${y-3}" font-size="${sm?14:16}" font-weight="700" fill="#fff">${e.n}</text><text x="${end+10}" y="${y+18}" font-family="Fraunces,Georgia,serif" font-size="${v[0]=='u'?fs-3:fs}" font-weight="600" fill="${C[e.t]}">${v}${ch?`<tspan dx="8" font-family="Inter,sans-serif" font-size="13" font-weight="500" fill="#d5e0d3">${ch}</tspan>`:''}</text></a>`});
+ s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';s.innerHTML=g+t;
+ document.getElementById('qs').innerHTML=Q.map((z,i)=>`<li><i>${i+1}</i><span><b>${z}</b> ${say[i]}. ${FE[i]}.</span></li>`).join('');
+}
+/* every view at once */
+const mix=x=>`<div class="mix" aria-hidden="true">${sum3(x).map((v,i)=>`<i style="flex:${v};background:${C[CL[i]]}"></i>`).join('')}</div>`;
+function views(all){const ks=Object.keys(all),arrow=(a,b)=>bd(a)==bd(b)?"":a>b?' ↑':' ↓';
+ const html=`<div class="n" style="--n:${ks.length}">${ks.map(k=>{const now=sum3(all[k]),old=sum3(calc(vf(k)));return`<div class="${k==st.pre?'cur':''}"><strong>${vn(k)}</strong>${mix(all[k])}<div class="k">${now.map((v,i)=>`<b class="${CL[i]}" style="color:${C[CL[i]]}">${['Best','Mixed','Bad'][i]} ${bd(v).replace('under ','&lt;')}${arrow(v,old[i])}</b>`).join('')}</div></div>`}).join('')}</div>`;
+ document.querySelectorAll('.score').forEach(z=>z.innerHTML=html);
+ const SP=spread(PRE.central.f,st.on),cell=(k,i,v,w)=>`<td><b>${bd(v)}</b>${k=='central'&&i<11?`<em>${rg(SP[i])}</em>`:''}${w!=bd(v)?`<em>was ${w}</em>`:''}`;
+ document.getElementById('vt').innerHTML=`<table class="vt" style="--n:${ks.length}"><thead><tr><th scope="col">Ending</th>${ks.map(k=>`<th scope="col">${nm(k)}</th>`).join('')}</tr></thead><tbody>${ORDER.map(id=>{const i=IDS.indexOf(id);return`<tr><th scope="row">${E[i].n}</th>${ks.map(k=>{const v=all[k][i],w=bd(calc(vf(k))[i]);return`${cell(k,i,v,w)}<i style="width:${v*160}%;background:var(--${E[i].t})"></i></td>`}).join('')}</tr>`}).join('')}</tbody><tbody class="add"><tr><th colspan="${ks.length+1}" scope="rowgroup">Added up another way</th></tr>${[['All four bad endings',8,(o,f,on)=>badOf(o)],['People in charge, nearly everyone better off',9,better],['Bad endings, if superintelligence is built',10,o=>(badOf(o)-o[0])/(1-o[0]-o[1])]].map(([n,i,q])=>`<tr><th scope="row">${n}</th>${ks.map(k=>{const v=q(all[k],vf(k),st.on),z=new Set();return cell(k,i,v,bd(q(calc(vf(k)),vf(k),z)))+'</td>'}).join('')}</tr>`).join('')}</tbody></table>`}
+
+/* good/bad map */
+function map(ob){const s=document.getElementById('map'),w=s.clientWidth;if(!w)return;const H=Math.max(400,Math.min(520,w*.74)),sm=w<480,l=8,r=w-8,t=34,b=H-34,X=v=>l+14+v*(r-l-28),Y=v=>b-16-v*(b-t-34);
+ const mx=(l+r)/2,my=(t+b)/2,T=(x,y,z,a,f='var(--soft)',k=500,sz=14)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${k}" fill="${f}">${z}</text>`;
+ let o=`<rect x="${l}" y="${t}" width="${r-l}" height="${b-t}" fill="var(--bg)"/><rect x="${mx}" y="${t}" width="${r-mx}" height="${my-t}" fill="#f4bd55" opacity=".24"/><rect x="${l}" y="${my}" width="${mx-l}" height="${b-my}" fill="#e2684a" opacity=".2"/><path d="M${mx} ${t}V${b}M${l} ${my}H${r}" stroke="var(--line)" stroke-width="2"/>`;
+ o+=T(l,20,'↑ People live well','start')+T(r,20,sm?'':'Good, and can be changed','end')+T(l,H-10,'← Locked in','start')+T(r,H-10,'Can still change course →','end');
+ const SD={none:'end',shared:'end',uneven:sm?'end':'start',collapse:'start'};
+ E.forEach((e,i)=>{const R=Math.max(5,Math.sqrt(ob[i])*(sm?38:58)),x=X(e.m[0]),y=Y(e.m[1]),a=SD[e.id]||'start',n=e.n;o+=`<circle cx="${x}" cy="${y}" r="${R}" fill="var(--${e.t})" fill-opacity=".9"/>`+T(x+(a=='end'?-R-6:R+6),y+5,n+(sm?'':', '+bd(ob[i])),a,'var(--ink)',700,sm?14:15)});
+ s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';s.innerHTML=o}
+
+/* boats */
+const P=(x,y,k=1,c='#e9a03a',arm='')=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-9 0V-17Q-9 -27 0 -27T9 -17V0Z" fill="${c}"/><path d="M2 0V-27Q9 -26 9 -17V0Z" fill="#000" opacity=".13"/><circle cy="-36" r="8.5" fill="#f3cfa6"/>${arm}</g>`;
+const reach=(dx)=>`<path d="M0 -18L${dx} -16" stroke="#f3cfa6" stroke-width="5" stroke-linecap="round"/>`;
+const cheer=`<path d="M-7 -20L-16 -38M7 -20L16 -38" stroke="#f3cfa6" stroke-width="5" stroke-linecap="round"/>`;
+const AI=(x,y,r=22)=>`<circle cx="${x}" cy="${y}" r="${r+7}" fill="#c9f1ff" opacity=".3"/><circle cx="${x}" cy="${y}" r="${r}" fill="#d8f4ff"/><path d="M${x} ${y+r}A${r} ${r} 0 0 0 ${x+r} ${y}A${r*1.3} ${r*1.3} 0 0 1 ${x} ${y+r}Z" fill="#7cc4dc"/><text x="${x}" y="${y+r*.3}" text-anchor="middle" font-size="${r*.85}" font-weight="700" fill="#123b52">AI</text>`;
+const wheel=(x,y)=>`<path d="M${x} ${y}V${y+30}" stroke="#4b2d16" stroke-width="6"/><g stroke="#5f3a1c" stroke-width="4" fill="none" stroke-linecap="round"><circle cx="${x}" cy="${y}" r="13"/><path d="M${x-20} ${y}H${x+20}M${x} ${y-20}V${y+20}M${x-14} ${y-14}L${x+14} ${y+14}M${x+14} ${y-14}L${x-14} ${y+14}"/></g>`;
+const hull=(x,y,w,h,c='#8b4f28')=>`<path d="M${x} ${y}H${x+w}Q${x+w-8} ${y+h} ${x+w-46} ${y+h}H${x+38}Q${x+8} ${y+h} ${x} ${y}Z" fill="${c}"/><path d="M${x+4} ${y+h*.45}Q${x+14} ${y+h} ${x+38} ${y+h}H${x+w-46}Q${x+w-16} ${y+h} ${x+w-5} ${y+h*.45}Z" fill="#000" opacity=".18"/><path d="M${x-3} ${y}H${x+w+3}" stroke="#f0dcb4" stroke-width="6" stroke-linecap="round"/>`;
+const sea=(a,b)=>`<path d="M0 236Q30 226 60 236T120 236T180 236T240 236T300 236T360 236T420 236T480 236T540 236V300H0Z" fill="${a}"/><path d="M-30 262Q0 252 30 262T90 262T150 262T210 262T270 262T330 262T390 262T450 262T510 262V300H-30Z" fill="${b}"/>`;
+const wrap=(id,e,sky,sun,far,w1,w2,x)=>`<svg viewBox="0 0 480 300" role="img" aria-label="${e}"><defs><linearGradient id="g-${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="480" height="300" fill="url(#g-${id})"/>${sun}<rect y="184" width="480" height="116" fill="${far}"/>${x}${sea(w1,w2)}</svg>`;
+const sunAt=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r*1.5}" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const hills=(c,d)=>`<path d="M0 186V150Q50 110 100 148T200 142T300 160T380 186Z" fill="${c}"/><path d="M240 186Q320 128 380 152T480 134V186Z" fill="${d}"/>`;
+const clouds=`<path d="M-10 0H490V48Q450 76 410 54Q370 86 320 58Q270 92 220 60Q170 88 120 56Q70 82 30 54Q0 66 -10 50Z" fill="#232c36"/>`;
+const stars=Array.from({length:34},(_,i)=>`<circle cx="${(i*137)%480}" cy="${(i*53)%165}" r="${1+i%3*.6}" fill="#fff" opacity=".8"/>`).join('');
+const bars=(x,y,w,h,n)=>`<g stroke="#26313a" stroke-width="5" fill="none"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/><path d="${Array.from({length:n},(_,i)=>`M${x+w*(i+1)/(n+1)} ${y}v${h}`).join('')}"/></g>`;
+const oar=(x)=>`<path d="M${x} 188L${x-34} 246" stroke="#e7c58c" stroke-width="5" stroke-linecap="round"/>`;
+const S={
+none:()=>wrap('none','People rowing and steering their own boat, with no AI aboard',['#a9d6de','#e9f0dc'],sunAt(390,64,24,'#fff3c4')+hills('#8fb59a','#6f9c84'),'#5f9fa8','#3f7f8b','#2f6a77',
+ P(150,206,1.05,'#c8862a')+P(205,206,1.05,'#3f7d5c')+P(260,206,1.05,'#b5523a')+P(322,206,1.12,'#e9a03a',reach(26))+wheel(356,182)+hull(100,204,290,46)+oar(168)+oar(223)+oar(278)),
+collapse:()=>wrap('collapse','A broken boat sinking in a storm while two people cling to wreckage',['#3b4653','#8a7d78'],clouds+'<path d="M352 58L330 104H350L334 146L378 92H356L370 58Z" fill="#f6dd7c"/>','#3f5560','#2c414c','#203440',
+ `<g transform="rotate(-27 190 210)">${hull(90,196,210,58,'#6b3d22')}<path d="M190 196V92" stroke="#4b2d16" stroke-width="8"/><path d="M194 98L262 128L240 142L258 168L194 182Z" fill="#d9d2c0"/></g>`+`<g transform="rotate(5 370 232)">${P(350,232,1,'#b5523a',cheer)}${P(392,232,1,'#c8862a')}<rect x="318" y="230" width="106" height="11" rx="4" fill="#9a6336"/></g>`),
+few:()=>wrap('few','One ruler at the wheel with a chained AI, and everyone else locked below deck',['#5d4a5e','#c98a6b'],sunAt(70,120,26,'#f2a071'),'#4a5670','#37435c','#28334a',
+ `<rect x="250" y="112" width="160" height="60" fill="#3a2430"/>`+P(300,112,1.35,'#8c1f2c',reach(24)+'<path d="M-9 -44H9L12 -56L5 -50L0 -59L-5 -50L-12 -56Z" fill="#f4bd55"/>')+wheel(346,84)+AI(394,82,20)+'<path d="M394 104V112M374 92Q362 106 356 110" stroke="#1f2430" stroke-width="5" stroke-dasharray="6 4" fill="none"/>'+hull(50,170,390,82,'#54303a')+`<rect x="84" y="182" width="230" height="44" rx="6" fill="#1d1620"/>`+[108,146,184,222,260,294].map((x,i)=>P(x,228,.85,['#8a7a6a','#6f7d78','#85706f'][i%3])).join('')+bars(84,182,230,44,9)),
+uneven:()=>wrap('uneven','A large yacht with a few people and an AI, towing a crowded raft',['#9cc7d6','#f3dfbd'],sunAt(408,56,22,'#fff0b8')+hills('#9db9a6','#7fa18f'),'#5c97a5','#3e7b8b','#2c6575',
+ '<path d="M218 222Q190 244 158 232" stroke="#f0dcb4" stroke-width="4" fill="none"/>'+`<rect x="276" y="126" width="140" height="46" rx="6" fill="#fffaf0"/><path d="M290 140H402" stroke="#8fb9c6" stroke-width="12" stroke-dasharray="20 8"/>`+P(296,126,1,'#173D2A',cheer)+P(338,126,1.02,'#e9a03a',reach(24))+wheel(370,104)+AI(404,102,17)+hull(214,170,246,76,'#f7f1e2')+[36,62,88,114,140].map((x,i)=>P(x,i%2?230:234,.95,['#8a6b4d','#6c7f74','#a0664b'][i%3])).join('')+'<rect x="16" y="230" width="146" height="12" rx="4" fill="#9a6336"/>'),
+shared:()=>wrap('shared','Many people celebrating on a sailing boat, one of them steering while an AI helps drive it',['#f6c56a','#fdeecb'],sunAt(240,150,48,'#fff6d6')+hills('#c9a860','#a9a465'),'#4f9aa8','#36808f','#256a7a',
+ '<path d="M226 200V34" stroke="#5f3a1c" stroke-width="8"/><path d="M234 40Q330 92 322 158H234Z" fill="#fffaf0"/><path d="M234 104Q286 120 324 142L322 158H234Z" fill="#000" opacity=".07"/><path d="M218 54Q150 104 146 158H218Z" fill="#f1e3c2"/>'+P(112,206,1,'#3f7d5c',cheer)+P(146,206,1,'#b5523a')+P(180,206,1,'#c8862a',cheer)+AI(226,178,20)+P(276,206,1,'#2d6b73')+P(308,206,1,'#8c5a9e',cheer)+P(354,206,1.12,'#e9a03a',reach(25))+wheel(388,182)+hull(78,204,346,52)),
+guardian:()=>wrap('guardian','An AI steering while people relax on deck',['#f2b6a0','#fde6cf'],sunAt(96,128,34,'#fff1d6'),'#6aa3ae','#4a8897','#367384',
+ '<path d="M150 204V122" stroke="#5f3a1c" stroke-width="5"/><path d="M92 128Q150 70 208 128Z" fill="#e2684a"/><path d="M131 128Q150 62 169 128Z" fill="#fffaf0"/>'+[[116,'#3f7d5c'],[206,'#8c5a9e'],[276,'#c8862a']].map(([x,c])=>`<path d="M${x-26} 202L${x-16} 178" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M${x-26} 200H${x+34}" stroke="#fffaf0" stroke-width="7" stroke-linecap="round"/><path d="M${x-10} 181L${x+4} 193H${x+30}" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${x-16}" cy="167" r="8.5" fill="#f3cfa6"/>`).join('')+AI(338,172,25)+wheel(382,178)+hull(66,204,356,52)),
+kept:()=>wrap('kept','An AI steering with people shut in a cage on deck',['#6f8791','#c4c6b8'],sunAt(400,62,20,'#e6e6d2'),'#55747e','#415e69','#304b56',
+ '<rect x="98" y="128" width="176" height="76" fill="#35434b" opacity=".45"/>'+[124,160,198,238].map((x,i)=>P(x,204,1,['#8a7a6a','#7b8a84','#96766a','#80788c'][i])).join('')+bars(98,128,176,76,7)+AI(334,172,25)+wheel(378,178)+hull(66,204,356,52,'#5c5148')),
+replaced:()=>wrap('replaced','AI sailing at night with nobody aboard',['#0b1230','#3a3f6b'],stars+sunAt(92,62,22,'#f1ecd2'),'#232c55','#1a2246','#121938',
+ '<path d="M206 200V44" stroke="#3a3146" stroke-width="8"/><path d="M214 50Q300 98 294 160H214Z" fill="#8d93bd"/>'+AI(140,178,17)+AI(256,178,17)+AI(334,172,25)+wheel(378,178)+hull(66,204,356,52,'#3c2f4a'))};
+const K={"collapse": ["Some, perhaps", "Nobody, really", "Badly"], "none": ["Yes", "People", "Much as now"], "few": ["Yes", "A handful of people", "As the rulers allow"], "uneven": ["Yes", "People, unequally", "Often better, but far from equally"], "shared": ["Yes", "People, together", "Well, nearly everyone"], "guardian": ["Yes", "AI", "Very well"], "kept": ["Yes", "AI", "Badly, or ignored"], "replaced": ["No", "AI", "Nobody is left"]};
+const ONE=LV.map(v=>calc(C0,new Set([v.id])));
+const how=(a,b)=>{const k=b/a;return k>=1.5?'much likelier':k>=1.1?'likelier':k>1?'slightly likelier':k<=.67?'much less likely':k<=.9?'less likely':'slightly less likely'};
+const top=i=>LV.map((v,j)=>({n:v.n,a:ONE[j][i]})).sort((a,b)=>Math.abs(b.a-OB[i])-Math.abs(a.a-OB[i])).slice(0,3).filter(v=>Math.abs(v.a/OB[i]-1)>.05).map(v=>`<li>${v.n} <b>${how(OB[i],v.a)}</b></li>`).join('')||'<li>None of these. It turns on whether progress stalls, or a ban holds.</li>';
+const ORDER=['shared','uneven','none','guardian','collapse','few','kept','replaced'];
+document.getElementById('ends').innerHTML=ORDER.map(k=>{const e=E.find(z=>z.id==k);return`<article class="end" id="${k}">${S[k]()}<div><h3>${e.n}</h3><div class="tri">${V3.map(q=>`<span>${PRE[q].k}<b class="${e.t}">${bd(BV[q][E.indexOf(e)])}</b></span>`).join('')}</div><p class="v ${e.t}">${e.v}</p><p class="def">${e.d}</p><dl>${['People still here?','Who steers?','How do people live?'].map((q,i)=>`<div><dt>${q}</dt><dd>${K[k][i]}</dd></div>`).join('')}</dl><div class="pc"><p><b class="good">What’s good</b>${e.g}</p><p><b class="bad">What’s bad</b>${e.b}</p></div></div><details class="more" style="grid-column:1/-1"><summary>What would have to happen, and what would change it</summary><ol class="path">${e.p.map((z,i)=>`<li><b>${i+1}.</b> ${z}</li>`).join('')}</ol><div class="three"><div><h4>What would change this most, in our middle view</h4><ul>${top(E.indexOf(e))}</ul></div><div><h4>Point of no return</h4>${e.x}</div><div><h4>What we know today</h4>${e.s[0]} <a href="${e.s[1]}">${e.s[2]}</a></div></div></details></article>`}).join('');
+const PR=LV.map(v=>({v,e:V3.map(k=>{const o=calc(PRE[k].f,new Set([v.id]));return{k,d:badOf(BV[k])-badOf(o),u:o[4]-BV[k][4]}})})).sort((a,b)=>{const t=x=>x.e.reduce((q,z)=>q+z.d+z.u,0);return t(b)-t(a)}),MX=Math.max(...PR.flatMap(x=>x.e.flatMap(z=>[z.d,z.u])));
+document.getElementById('probs').innerHTML=GR.map(([gn,a])=>`<div class="gh">${gn}</div>`+PR.filter(x=>a.includes(x.v.id)).map(({v,e})=>`<article class="prob"><div><h3>${v.n}</h3><p><b>Solved looks like:</b> ${v.ok}</p><details><summary>Where it stands today, and how we sized it</summary><p style="margin-top:0"><b>Today:</b> ${v.now} <a href="${v.u}">${v.l}</a></p><p><b>Size of effect:</b> ${v.e}</p></details><span class="tag ${v.pub?'':'jud'}">${v.pub?'Indirect evidence':'Our judgement'}</span></div><div class="gg">${[['Fewer bad endings','d','var(--bad)'],['More of the best ending','u','#d9952a']].map(([n,f,c])=>`<div><div class="bh">${n}</div><div class="gb">${e.map(z=>`<span>${PRE[z.k].k}</span>${z[f]>=.005?`<span class="gv"><i style="width:calc((100% - 48px)*${z[f]/MX});background:${c}"></i>${Math.round(z[f]*100)} pt${Math.round(z[f]*100)>1?'s':''}</span>`:z[f]<=-.005?`<span>${Math.round(-z[f]*100)} pt${Math.round(-z[f]*100)>1?'s':''} ${f=='u'?'less':'more'}</span>`:'<span>under 1 pt</span>'}`).join('')}</div></div>`).join('')}</div></article>`).join('')).join('');
+document.getElementById('forks').innerHTML=FK.map((k,j)=>`<article class="fork"><div><h3>${k.q}</h3><p class="tot" id="ft${j}"></p><p class="test"><b>The test:</b> ${k.test}</p></div><div>${k.s.map(([i,n,g,w,l])=>`<div class="step"><div class="top"><label for="fk${i}">${n}</label><output id="fo${i}" for="fk${i}"></output></div><input id="fk${i}" type="range" min="1" max="95"><div class="rng" aria-hidden="true"><i style="left:${(LO[i]*100-1)/.94}%;right:${100-(HI[i]*100-1)/.94}%"></i></div><p style="margin-top:8px">${tag(g).replace('class="tag','style="margin:0 8px 0 0" class="tag')} Our middle view is ${bd(C0[i])}. We’d believe anything from ${bd(LO[i])} to ${bd(HI[i])}.</p><details ${k.big?'open':''}><summary>Why this number</summary><p style="margin-top:0">${w} ${l.map(z=>`<a href="${z[1]}">${z[0]}</a>`).join(', ')}</p></details></div>`).join('')}</div></article>`).join('');
+if(innerWidth>=760)document.querySelectorAll('.more').forEach(d=>d.open=true);else document.querySelectorAll('.fork details').forEach(d=>d.open=false);
+const nm=k=>`<span class="l1">${k=='mine'?'Your numbers':PRE[k].n}</span><span class="s1">${vn(k)}</span>`;document.getElementById('pre').innerHTML=[...V3,'mine'].map(k=>`<button type="button" id="p-${k}">${nm(k)}</button>`).join('');
+document.getElementById('lev').innerHTML=GR.map(([n,a])=>`<div class="grp"><span>${n}</span><div class="row">${a.map(k=>`<button type="button" id="l-${k}">${LV.find(v=>v.id==k).n}</button>`).join('')}</div></div>`).join('')+'<button type="button" id="all" style="border-style:dashed"></button>';
+/* what-if section */
+function whatif(){const t=(x,y,z,a='start',f='var(--soft)',k=500,sz=14)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${sz}" font-weight="${k}" fill="${f}">${z}</text>`;
+ let s,w,o;const H=300,R=V3.map(k=>[k,sim(PRE[k].f,undefined,st.r,st.i)]),c=R[1][1];
+ const say=(n,a,b)=>`${n} <b>${bd(a)==bd(b)?'stay near '+bd(a):`go from ${bd(a)} to ${bd(b)}`}</b>`;
+ document.getElementById('wo').innerHTML=R.map(([k,x])=>`<div class="wo"><strong>${PRE[k].n}</strong>${mix(x.mean).replace(/#f4bd55/g,'var(--good)').replace(/#9fd0d6/g,'var(--mixed)').replace(/#f08a6e/g,'var(--bad)')}<p>${say('Bad endings',badOf(BV[k]),badOf(x.mean))}. ${say('The best ending',BV[k][4],x.mean[4]).replace('<b>stay','<b>stays').replace('<b>go ','<b>goes ')}.</p></div>`).join('');
+ [['race','r'],['inst','i']].forEach(([d,k])=>document.querySelectorAll(`#${d} button`).forEach(z=>z.setAttribute('aria-pressed',+z.dataset.v==st[k])));
+ s=document.getElementById('time');w=s.clientWidth;if(!w)return;const T=[[0,0,0],...c.T],yr=[2027,...TY],r=w-2,XX=y=>(y-2027)/73*r,B=262,Y=v=>B-v*(B-10),acc=[2,0,1].map((k,i,a)=>[k,T.map(z=>a.slice(0,i).reduce((q,j)=>q+z[j],0)),T.map(z=>a.slice(0,i+1).reduce((q,j)=>q+z[j],0))]);
+ o=`<rect x="0" y="10" width="${r}" height="${B-10}" fill="var(--bg)"/>`+acc.map(([k,lo,hi])=>`<path d="M${hi.map((v,i)=>`${XX(yr[i])} ${Y(v)}`).join('L')}L${lo.map((v,i)=>`${XX(yr[i])} ${Y(v)}`).reverse().join('L')}Z" fill="${['var(--good)','var(--mixed)','var(--bad)'][k]}"/>`).join('');
+ const e=c.T[7],tot=e[0]+e[1]+e[2];o+=t(14,36,'Not decided yet','start','var(--ink)',700,15);
+ const lab=(k,v)=>v>.085?t(r-10,(z=>Y((Math.max(z[1][6],z[1][8])+Math.min(z[2][6],z[2][8]))/2)+5)(acc.find(z=>z[0]==k)),['Best','Mixed','Bad'][k],'end','var(--bg)',700,15):'';o+=lab(0,e[0])+lab(1,e[1])+lab(2,e[2]);
+ o+=[2030,2050,2075,2100].map(y=>t(Math.max(XX(y),18),H-8,y,y==2100?'end':'middle')).join('');s.setAttribute('viewBox',`0 0 ${w} ${H}`);s.style.height=H+'px';s.innerHTML=o;s.setAttribute('aria-label',`By 2100, in our middle view: bad ${bd(e[2])}, best ${bd(e[0])}, mixed ${bd(e[1])}, not decided ${bd(1-tot)}.`)}
+const OP=[{"q": "Will there be a global disaster?", "us": "One bad enough to stop superintelligence", "l": ["Likely", "Unsure or mixed", "Unlikely"], "pk": "Another world war within 5 to 10 years, average of six countries.", "p": [46, 17, 37], "u": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/VE_Day_toplines_compiled.pdf", "s": "YouGov, April 2025", "n": 23, "o": [39, 26, 35]}, {"q": "Will AI become smarter than people?", "us": "Far smarter, by 2100", "l": ["Will, or already has", "Unsure or mixed", "Won’t, or not for ages"], "pk": "More intelligent than people eventually, US.", "p": [54, 19, 27], "u": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results_20260402.pdf", "s": "YouGov, April 2026", "n": 45, "o": [39, 19, 42], "nt": 1}, {"q": "Who should decide, and who will?", "us": "People still steer", "l": ["Yes, or AI takes over", "Only if it’s better, or mixed", "No, or people keep control"], "pk": "Should the federal government use AI for decisions that directly affect you? California. 7% said yes.", "p": [7, 37, 45], "u": "https://carnegieendowment.org/research/2026/09/2026-carnegie-california-ai-survey", "s": "Carnegie, 2026", "n": 42, "o": [30, 27, 43]}, {"q": "Will a few hold the power?", "us": "A few people rule for good", "l": ["Concerned, or expects it", "Unsure or mixed", "Not concerned"], "pk": "Concern about power concentrating in tech companies, US.", "p": [74, 16, 11], "u": "https://d3nkl3psvxxpe9.cloudfront.net/documents/AI_poll_results_20260402.pdf", "s": "YouGov, April 2026", "n": 31, "o": [85, 10, 5]}, {"q": "Will the gains be shared?", "us": "Nearly everyone is better off and the gap is no wider", "l": ["Gap widens", "No change, unsure or mixed", "Gap narrows, or gains shared"], "pk": "AI’s effect on the gap between rich and poor, median of 37 countries. Grey is 26% who expect little difference and 36% who aren’t sure. 5% say it will narrow.", "p": [28, 62, 5], "u": "https://www.pewresearch.org/wp-content/uploads/sites/20/2026/09/pg_2026.09.17_global-views-of-ai_topline.pdf", "s": "Pew, 2026", "n": 31, "o": [55, 27, 18]}, {"q": "Would a powerful AI treat us well?", "us": "It looks after us, if it steers", "l": ["No, or causes harm", "Unsure or mixed", "Yes, or no harm"], "pk": "AI acting on its own will physically harm people in the near future, US.", "p": [52, 22, 26], "u": "https://assets1.cbsnewsstatic.com/hub/cms/prod_cms_alt/file/2026/09/18/68e001db-f79b-474f-ba94-baa1fdac644c/cbsnews_20260918_fri.pdf", "s": "CBS News and YouGov, September 2026", "n": 12, "o": [63, 37, 0]}, {"q": "Could it end us?", "us": "No humans are left by 2100", "l": ["Likely, or a real risk", "Unsure or mixed", "Unlikely or impossible"], "pk": "AI ending human civilisation, average of six countries.", "p": [23, 22, 56], "u": "https://ygo-assets-websites-editorial-emea.yougov.net/documents/Eurotrack__US_AI_regulation_Nov_2026.pdf", "s": "YouGov, November 2026", "n": 28, "o": [50, 14, 36]}];
+const sb=(k,v,l,c)=>`<div class="sb"><span class="k">${k}</span><div class="b" role="img" aria-label="${l.map((n,i)=>v[i]?`${n} ${v[i]}%`:'').filter(Boolean).join(', ')}">${v.map((x,i)=>x?`<i style="flex:${x};background:${c[i]}">${x>=8?x+'%':''}</i>`:'').join('')}${v.reduce((a,x)=>a+x)<98?`<i style="flex:${100-v.reduce((a,x)=>a+x)};border:1px dashed var(--soft)"></i>`:''}</div></div>`;
+/* sub-forks: what each branch is made of. Shares are of that branch only and never feed the odds. */
+const SB=[
+{q:'If AI ends up in control, how did it get there?',l:['It took control','We handed it over','It slipped away'],f:f=>{const t=f[2],h=(1-t)*f[3],d=(1-t)*(1-f[3])*f[4],s=t+h+d;return[t/s,h/s,d/s]},g:'j',w:'The worried view is mostly about a takeover. In our middle view, giving control away or losing it bit by bit makes up more than a third, and that would need no hostile AI at all. Only the first share rests on published figures.'},
+{q:'If the gap widens, are most people still better off?',l:['Nearly everyone is better off','Many are worse off'],f:f=>{const a=f[6]*(1-f[7]),b=1-f[6];return[a/(a+b),b/(a+b)]},one:'All three views',g:'i',w:'Unequal gains covers two very different worlds. In one, life improves for nearly everyone while the rich pull further ahead. In the other, many people lose out. It follows from the two income steps in the evidence section.'},
+{q:'If there’s no superintelligence, how far did AI get?',l:['It never matched people','It matched us, but didn’t race far ahead'],f:f=>[.2/(1-f[1]),1-.2/(1-f[1])],one:'Our middle view',only:'central',g:'p',w:'Forecasters give human-level AI an 80% chance by 2100. So more than half of this ending is a world that does have AI as capable as people. We found no odds on whether superintelligence would prove too hard or be stopped on purpose.',a:[['LEAP panel','https://leap.forecastingresearch.org/reports/wave8']]},
+{q:'Once AI matches people, how fast does it pull ahead?',l:['Within 2 years','2 to 30 years','Longer, or never'],f:()=>[.1,.5,.4],one:'AI researchers, in a 2024 survey',g:'p',w:'A fast jump leaves little time to spot mistakes or agree on rules. We found no study of how much that changes the odds, so this doesn’t feed into them.',a:[['AI Impacts survey','https://aiimpacts.org/wp-content/uploads/2026/09/ESPAI2024.pdf']]},
+{q:'If a few people seize power, who leads it?',l:['A head of government','An AI company alone'],f:()=>[.915,.085],lab:['about 90%','about 8%'],one:'One researcher’s estimate, 2026',g:'i',w:'Stefan Torges puts about 90% of the risk on heads of government, some working with an AI company. A company alone would have to get past its own government first. He assumes AI obeys its owners, and leaves out army officers acting alone.',a:[['Torges, Forethought','https://newsletter.forethought.org/p/paths-extreme-power-concentration']]},
+{q:'If civilisation collapses, do we recover?',l:['We recover in the end','We don’t'],f:()=>[.935,.065],lab:['90 to 97%','3 to 10%'],one:'One researcher’s estimate',g:'i',w:'Luisa Rodriguez put recovery at roughly 90 to 97%, even after a disaster that killed nine in ten people or more. She has since said that long stagnation looks likelier than she first thought, and there’s very little other research.',a:[['80,000 Hours','https://80000hours.org/problem-profiles/civilisation-resilience/'],['her later note','https://ea.greaterwrong.com/posts/Nc9fCzjBKYDaDJGiX/what-is-the-likelihood-that-civilizational-collapse-would-1']]}];
+const SC=['#2d6b73','#8a5a08','#66746c','#7a4b6b'];
+document.getElementById('sub').innerHTML=SB.map(s=>{const bar=(n,v)=>`<div class="sb"><span class="k">${n}</span><div class="b" role="img" aria-label="${s.l.map((z,i)=>z+': '+(s.lab?s.lab[i]:bd(v[i]))).join(', ')}">${v.map((x,i)=>`<i style="flex:${x};background:${SC[i]}">${x>.1?(s.lab?s.lab[i]:bd(x)):''}</i>`).join('')}</div></div>`;
+ return`<article class="op"><div><h3>${s.q}</h3><p>${s.w}${s.a?' '+s.a.map(z=>`<a href="${z[1]}">${z[0]}</a>`).join(', '):''}</p>${tag(s.g)}</div><div><div class="key">${s.l.map((n,i)=>`<span style="--c:${SC[i]}">${n}</span>`).join('')}</div>${s.rows?s.rows.map(z=>bar(z[0],z[1])).join(''):s.one?bar(s.one,s.f(PRE[s.only||'central'].f)):V3.map(k=>bar(PRE[k].n,s.f(PRE[k].f))).join('')}</div></article>`}).join('');
+const OZ=[o=>o[0],o=>seven(o)[1],o=>seven(o)[2],o=>1-seven(o)[3],o=>seven(o)[4],o=>seven(o)[5],o=>o[7]];
+document.getElementById('ops').innerHTML=OP.map((o,j)=>{const c=[o.nt?'#2d6b73':'#a8391f','#66746c','#8a5a08'];return`<article class="op"><div><h3>${o.q}</h3><p>${o.us}, in our three views:</p><div class="tri" style="gap:4px 20px">${V3.map(k=>`<span>${PRE[k].k}<b style="font-size:19px;color:var(--ink)">${bd(OZ[j](BV[k]))}</b></span>`).join('')}</div></div><div><div class="key">${o.l.map((n,i)=>`<span style="--c:${c[i]}">${n}</span>`).join('')}</div>${sb(`${o.pk} <a href="${o.u}">${o.s}</a>`,o.p,o.l,c)}${o.n>=20?sb(`Online comments that took a side or argued both, ${o.n} of them`,o.o,o.l,c):`<p>Too few online comments on this to chart (${o.n}).</p>`}</div></article>`}).join('');
+document.getElementById('race').innerHTML=[['Calmer',-1],['As it stands',0],['More reckless',1]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join('');
+document.getElementById('inst').innerHTML=[['Weaker',-1],['As they stand',0],['Stronger',1]].map(([n,v])=>`<button type="button" data-v="${v}">${n}</button>`).join('');
+let vis=null,raf=0;const still=matchMedia('(prefers-reduced-motion:reduce)');
+const draw=fast=>{const ks=keys(),q=Object.fromEntries(ks.map(k=>[k,calc(vf(k),st.on)])),cu=q[st.pre],b=st.on.size?calc(st.f):null,a=vis||cu,t0=performance.now();cancelAnimationFrame(raf);
+ const go=t=>{const u=fast||still.matches||!vis?1:Math.min(1,Math.max(0,(t-t0)/350)),e=1-(1-u)**3,p=a.map((x,i)=>x+(cu[i]-x)*e);river(p,b);map(p);vis=p;if(u<1)raf=requestAnimationFrame(go)};go(t0);views(q);
+ [...V3,'mine'].forEach(k=>document.getElementById('p-'+k).setAttribute('aria-pressed',st.pre==k));document.getElementById('p-mine').hidden=!st.mine;LV.forEach(v=>document.getElementById('l-'+v.id).setAttribute('aria-pressed',st.on.has(v.id)));
+ document.getElementById('all').textContent=st.on.size?'Clear all':'Solve all fifteen';
+ document.getElementById('pn').textContent=st.pre=='mine'?'Your own numbers, from the sliders further down.':PRE[st.pre].t+(st.pre=='central'?` Allowing for how unsure we are, we’d expect bad endings to land in the range ${rg(spread(st.f,st.on)[8])}.`:'');
+ st.f.forEach((v,i)=>{const s=document.getElementById('fk'+i);s.value=Math.round(v*100);s.setAttribute('aria-valuetext',bd(v));document.getElementById('fo'+i).textContent=bd(v)});
+ FK.forEach((k,j)=>document.getElementById('ft'+j).textContent=(k.w=='people'?'People: ':'Yes: ')+bd(k.tot(st.f)))};
+let sayT,sl;const tell=()=>{clearTimeout(sayT);sayT=setTimeout(()=>{document.getElementById('say').textContent=keys().map(k=>{const o=calc(vf(k),st.on);return`${vn(k)}: best ending ${bd(o[4])}, bad endings ${bd(badOf(o))}.`}).join(' ')},600)};
+const keep=()=>{tell();window.claude?.hot?.snapshot?.(()=>({v:5,on:[...st.on],pre:st.pre,mine:st.mine,r:st.r,i:st.i}))};
+[...V3,'mine'].forEach(k=>document.getElementById('p-'+k).addEventListener('click',()=>{st.pre=k;st.f=[...vf(k)];draw();keep()}));
+LV.forEach(v=>document.getElementById('l-'+v.id).addEventListener('click',()=>{st.on.has(v.id)?st.on.delete(v.id):st.on.add(v.id);draw();keep()}));
+FK.forEach((_,i)=>document.getElementById('fk'+i).addEventListener('input',e=>{st.f=[...st.f];st.f[i]=e.target.value/100;st.mine=st.f;st.pre='mine';cancelAnimationFrame(sl);sl=requestAnimationFrame(()=>draw(true));keep()}));
+[['race','r'],['inst','i']].forEach(([d,k])=>document.getElementById(d).addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[k]=+b.dataset.v;whatif();keep()}}));
+document.getElementById('all').addEventListener('click',()=>{st.on=st.on.size?new Set():new Set(LV.map(v=>v.id));draw();keep()});
+document.getElementById('reset').addEventListener('click',()=>{const{r,i}=st;st={...fresh(),r,i};draw();keep()});
+window.claude?.hot?.ready?.(d=>{if(d?.v==5&&(d.mine||V3.includes(d.pre))){st={...fresh(),on:new Set(d.on),pre:d.pre,mine:d.mine,r:d.r||0,i:d.i||0};st.f=[...vf(st.pre)];draw();whatif()}});
+draw(true);whatif();let lw=innerWidth;const ro=new ResizeObserver(()=>{if(innerWidth!=lw||!document.getElementById('river').innerHTML){lw=innerWidth;draw(true);whatif()}});ro.observe(document.body);
+}
+</script>
+</div>
+
+<section class="wrap" aria-label="More on this">
+  <div class="next">
+    <div>
+      <h2 class="h-serif">Read more on this</h2>
+      <p><a href="/writing/is-ten-percent-a-lot">Is Ten Percent a Lot?</a> is about what odds like these mean. <a href="/writing/what-comes-after-agents">What Comes After Agents?</a> is about the steps on the way.</p>
+    </div>
+    <div id="letter">
+      <h2 class="h-serif">One letter, every Thursday.</h2>
+      <p>One essay and three bits of AI news worth your time. Free, and one click to leave.</p>
+      <form class="letterform" novalidate><label class="sr-only" for="email-e">Email address</label>
+        <input id="email-e" type="email" name="email" autocomplete="email" placeholder="Your email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Subscribe</button>
+        <p class="fstatus" role="status" aria-live="polite"></p></form>
+    </div>
+  </div>
+  <footer class="foot">
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/projects">Projects</a><a href="/websites">Websites</a><a href="/writing">Writing</a><a href="/guides">Guides</a><a href="/newsletter">Thursday letter</a><a href="/about">About</a><a href="/offer">Prices</a></nav>
+    <div class="small">
+      <p><img src="/assets/leaf-mark.svg" alt="">Calls on Google Meet, at times that work from Sydney to Eryri.</p>
+      <p>Email <a href="mailto:sam@restlessoptimism.com">sam@restlessoptimism.com</a></p>
+      <p>We also make Crads-AI, a free, open-source AI assistant that runs on a server you own. It has its own site: <a href="https://crads-ai.com">crads-ai.com</a></p>
+      <p>Restless Optimism is run by Samuel Davis, a sole trader &middot; ABN 26 929 349 775 &middot; Ffestiniog, Wales</p>
+    </div>
+  </footer>
+</section>
+</main>
+<script src="/ro.js"></script>
+</body>
+</html>
